@@ -33,3 +33,9 @@
 - 若确认：写 brief/decisions（标「按最佳实践代拟，所有者可推翻」）、补待定项默认方案、列 M1 最小清单；不写业务代码。
 
 **参考**：总方案 https://claude.ai/artifact/6dbeR32g32qW3xMQhHDJhW ；原型 https://claude.ai/artifact/AAV72uwTFiBSGS8mWvvoaY （本会话未读）。
+
+## 更新（2026-12-22，所有者授权「全部同意，不要问我」）
+- 已完成并推 main：24 岗位清单（编码对照 ABS 官方表核对）、技术栈 A，均标代拟、可推翻，已写入 decisions.md。
+- 仍待：每岗技能与出处（须人工、从公开来源核实，不可编造）；ATO 数据所用编码（ANZSCO 还是后继 OSCA）；行业取舍是否调整。
+- 下一步：核实 ATO 编码口径 → 按岗位逐个补技能与出处（先 3–5 个试点岗位）→ 再谈写代码。
+- `transfer-checklist.md` 未勾选，仍由所有者勾。
