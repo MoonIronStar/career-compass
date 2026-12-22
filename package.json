@@ -8,23 +8,29 @@
   ],
   "scripts": {
     "data:osca": "tsx scripts/fetch-osca.ts",
-    "data:build": "tsx scripts/build-data.ts",
     "data:abs": "tsx scripts/fetch-abs-anzsco.ts",
-    "data:roles": "tsx scripts/gen-abs-roles.ts",
-    "metrics": "tsx scripts/metrics.ts",
-    "start": "tsx apps/api/src/server.ts",
-    "build:web": "npm -w @cc/web run build",
     "data:salaries": "tsx scripts/build-ato-salaries.ts",
-    "typecheck": "tsc -b && tsc -p apps/web",
+    "data:roles": "tsx scripts/gen-abs-roles.ts",
+    "data:build": "tsx scripts/build-data.ts",
+    "dev": "npm run data:build && npm -w @cc/web run dev",
+    "build": "npm run data:build && npm -w @cc/web run build",
+    "preview": "npm -w @cc/web run preview",
+    "typecheck": "tsc -b && tsc -p apps/web && tsc -p e2e && npm run data:build && tsc -p tests && tsc -p scripts",
     "test": "vitest run",
-    "check": "npm run typecheck && npm run data:build && npm test"
+    "test:e2e": "playwright test",
+    "check": "npm run typecheck && npm test"
   },
   "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "1.63.0",
     "@types/node": "^22.0.0",
     "exceljs": "^4.4.0",
     "tsx": "^4.19.0",
     "typescript": "^5.6.0",
-    "vitest": "^2.1.0",
+    "vitest": "^3.2.7",
     "yaml": "^2.6.0"
+  },
+  "overrides": {
+    "playwright-core": "1.63.0"
   }
 }

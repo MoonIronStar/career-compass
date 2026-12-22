@@ -10,3 +10,6 @@ packages/*/src/**/*.js
 apps/*/src/**/*.js
 src/**/*.d.ts
 *.d.ts
+apps/web/public/data.json
+test-results/
+playwright-report/

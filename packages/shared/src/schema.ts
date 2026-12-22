@@ -82,26 +82,13 @@ export type Role = z.infer<typeof RoleSchema>;
 export type SalaryStat = z.infer<typeof SalaryStatSchema>;
 
 export const DatasetSchema = z.object({
-  meta: z.object({ dataVersion: z.string(), atoYear: z.string(), builtAt: z.string() }),
+  meta: z.object({
+    dataVersion: z.string(), atoYear: z.string(), builtAt: z.string(),
+    salaryRetrievedAt: z.string(), skillsRetrievedAt: z.string(),
+    attributions: z.array(z.object({ name: z.string(), licence: z.string(), text: z.string(), url: z.string().url(), licenceUrl: z.string().url() })),
+  }),
   skills: z.array(SkillSchema),
   roles: z.array(RoleSchema),
   salaries: z.array(SalaryStatSchema),
 });
 export type Dataset = z.infer<typeof DatasetSchema>;
-
-export const GapRequestSchema = z.object({
-  fromRoleId: z.string(),
-  toRoleId: z.string(),
-  haveSkillIds: z.array(z.string()).max(200),
-});
-export type GapRequest = z.infer<typeof GapRequestSchema>;
-
-export const EventSchema = z.object({
-  sessionId: z.string().uuid(),
-  type: z.enum(['started', 'gap_viewed', 'completed']),
-});
-export const FeedbackSchema = z.object({
-  sessionId: z.string().uuid(),
-  useful: z.boolean(),
-  comment: z.string().max(500).optional(),
-});

@@ -44,8 +44,21 @@ for (const r of roles) {
 }
 if (errors.length) { console.error(errors.join('\n')); process.exit(1); }
 
-const meta = { dataVersion: new Date().toISOString().slice(0, 10), atoYear: '2023-24', builtAt: new Date().toISOString() };
+const salaryFileData = readJson('data/salaries.json');
+const oscaData = readJson('data/source/osca.json');
+const meta = {
+  dataVersion: [salaryFileData.retrievedAt, oscaData.retrievedAt].sort().at(-1), atoYear: '2023-24', builtAt: new Date().toISOString(),
+  salaryRetrievedAt: salaryFileData.retrievedAt, skillsRetrievedAt: oscaData.retrievedAt,
+  attributions: [
+    { name: 'ATO Taxation statistics 2023–24', licence: 'CC BY 2.5 AU', licenceUrl: 'https://creativecommons.org/licenses/by/2.5/au/', url: 'https://data.gov.au/data/dataset/taxation-statistics-2023-24',
+      text: '© Commonwealth of Australia（Australian Taxation Office）。本站取用并加工了 Table 14、Table 15；区间为本站拟合，不是 ATO 发布的数字。' },
+    { name: 'ABS OSCA 2024 Version 1.0', licence: 'CC BY 4.0', licenceUrl: 'https://creativecommons.org/licenses/by/4.0/', url: 'https://www.abs.gov.au/statistics/classifications/osca-occupation-standard-classification-australia/2024-version-1-0',
+      text: '来源：Australian Bureau of Statistics。引用职业 main tasks 原文与官方对照表；技能名称与归并为本站整理。' },
+    { name: 'ABS ANZSCO 2022', licence: 'CC BY 4.0', licenceUrl: 'https://creativecommons.org/licenses/by/4.0/', url: 'https://www.abs.gov.au/statistics/classifications/anzsco-australian-and-new-zealand-standard-classification-occupations/2022',
+      text: '来源：Australian Bureau of Statistics。引用职业描述与单元组任务原文；技能名称与归并为本站整理。' },
+  ],
+};
 const out = DatasetSchema.parse({ meta, skills, roles, salaries });
-mkdirSync(join(root, 'dist'), { recursive: true });
-writeFileSync(join(root, 'dist/data.json'), JSON.stringify(out));
-console.log(`数据校验通过：${skills.length} 技能，${roles.length} 岗位，${salaries.length} 条薪资`);
+mkdirSync(join(root, 'apps/web/public'), { recursive: true });
+writeFileSync(join(root, 'apps/web/public/data.json'), JSON.stringify(out));
+console.log(`数据校验通过：${skills.length} 技能，${roles.length} 岗位，${salaries.length} 条薪资 → apps/web/public/data.json`);

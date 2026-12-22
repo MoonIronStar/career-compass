@@ -1,25 +1,25 @@
-import type { Dataset, Salary } from './schema.js';
+import type { Dataset, SalaryStat } from './schema.js';
 
 export type GapResult = {
   missing: Dataset['roles'][number]['skills'];
   matched: Dataset['roles'][number]['skills'];
   /** 目标岗位核心技能覆盖率；无核心技能时为 1 */
   coverage: number;
-  salaryChange: { from: Salary | null; to: Salary | null; deltaMedian: number | null; estimated: boolean };
+  salaryChange: { from: SalaryStat | null; to: SalaryStat | null; deltaMedian: number | null };
 };
 
-export function roleSalary(ds: Dataset, roleId: string): Salary | null {
-  const role = ds.roles.find((r) => r.id === roleId);
-  if (!role) return null;
-  const stats = role.anzsco.map((c) => ds.salaries.find((s) => s.anzsco === c)).filter((s) => !!s);
-  if (stats.length === 0) return null;
-  // 多个 ANZSCO 码时取中位数的均值，任一为估算则整体为估算
-  const median = Math.round(stats.reduce((a, s) => a + s!.salary.median, 0) / stats.length);
-  const estimated = stats.length > 1 || stats.some((s) => s!.salary.estimated);
-  return stats.length === 1 && !estimated ? stats[0]!.salary : { median, estimated };
+/** 一个岗位对应一个 ANZSCO 码，取其薪资快照 */
+export function roleSalary(ds: Dataset, roleId: string): SalaryStat | null {
+  const code = ds.roles.find((r) => r.id === roleId)?.anzsco[0];
+  return ds.salaries.find((s) => s.anzsco === code) ?? null;
 }
 
-export function computeGap(ds: Dataset, fromRoleId: string, toRoleId: string, haveSkillIds: string[]): GapResult | null {
+/** 按现岗位预填：只取核心（职业级）技能，不含同组共有的「加分」项 */
+export function prefillSkills(ds: Dataset, roleId: string): string[] {
+  return ds.roles.find((r) => r.id === roleId)?.skills.filter((s) => s.importance === 'core').map((s) => s.skillId) ?? [];
+}
+
+export function computeGap(ds: Dataset, fromRoleId: string, toRoleId: string, haveSkillIds: Iterable<string>): GapResult | null {
   const to = ds.roles.find((r) => r.id === toRoleId);
   if (!to || !ds.roles.some((r) => r.id === fromRoleId)) return null;
   const have = new Set(haveSkillIds);
@@ -31,10 +31,6 @@ export function computeGap(ds: Dataset, fromRoleId: string, toRoleId: string, ha
   const toSal = roleSalary(ds, toRoleId);
   return {
     missing, matched, coverage,
-    salaryChange: {
-      from, to: toSal,
-      deltaMedian: from && toSal ? toSal.median - from.median : null,
-      estimated: !!(from?.estimated || toSal?.estimated),
-    },
+    salaryChange: { from, to: toSal, deltaMedian: from && toSal ? toSal.salary.median - from.salary.median : null },
   };
 }
