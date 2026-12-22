@@ -13,7 +13,7 @@
 ## 二、所有者在 GitHub 上核对（本会话无新名权限，无法代查）
 - [ ] 新仓库默认分支仍为 `main`
 - [ ] 本人在组织内对该仓库有 Admin/Write 权限；成员/团队权限符合预期
-- [ ] 组织已安装 Claude GitHub App 并授权本仓库（否则新会话读写被拒）
+- [ ] 组织已安装 Claude GitHub App 并授权本仓库（否则新会话读写被拒）——**2026-12-22 实测：以新名创建会话被拒，App 尚未覆盖本仓库**；需组织 owner 在 GitHub → Org settings → GitHub Apps → Claude → Repository access 添加
 - [ ] 旧仓库的 webhook / Deploy key / Secrets：本仓库原本没有，确认新仓库也没有多余项
 - [ ] 如有分支保护：确认允许直接推 `main`（与 CLAUDE.md 约定一致），否则先商量再改约定
 
