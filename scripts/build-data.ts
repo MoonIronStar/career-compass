@@ -7,7 +7,10 @@ import { z } from 'zod';
 const root = new URL('..', import.meta.url).pathname;
 const readYamlDir = (dir: string) =>
   readdirSync(join(root, dir)).filter((f) => f.endsWith('.yaml')).sort()
-    .map((f) => ({ file: `${dir}/${f}`, data: parse(readFileSync(join(root, dir, f), 'utf8')) }));
+    .flatMap((f) => {
+      const data = parse(readFileSync(join(root, dir, f), 'utf8'));
+      return (Array.isArray(data) ? data : [data]).map((d) => ({ file: `${dir}/${f}`, data: d }));
+    });
 
 const errors: string[] = [];
 const parseAll = <T extends z.ZodTypeAny>(items: { file: string; data: unknown }[], schema: T): z.infer<T>[] =>
@@ -22,6 +25,13 @@ const roles = parseAll(readYamlDir('data/roles'), RoleSchema);
 const salaryFile = join(root, 'data/salaries.yaml');
 const salaries = existsSync(salaryFile) ? z.array(SalaryStatSchema).parse(parse(readFileSync(salaryFile, 'utf8')) ?? []) : [];
 
+// ABS 出处校验：note 中「“…”」引用必须出现在已抓取的 ABS 原文里
+const absText = existsSync(join(root, 'data/source/abs-anzsco.json')) ? readFileSync(join(root, 'data/source/abs-anzsco.json'), 'utf8') : '';
+const norm = (x: string) => JSON.stringify(x).slice(1, -1);
+for (const r of roles) for (const sk of r.skills) for (const src of sk.sources) {
+  const q = src.note?.match(/“(.+)”/)?.[1];
+  if (src.url.includes('abs.gov.au') && (!q || !absText.includes(norm(q)))) errors.push(`岗位 ${r.id}/${sk.skillId}: ABS 出处引用在原文中找不到`);
+}
 const dup = (ids: string[], what: string) => ids.filter((x, i) => ids.indexOf(x) !== i).forEach((x) => errors.push(`重复的${what} id: ${x}`));
 dup(skills.map((s) => s.id), '技能'); dup(roles.map((r) => r.id), '岗位');
 const skillIds = new Set(skills.map((s) => s.id));

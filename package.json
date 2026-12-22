@@ -8,6 +8,8 @@
   ],
   "scripts": {
     "data:build": "tsx scripts/build-data.ts",
+    "data:abs": "tsx scripts/fetch-abs-anzsco.ts",
+    "data:roles": "tsx scripts/gen-abs-roles.ts",
     "data:salaries": "tsx scripts/build-ato-salaries.ts",
     "typecheck": "tsc -b && tsc -p apps/web",
     "test": "vitest run",

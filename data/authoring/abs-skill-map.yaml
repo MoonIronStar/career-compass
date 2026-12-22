@@ -1,0 +1,228 @@
+# 人工审阅的「ABS 原文 → 技能」映射。每条 quote 必须是 data/source/abs-anzsco.json 中该单元组任务或该职业描述的原文子串，
+# 由 scripts/gen-abs-roles.ts 校验；技能名与归并是人工判断（中文名），出处是 ABS 原文。
+# groups.<单元组>：组内所有岗位共享的基线技能（importance=plus）；roles.<码>.skills：该岗位描述中的岗位级技能（默认 core）。
+# roles.<码>.baseline：all（默认）| none | [技能 id…]，用于排除与该岗位不相关的组级任务。
+skills:
+  requirements-elicitation: 需求收集与需求文档
+  stakeholder-communication: 与用户及干系人沟通
+  process-analysis: 业务流程分析与优化建议
+  functional-specs: 功能规格编写
+  system-modelling: 数据与流程建模
+  system-test-planning: 系统测试计划
+  user-training-docs: 用户文档与培训
+  project-management: 项目管理（计划、成本、资源）
+  resource-scheduling: 任务与资源协调
+  system-improvement-proposals: 系统改进方案
+  ux-improvement-design: 与用户和开发者协作改进产品功能
+  ux-research: 用户研究与调研
+  ux-design: 体验设计与品牌
+  usability-testing: 可用性与功能测试
+  ict-strategy-management: ICT 战略与运营管理
+  security-oversight: 信息系统安全监督
+  data-collection-design: 数据收集与方法设计
+  source-reliability: 数据来源可靠性评估
+  data-analysis-interpretation: 数据分析与解读
+  data-cleaning: 数据清洗与整理
+  data-mining: 数据挖掘
+  data-visualisation: 数据可视化
+  results-communication: 结果沟通与呈现
+  statistical-methods: 统计方法
+  statistical-reporting: 统计报告与分析
+  data-modelling-algorithms: 算法与数据建模
+  machine-learning: 机器学习建模与部署
+  analytical-techniques: 大数据集分析方法
+  decision-support: 战略决策信息支持
+  programming: 编写并维护程序代码
+  software-design: 软件设计
+  debugging-testing: 调试与缺陷定位
+  technical-documentation: 技术文档编写
+  deployment-support: 部署、安装与支持
+  ci-cd-automation: 部署与测试自动化
+  operational-metrics: 运营指标收集与分析
+  secure-development: 安全开发与风险缓解
+  cybersecurity-software: 网络安全软件开发
+  system-integration: 系统集成
+  test-planning-scripts: 测试计划与测试用例
+  regression-automation-testing: 回归与自动化测试
+  defect-reporting: 缺陷报告
+  devops-collaboration: DevOps 沟通与协作
+  cross-team-collaboration: 跨团队/跨角色协作
+  web-development: 网站开发
+  web-tech-stack: Web 技术与数据库应用
+  web-security-hosting: Web 安全与托管协作
+  multimedia-production: 多媒体与动画制作
+  internet-strategy: 互联网/网站策略
+  database-administration: 数据库架构与维护
+  db-security-integrity: 数据库完整性、安全与性能
+  backup-recovery: 备份与恢复
+  disaster-recovery-planning: 灾难恢复规划
+  vendor-management: 供应商与服务水平管理
+  troubleshooting-support: 故障诊断与技术支持
+  systems-administration: 操作系统与服务器管理
+  system-reliability-security: 系统完整性、安全与备份
+  vulnerability-assessment: 漏洞分析与评估
+  security-countermeasures: 安全对策与方案建议
+  incident-analysis-recovery: 安全事件损害分析与恢复
+  security-architecture: 安全体系设计
+  team-leadership: 团队带领
+  network-engineering: 网络规划、部署与优化
+  network-monitoring: 网络监控与容量管理
+  network-architecture: 网络架构设计与策略
+  network-programming: 网络编程
+  configuration-management: 配置管理与运行就绪
+  network-admin-ops: 网络与终端日常运维
+  access-security-admin: 账号权限与资产文档管理
+  end-user-support: 服务台与用户培训
+  systems-architecture-review: 系统架构评审
+  qa-processes-audit: 质量保证流程与审计
+  standards-compliance: 标准合规与纠正措施
+  support-procedures: 支持流程与策略制定
+  infrastructure-expertise: 基础设施技术支持与改进
+
+groups:
+  "1351":
+    - { skill: requirements-elicitation, quote: "analysing information needs and specifying technology to meet those needs" }
+    - { skill: ict-strategy-management, quote: "formulating and directing information and communication technology (ICT) strategies, policies and plans" }
+    - { skill: security-oversight, quote: "overseeing the security of ICT systems" }
+  "2241":
+    - { skill: data-collection-design, quote: "specifying the data to be collected, and the methodology to be used in collection and analysis" }
+    - { skill: source-reliability, quote: "evaluating and describing the reliability and utility of source information" }
+    - { skill: data-analysis-interpretation, quote: "analysing and interpreting data, and producing relevant statistics" }
+    - { skill: data-mining, quote: "data mining and data cleansing to discover trends to extract insight" }
+    - { skill: machine-learning, quote: "building and deploying machine learning frameworks" }
+  "2611":
+    - { skill: requirements-elicitation, quote: "working with users to formulate and document business requirements" }
+    - { skill: process-analysis, quote: "identifying, investigating, and analysing business processes, procedures and work practices" }
+    - { skill: functional-specs, quote: "developing functional specifications for use by system developers" }
+    - { skill: system-modelling, quote: "using data and process modelling techniques to create clear system specifications" }
+    - { skill: project-management, quote: "using project management methodologies, principles and techniques to develop project plans and to cost, resource and manage projects" }
+    - { skill: user-training-docs, quote: "creating user and training documentation, and conducting formal training classes" }
+    - { skill: system-test-planning, quote: "creating, adopting and implementing system test plans" }
+    - { skill: ux-improvement-design, quote: "consulting with users and programmers to design improvements to the functionality of websites, apps and systems" }
+  "2612":
+    - { skill: web-development, quote: "designing, developing and integrating computer code with other specialised inputs, such as image files, audio files and scripting languages, to produce, maintain and support websites" }
+    - { skill: multimedia-production, quote: "designing and developing digital animations, imaging, presentations, games, audio and video clips" }
+    - { skill: web-security-hosting, quote: "communicating with network specialists regarding web-related issues, such as security and hosting websites" }
+    - { skill: internet-strategy, quote: "assisting in analysing, specifying and developing Internet strategies, web-based methodologies and development plans" }
+  "2613":
+    - { skill: requirements-elicitation, quote: "researching, consulting, analysing and evaluating system program needs" }
+    - { skill: debugging-testing, quote: "testing, debugging, diagnosing and correcting errors and faults in an applications programming language" }
+    - { skill: programming, quote: "writing and maintaining program code to meet system requirements, system designs and technical specifications" }
+    - { skill: technical-documentation, quote: "writing, updating and maintaining technical program, end user documentation and operational procedures" }
+    - { skill: ci-cd-automation, quote: "managing testing and automation of software and application deployments" }
+    - { skill: operational-metrics, quote: "collecting and analysing operational metrics" }
+    - { skill: secure-development, quote: "identification and mitigation of risks that may affect the performance and security throughout the lifecycle of the product" }
+  "2621":
+    - { skill: database-administration, quote: "designing and maintaining database architecture, data structures, tables, dictionaries and naming conventions" }
+    - { skill: backup-recovery, quote: "performing the operational establishment and preventive maintenance of backups, recovery procedures" }
+    - { skill: disaster-recovery-planning, quote: "system security and disaster recovery planning" }
+    - { skill: vendor-management, quote: "monitoring contractual obligations, performance delivery and service level agreements" }
+    - { skill: troubleshooting-support, quote: "troubleshooting and providing service support in diagnosing, resolving and repairing server-related hardware and software malfunctions" }
+    - { skill: technical-documentation, quote: "preparing and maintaining documentation, policies and instructions" }
+    - { skill: network-monitoring, quote: "monitoring and adjusting the performance of networks" }
+  "2631":
+    - { skill: systems-architecture-review, quote: "analysing, developing, interpreting and evaluating complex system design and architecture specifications" }
+    - { skill: network-monitoring, quote: "monitoring network traffic, and activity, capacity and usage" }
+    - { skill: network-engineering, quote: "installing, configuring, testing, maintaining and administering new and upgraded networks" }
+    - { skill: troubleshooting-support, quote: "providing specialist skills in supporting and troubleshooting network problems and emergencies" }
+    - { skill: technical-documentation, quote: "preparing and maintaining procedures and documentation for network inventory" }
+    - { skill: network-programming, quote: "providing network programming in support of specific business needs and requirements" }
+  "2632":
+    - { skill: qa-processes-audit, quote: "scheduling and conducting quality audit inspections" }
+    - { skill: standards-compliance, quote: "recommending corrective action plans and improvements in the resolution of non-compliance with standards" }
+    - { skill: troubleshooting-support, quote: "analysing, evaluating and diagnosing technical problems and issues such as installation, maintenance, repair, upgrade and configuration" }
+    - { skill: technical-documentation, quote: "creating and reviewing technical documentation" }
+    - { skill: debugging-testing, quote: "testing, identifying and diagnosing functionality errors and faults in systems, and programming code" }
+    - { skill: systems-architecture-review, quote: "performing organisational systems architecture reviews and assessments" }
+    - { skill: user-training-docs, quote: "developing, conducting and providing technical guidance and training in application software and operational procedures" }
+
+roles:
+  "135112": { id: ict-project-manager, name: "ICT Project Manager（ICT 项目经理）", industry: 业务与产品, skills: [
+    { skill: project-management, quote: "meeting project milestones, objectives and deliverables within agreed timeframes and budgets" },
+    { skill: resource-scheduling, quote: "resourcing, scheduling, prioritisation and task coordination" } ] }
+  "224114": { id: data-analyst, name: "Data Analyst（数据分析师）", industry: 数据与分析, skills: [
+    { skill: data-cleaning, quote: "Gathers, cleans and interprets data" },
+    { skill: data-analysis-interpretation, quote: "interprets data by processing and applying information technology tools" },
+    { skill: data-visualisation, quote: "interactive visualisations such as graphs and charts" },
+    { skill: results-communication, quote: "transform, prepare and communicate results" } ] }
+  "224115": { id: data-scientist, name: "Data Scientist（数据科学家）", industry: 数据与分析, skills: [
+    { skill: analytical-techniques, quote: "Applies analytical techniques and scientific procedures to large datasets" },
+    { skill: data-modelling-algorithms, quote: "creating advanced algorithms and data models" },
+    { skill: machine-learning, quote: "Builds and deploys machine learning frameworks" },
+    { skill: decision-support, quote: "obtain information for strategic planning and decision making" } ] }
+  "224116": { id: statistician, name: "Statistician（统计师）", industry: 数据与分析, skills: [
+    { skill: statistical-methods, quote: "Designs and applies statistical principles and techniques" },
+    { skill: data-collection-design, quote: "collecting, organising and interpreting quantifiable data" },
+    { skill: statistical-reporting, quote: "uses statistical methodologies to produce statistical reports and analyses" } ] }
+  "262111": { id: database-administrator, name: "Database Administrator（数据库管理员）", industry: 数据与分析, skills: [
+    { skill: database-administration, quote: "Plans, develops, configures, maintains and supports an organisation's database management system" },
+    { skill: db-security-integrity, quote: "optimal database integrity, security, backup, reliability and performance" } ] }
+  "261111": { id: ict-business-analyst, name: "ICT Business Analyst（ICT 业务分析师）", industry: 业务与产品, skills: [
+    { skill: requirements-elicitation, quote: "formulate and produce a requirements specification to create system and software solutions" },
+    { skill: stakeholder-communication, quote: "Identifies and communicates with users" } ] }
+  "261112": { id: systems-analyst, name: "Systems Analyst（系统分析师）", industry: 业务与产品, skills: [
+    { skill: process-analysis, quote: "Evaluates processes and methods used in existing ICT systems" },
+    { skill: system-improvement-proposals, quote: "proposes modifications, additional system components or new systems to meet user needs" } ] }
+  "261113": { id: ux-designer, name: "User Experience Designer（用户体验设计师）", industry: 业务与产品, baseline: [requirements-elicitation, ux-improvement-design, user-training-docs], skills: [
+    { skill: ux-research, quote: "user research and consultation" },
+    { skill: ux-design, quote: "strategy, design, branding" },
+    { skill: usability-testing, quote: "usability, function and testing" } ] }
+  "261211": { id: multimedia-specialist, name: "Multimedia Specialist（多媒体专家）", industry: 软件开发, baseline: [multimedia-production, web-development], skills: [
+    { skill: multimedia-production, quote: "Creates and manipulates computer animation, audio, video and graphic image files into multimedia programs" } ] }
+  "261212": { id: web-developer, name: "Web Developer（Web 开发者）", industry: 软件开发, skills: [
+    { skill: web-development, quote: "Plans, produces and maintains websites using web programming languages" },
+    { skill: web-tech-stack, quote: "software applications, technologies and databases together with specifications of user needs" },
+    { skill: cross-team-collaboration, quote: "often in conjunction with other ICT Professionals such as Business Analysts, Web Designers and network and usability specialists" } ] }
+  "261311": { id: analyst-programmer, name: "Analyst Programmer（分析程序员）", industry: 软件开发, skills: [
+    { skill: requirements-elicitation, quote: "Analyses user needs, produces requirements documentation and system plans" },
+    { skill: programming, quote: "encodes, tests, debugs, maintains and documents programs and applications" },
+    { skill: debugging-testing, quote: "encodes, tests, debugs, maintains and documents programs and applications" } ] }
+  "261312": { id: developer-programmer, name: "Developer Programmer（开发程序员）", industry: 软件开发, skills: [
+    { skill: software-design, quote: "Interprets specifications, technical designs and flow charts" },
+    { skill: programming, quote: "builds, maintains and modifies the code for software applications" },
+    { skill: secure-development, quote: "constructs technical specifications, including cyber security, from a business functional model" },
+    { skill: technical-documentation, quote: "tests and writes technical documentation" } ] }
+  "261313": { id: software-engineer, name: "Software Engineer（软件工程师）", industry: 软件开发, skills: [
+    { skill: software-design, quote: "Designs, develops, modifies, documents, tests, implements, installs and supports software applications and systems" },
+    { skill: programming, quote: "Designs, develops, modifies, documents, tests, implements, installs and supports software applications and systems" },
+    { skill: deployment-support, quote: "implements, installs and supports software applications and systems" } ] }
+  "261314": { id: software-tester, name: "Software Tester（软件测试员）", industry: 软件开发, skills: [
+    { skill: test-planning-scripts, quote: "Specifies, develops and writes test plans and test scripts, produces test cases" },
+    { skill: regression-automation-testing, quote: "carries out regression testing, and uses automated test software applications" },
+    { skill: defect-reporting, quote: "documents the results of tests in defect reports" } ] }
+  "261315": { id: cyber-security-engineer, name: "Cyber Security Engineer（网络安全工程师）", industry: 网络安全, skills: [
+    { skill: cybersecurity-software, quote: "Designs, develops, modifies, documents, tests, implements, installs and supports cybersecurity software applications and systems" },
+    { skill: system-integration, quote: "ensures they are fully integrated" },
+    { skill: secure-development, quote: "cybersecurity software applications and systems" } ] }
+  "261316": { id: devops-engineer, name: "DevOps Engineer（DevOps 工程师）", industry: 软件开发, skills: [
+    { skill: devops-collaboration, quote: "communication, collaboration, integration and automation" },
+    { skill: ci-cd-automation, quote: "automation to improve efficiency and workflow" },
+    { skill: cross-team-collaboration, quote: "across different specialist IT teams" } ] }
+  "262113": { id: systems-administrator, name: "Systems Administrator（系统管理员）", industry: 基础设施, skills: [
+    { skill: systems-administration, quote: "Plans, develops, installs, troubleshoots, maintains and supports an operating system and associated server hardware, software and databases" },
+    { skill: system-reliability-security, quote: "ensuring optimum system integrity, security, backup and performance" } ] }
+  "262116": { id: cyber-security-analyst, name: "Cyber Security Analyst（网络安全分析师）", industry: 网络安全, baseline: [disaster-recovery-planning, vendor-management], skills: [
+    { skill: vulnerability-assessment, quote: "Analyses and assesses vulnerabilities in the infrastructure (software, hardware, networks)" },
+    { skill: security-countermeasures, quote: "investigates available tools and countermeasures to remedy the detected vulnerabilities, and recommends solutions and best practices" },
+    { skill: incident-analysis-recovery, quote: "Analyses and assesses damage to the data/infrastructure as a result of security incidents" } ] }
+  "262117": { id: cyber-security-architect, name: "Cyber Security Architect（网络安全架构师）", industry: 网络安全, baseline: [disaster-recovery-planning, vendor-management], skills: [
+    { skill: security-architecture, quote: "Designs a security system or major components of a security system" },
+    { skill: team-leadership, quote: "may head a security design team building a new security system", importance: plus } ] }
+  "263111": { id: network-systems-engineer, name: "Computer Network and Systems Engineer（计算机网络与系统工程师）", industry: 基础设施, skills: [
+    { skill: network-engineering, quote: "Plans, develops, deploys, tests and optimises network and system services" },
+    { skill: configuration-management, quote: "taking responsibility for configuration management and overall operational readiness of network systems" },
+    { skill: troubleshooting-support, quote: "provides troubleshooting and fault-finding services for network problems" } ] }
+  "263112": { id: network-administrator, name: "Network Administrator（网络管理员）", industry: 基础设施, skills: [
+    { skill: network-admin-ops, quote: "Installs and maintains hardware and software, documents diagnosis and resolution of faults" },
+    { skill: access-security-admin, quote: "manages user passwords, security and inventory documentation" },
+    { skill: end-user-support, quote: "May also perform tasks such as help desk support and user training", importance: plus } ] }
+  "263113": { id: network-analyst, name: "Network Analyst（网络分析师）", industry: 基础设施, skills: [
+    { skill: network-architecture, quote: "Researches and analyses network architecture, and recommends policies and strategies for designing, planning and coordinating an organisation's network" },
+    { skill: network-monitoring, quote: "monitoring system performance, software and hardware upgrades, backups, support and network maintenance", importance: plus } ] }
+  "263211": { id: ict-qa-engineer, name: "ICT Quality Assurance Engineer（ICT 质量保证工程师）", industry: 基础设施, skills: [
+    { skill: qa-processes-audit, quote: "Creates, maintains and manages technical quality assurance processes and procedures" },
+    { skill: standards-compliance, quote: "audits systems to ensure compliance with, and adherence to, accredited internal and external industry quality standards and regulations" } ] }
+  "263212": { id: ict-support-engineer, name: "ICT Support Engineer（ICT 支持工程师）", industry: 基础设施, skills: [
+    { skill: support-procedures, quote: "Develops support procedures and strategies for systems, networks, operating systems and applications development" },
+    { skill: troubleshooting-support, quote: "diagnoses and resolves complex system problems" },
+    { skill: infrastructure-expertise, quote: "provides technical expertise and direction in support of system infrastructure and process improvements" } ] }

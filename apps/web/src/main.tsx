@@ -24,7 +24,7 @@ function App() {
     setFrom(r);
     const d = await api.role(r.id);
     setFromDetail(d);
-    setHave(new Set(d.skills.map((s) => s.skillId))); // 按现岗位预填
+    setHave(new Set(d.skills.filter((s) => s.importance === 'core').map((s) => s.skillId))); // 按现岗位预填：仅岗位级核心技能，不含组级基线
     setStep('to');
   };
   const pickTo = async (r: RoleSummary) => {
