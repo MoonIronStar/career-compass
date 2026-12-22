@@ -1,0 +1,28 @@
+# ANZSCO 2022（薪资与岗位的主键）→ OSCA 2024 v1.0（逐职业 main tasks 的来源）。
+# 依据 ABS 官方对照表（OSCA correspondence tables，Table 5），scripts/fetch-osca.ts 校验每一对都在官方表中。
+# match：exact=官方表未标部分对应；partial=官方表标 p；split=一个 ANZSCO 拆成多个 OSCA 职业，这里只取同名的一个。
+# osca: null 表示不取用（理由见 reason），该岗位的 OSCA 技能记为「待核实」。「取哪一个」是代拟判断，可推翻。
+"135112": { osca: "113232", match: exact }
+"224114": { osca: "223231", match: exact }
+"224115": { osca: "223234", match: exact }
+"224116": { osca: "223133", match: exact }
+"262111": { osca: "271231", match: exact }
+"261111": { osca: "273232", match: split }
+"261112": { osca: "273234", match: split }
+"261113": { osca: "242132", match: exact }
+"261211": { osca: "242131", match: partial }
+"261212": { osca: "273132", match: partial }
+"261311": { osca: null, reason: "ABS 对照表把分析程序员并入 OSCA 273333 Software Engineer（部分对应），没有独立职业，不借用其任务" }
+"261312": { osca: null, reason: "ABS 对照表把开发程序员并入 OSCA 273333 Software Engineer（部分对应），没有独立职业，不借用其任务" }
+"261313": { osca: "273333", match: partial }
+"261314": { osca: "272233", match: partial }
+"261315": { osca: "271135", match: exact }
+"261316": { osca: "273332", match: split }
+"262113": { osca: "271232", match: exact }
+"262116": { osca: "271133", match: exact }
+"262117": { osca: "271134", match: exact }
+"263111": { osca: "272131", match: partial }
+"263112": { osca: "272132", match: exact }
+"263113": { osca: null, reason: "OSCA 把网络分析师并入 272131 ICT Network and Systems Engineer（部分对应），没有独立职业，不借用其任务" }
+"263211": { osca: "272231", match: exact }
+"263212": { osca: "272232", match: exact }

@@ -1,0 +1,553 @@
+{
+ "retrievedAt": "2026-12-22",
+ "release": "OSCA 2024 Version 1.0",
+ "licence": "CC BY 4.0",
+ "files": [
+  "https://www.abs.gov.au/statistics/classifications/osca-occupation-standard-classification-australia/2024-version-1-0/data-downloads/OSCA%20Category%20Descriptions.xlsx",
+  "https://www.abs.gov.au/statistics/classifications/osca-occupation-standard-classification-australia/2024-version-1-0/data-downloads/OSCA%20correspondence%20tables%20v2.xlsx"
+ ],
+ "correspondence": {
+  "135112": [
+   {
+    "osca": "113232",
+    "title": "ICT Project Manager",
+    "partial": false
+   }
+  ],
+  "224114": [
+   {
+    "osca": "223231",
+    "title": "Data Analyst",
+    "partial": false
+   }
+  ],
+  "224115": [
+   {
+    "osca": "223234",
+    "title": "Data Scientist",
+    "partial": false
+   }
+  ],
+  "224116": [
+   {
+    "osca": "223133",
+    "title": "Statistician",
+    "partial": false
+   }
+  ],
+  "261111": [
+   {
+    "osca": "223431",
+    "title": "Enterprise Architect",
+    "partial": false
+   },
+   {
+    "osca": "273231",
+    "title": "Cloud Architect",
+    "partial": false
+   },
+   {
+    "osca": "273232",
+    "title": "ICT Business Analyst",
+    "partial": false
+   },
+   {
+    "osca": "273233",
+    "title": "Solution Architect",
+    "partial": true
+   }
+  ],
+  "261112": [
+   {
+    "osca": "273233",
+    "title": "Solution Architect",
+    "partial": true
+   },
+   {
+    "osca": "273234",
+    "title": "Systems Analyst",
+    "partial": false
+   }
+  ],
+  "261113": [
+   {
+    "osca": "242132",
+    "title": "UI / UX Designer",
+    "partial": false
+   }
+  ],
+  "261211": [
+   {
+    "osca": "242131",
+    "title": "Multimedia Designer",
+    "partial": true
+   },
+   {
+    "osca": "273131",
+    "title": "Digital Game Developer",
+    "partial": true
+   },
+   {
+    "osca": "273132",
+    "title": "Web Developer",
+    "partial": true
+   }
+  ],
+  "261212": [
+   {
+    "osca": "273132",
+    "title": "Web Developer",
+    "partial": true
+   },
+   {
+    "osca": "273333",
+    "title": "Software Engineer",
+    "partial": true
+   }
+  ],
+  "261311": [
+   {
+    "osca": "273333",
+    "title": "Software Engineer",
+    "partial": true
+   }
+  ],
+  "261312": [
+   {
+    "osca": "273333",
+    "title": "Software Engineer",
+    "partial": true
+   }
+  ],
+  "261313": [
+   {
+    "osca": "223232",
+    "title": "Data Architect",
+    "partial": false
+   },
+   {
+    "osca": "223233",
+    "title": "Data Engineer",
+    "partial": false
+   },
+   {
+    "osca": "273233",
+    "title": "Solution Architect",
+    "partial": true
+   },
+   {
+    "osca": "273333",
+    "title": "Software Engineer",
+    "partial": true
+   }
+  ],
+  "261314": [
+   {
+    "osca": "272233",
+    "title": "ICT Test Analyst",
+    "partial": true
+   }
+  ],
+  "261315": [
+   {
+    "osca": "271135",
+    "title": "Cyber Security Engineer",
+    "partial": false
+   }
+  ],
+  "261316": [
+   {
+    "osca": "273331",
+    "title": "Cloud Engineer",
+    "partial": false
+   },
+   {
+    "osca": "273332",
+    "title": "DevOps Engineer",
+    "partial": false
+   }
+  ],
+  "262111": [
+   {
+    "osca": "271231",
+    "title": "Database Administrator",
+    "partial": false
+   }
+  ],
+  "262113": [
+   {
+    "osca": "271232",
+    "title": "Systems Administrator",
+    "partial": false
+   }
+  ],
+  "262116": [
+   {
+    "osca": "271133",
+    "title": "Cyber Security Analyst",
+    "partial": false
+   }
+  ],
+  "262117": [
+   {
+    "osca": "271134",
+    "title": "Cyber Security Architect",
+    "partial": false
+   }
+  ],
+  "263111": [
+   {
+    "osca": "272131",
+    "title": "ICT Network and Systems Engineer",
+    "partial": true
+   }
+  ],
+  "263112": [
+   {
+    "osca": "272132",
+    "title": "Network Administrator",
+    "partial": false
+   }
+  ],
+  "263113": [
+   {
+    "osca": "272131",
+    "title": "ICT Network and Systems Engineer",
+    "partial": true
+   },
+   {
+    "osca": "272133",
+    "title": "Network Architect",
+    "partial": false
+   }
+  ],
+  "263211": [
+   {
+    "osca": "272231",
+    "title": "ICT Quality Assurance Engineer",
+    "partial": false
+   }
+  ],
+  "263212": [
+   {
+    "osca": "272232",
+    "title": "ICT Support Engineer",
+    "partial": false
+   }
+  ]
+ },
+ "occupations": {
+  "113232": {
+   "title": "ICT Project Manager",
+   "lead": "Plans, organises, directs, controls and coordinates quality accredited ICT projects. Accountable for day-to-day operations of resourcing, scheduling, prioritisation and task coordination, and meeting project milestones, objectives and deliverables within agreed timeframes and budgets.",
+   "skillLevel": "1",
+   "tasks": [
+    "Manages the entire lifecycle of ICT projects, including initiation, planning, execution, monitoring and closure",
+    "Manages the selection, implementation and integration of new technology solutions into ICT projects",
+    "Creates detailed project plans to outline deliverables, timelines, resource allocation and budgeting specific to ICT projects",
+    "Identifies, analyses and manages risks associated with ICT projects to ensure smooth execution and delivery",
+    "Implements and maintains quality assurance processes to ensure that ICT projects meet specified standards and requirements",
+    "Manages multidisciplinary teams of various ICT professionals to ensure efficient project execution"
+   ],
+   "url": "https://www.abs.gov.au/statistics/classifications/osca-occupation-standard-classification-australia/2024-version-1-0/browse-classification/1/11/113/1132/113232"
+  },
+  "223133": {
+   "title": "Statistician",
+   "lead": "Applies statistical principles to design experiments, surveys and other quantitative studies. Uses statistical techniques to collect, organise, analyse and interpret data. Uses and develops statistical methods to solve problems in all areas of the sciences, engineering, health, technology, social sciences, business, government, industry and commerce.",
+   "skillLevel": "1",
+   "tasks": [
+    "Evaluates, processes, analyses and interprets data",
+    "Produces relevant statistics to describe and infer trends and patterns",
+    "Applies models to experimental observations, and adjusts and recasts the models",
+    "Evaluates and describes the reliability and utility of source information",
+    "Liaises with management and clients to determine the area to be surveyed or examined",
+    "Plans and organises surveys and other statistical collections, and designs questionnaires",
+    "Reports significant differences in relationships among sources of data",
+    "Uses numerical analysis methods to develop algorithms and perform computations"
+   ],
+   "url": "https://www.abs.gov.au/statistics/classifications/osca-occupation-standard-classification-australia/2024-version-1-0/browse-classification/2/22/223/2231/223133"
+  },
+  "223231": {
+   "title": "Data Analyst",
+   "lead": "Gathers, processes, analyses and interprets data using data analytical tools. Communicates findings through reports and data visualisations, such as charts and infographics.",
+   "skillLevel": "1",
+   "tasks": [
+    "Sets up processes to securely collect, store, process and validate data",
+    "Evaluates the accuracy and reliability of data",
+    "Analyses and interprets data to produce relevant statistics to describe and infer trends and patterns, solve problems and answer data-related queries",
+    "Applies data analytics and visualisation techniques to gain business insights",
+    "Prepares presentations and/or writes reports to communicate findings and support strategic decision-making",
+    "Implements and/or follows data management processes to ensure data is used ethically and in compliance with data governance standards and strategies",
+    "May write custom scripts and code in programming language to conduct analytical tasks"
+   ],
+   "url": "https://www.abs.gov.au/statistics/classifications/osca-occupation-standard-classification-australia/2024-version-1-0/browse-classification/2/22/223/2232/223231"
+  },
+  "223234": {
+   "title": "Data Scientist",
+   "lead": "Applies analytical techniques and scientific procedures to datasets by creating algorithms and using statistical models. Builds and deploys analytics frameworks, such as machine learning, to obtain information for strategic planning and decision-making.",
+   "skillLevel": "1",
+   "tasks": [
+    "Prepares data for analysis, cleans data, and recognises and overcomes data anomalies",
+    "Applies analytics techniques that incorporate mathematical, statistical, programming and database skills",
+    "Builds and deploys machine learning and artificial intelligence frameworks",
+    "Applies models to data, and evaluates and adjusts models to discover trends and extract insights",
+    "Presents data-driven findings and outcomes to key decision-makers and stakeholders",
+    "Provides strategic input and innovation to organisational data science initiatives"
+   ],
+   "url": "https://www.abs.gov.au/statistics/classifications/osca-occupation-standard-classification-australia/2024-version-1-0/browse-classification/2/22/223/2232/223234"
+  },
+  "242131": {
+   "title": "Multimedia Designer",
+   "lead": "Plans, designs and produces digitally delivered information, promotional content, instructional material and entertainment through online and recorded digital media.",
+   "skillLevel": "1",
+   "tasks": [
+    "Plans and designs the layout and structure of digital multimedia projects for use in various media contexts such as advertising campaigns, educational presentations and social media material",
+    "Uses specialised software, static and animated information, text, pictures, video and sound to produce content for an intended audience and purpose",
+    "Develops multimedia prototypes, mock-ups and storyboards that incorporate voice, images and text",
+    "Researches and selects appropriate software, tools and technologies for multimedia production"
+   ],
+   "url": "https://www.abs.gov.au/statistics/classifications/osca-occupation-standard-classification-australia/2024-version-1-0/browse-classification/2/24/242/2421/242131"
+  },
+  "242132": {
+   "title": "UI / UX Designer",
+   "lead": "Designs, develops and optimises the user interface and user experience of apps, websites or products, using digital tools, user research and consultation, interactive and visual design, and usability function and testing.",
+   "skillLevel": "1",
+   "tasks": [
+    "Conducts user requirement analysis and creates user flows, journey maps, personas, scenarios and task analysis to inform design decisions",
+    "Creates new designs, including wireframes, prototypes and visual designs, for app and web user interfaces",
+    "Plans, estimates and executes discovery and design processes using customer-centred design principles and usability testing methods",
+    "Tests and rapidly translates research findings into design solutions",
+    "Conducts discovery activities and workshops to gain quantitative and qualitative insights to improve apps and websites",
+    "Aligns business goals and customer needs into digital strategies and designs",
+    "Ensures that designs adhere to relevant guidelines or standards for accessibility"
+   ],
+   "url": "https://www.abs.gov.au/statistics/classifications/osca-occupation-standard-classification-australia/2024-version-1-0/browse-classification/2/24/242/2421/242132"
+  },
+  "271133": {
+   "title": "Cyber Security Analyst",
+   "lead": "Analyses and assesses vulnerability in infrastructure (software, hardware and networks), investigates available tools and countermeasures to remedy detected vulnerabilities, and recommends solutions and best practices. Analyses and assesses damage to data/infrastructure as a result of security incidents, examines available recovery tools and processes, and recommends solutions.",
+   "skillLevel": "1",
+   "tasks": [
+    "Performs assessments on systems, networks and applications to identify and prioritise potential security risks",
+    "Coordinates, analyses and investigates security risk incidents and breaches to determine the root cause, and develops mitigation controls and strategies",
+    "Conducts research on cyber threats and weaknesses to develop and maintain knowledge of the cyber threat landscape",
+    "Develops and executes threat intelligence strategies for future threats and protects against potential attacks",
+    "Conducts risk assessments to identify security loopholes and weaknesses in IT systems",
+    "Conducts malware analysis to identify and mitigate potential threats to systems and networks",
+    "Analyses alerts and data from security products, web proxies, network security devices, and vulnerable scan and management systems"
+   ],
+   "url": "https://www.abs.gov.au/statistics/classifications/osca-occupation-standard-classification-australia/2024-version-1-0/browse-classification/2/27/271/2711/271133"
+  },
+  "271134": {
+   "title": "Cyber Security Architect",
+   "lead": "Designs a security system or major components of a security system, and may head a security design team building a new security system.",
+   "skillLevel": "1",
+   "tasks": [
+    "Develops and implements cyber security strategy and architecture",
+    "Designs and maintains security controls and processes to protect systems, networks and data",
+    "Reviews system security measures, and recommends and implements enhancements",
+    "Collaborates with other ICT and business departments to align security measures with security standards, policies and regulations",
+    "Stays updated on cyber security threats, and recommends new security technology and strategy improvements",
+    "Implements new cyber security solutions and technologies",
+    "Provides guidance to ICT staff on security best practices",
+    "Develops and maintains cyber security reference architecture for consistent security controls",
+    "Implements incident response and disaster recovery plans"
+   ],
+   "url": "https://www.abs.gov.au/statistics/classifications/osca-occupation-standard-classification-australia/2024-version-1-0/browse-classification/2/27/271/2711/271134"
+  },
+  "271135": {
+   "title": "Cyber Security Engineer",
+   "lead": "Designs, develops, modifies, documents, tests, implements, installs and supports cyber security software applications and systems to ensure they are fully integrated.",
+   "skillLevel": "1",
+   "tasks": [
+    "Develops, implements and integrates secure coding practices, and conducts security testing and vulnerability assessments for software and systems",
+    "Collaborates with developers to identify and remediate security issues",
+    "Develops and implements secure software development lifecycle processes and methodologies",
+    "Integrates security controls into development processes",
+    "Participates in code reviews and provides security guidance",
+    "Assesses security of third-party software components and libraries used in software and applications",
+    "Develops and implements secure application programming interfaces and libraries for use in software and applications",
+    "Performs code analysis scan on software binaries"
+   ],
+   "url": "https://www.abs.gov.au/statistics/classifications/osca-occupation-standard-classification-australia/2024-version-1-0/browse-classification/2/27/271/2711/271135"
+  },
+  "271231": {
+   "title": "Database Administrator",
+   "lead": "Plans, designs, configures, maintains and supports an organisation's database management system in accordance with user requirements, ensuring optimal database integrity, security, backup, reliability and performance.",
+   "skillLevel": "1",
+   "tasks": [
+    "Designs and implements database structures to optimise system performance and data storage efficiency",
+    "Monitors and optimises database performance using various techniques such as indexing and fine-tuning queries",
+    "Implements and maintains security protocols to protect databases from unauthorised access or breaches",
+    "Performs regular data backups and recovery tasks to ensure data integrity and availability",
+    "Coordinates database updates and migrations, including database software installation, configuration and patch management",
+    "Develops disaster recovery plans to protect data from any potential loss or corruption"
+   ],
+   "url": "https://www.abs.gov.au/statistics/classifications/osca-occupation-standard-classification-australia/2024-version-1-0/browse-classification/2/27/271/2712/271231"
+  },
+  "271232": {
+   "title": "Systems Administrator",
+   "lead": "Plans, develops, installs, troubleshoots, maintains and supports an operating system and associated server hardware, software and databases, ensuring optimum system integrity, security, backup and performance.",
+   "skillLevel": "1",
+   "tasks": [
+    "Installs, configures and maintains server hardware, software, operating systems and databases infrastructure",
+    "Diagnoses and resolves hardware, software and network connectivity issues to ensure uninterrupted system operation",
+    "Conducts regular system backups and recovery procedures, ensuring data safety and integrity",
+    "Facilitates IT infrastructure changes through change management processes, in accordance with organisational protocols",
+    "Provides system related technical support and guidance to end users",
+    "Manages user accounts, permissions and security policies to ensure data security and compliance with regulations"
+   ],
+   "url": "https://www.abs.gov.au/statistics/classifications/osca-occupation-standard-classification-australia/2024-version-1-0/browse-classification/2/27/271/2712/271232"
+  },
+  "272131": {
+   "title": "ICT Network and Systems Engineer",
+   "lead": "Designs, implements, monitors and maintains computer networks, systems and infrastructure, and takes responsibility for configuration, installation and maintenance of computer hardware and software. Develops, documents and implements project plans and procedures, including for network security. Develops testing procedures, performs audits on computer hardware, software, networks, systems and infrastructure, and provides technical support where required.",
+   "skillLevel": "1",
+   "tasks": [
+    "Builds, implements, monitors and maintains computer networks and systems",
+    "Researches, analyses, manages and monitors network infrastructure",
+    "Ensures the ongoing performance of networks and systems",
+    "Develops and modifies software and network programs through use of programming code",
+    "Configures, installs and maintains computer hardware and software",
+    "Develops and documents project plans and procedures regarding system configuration, incident resolutions, and system and network maintenance",
+    "Plans, develops and implements network security measures, policies and procedures",
+    "Develops testing procedures and audits computer hardware, software, networks and systems",
+    "Provides technical support to resolve computer network and system issues"
+   ],
+   "url": "https://www.abs.gov.au/statistics/classifications/osca-occupation-standard-classification-australia/2024-version-1-0/browse-classification/2/27/272/2721/272131"
+  },
+  "272132": {
+   "title": "Network Administrator",
+   "lead": "Installs and maintains hardware and software, implements, monitors and optimises network environments and infrastructure, documents diagnosis and resolution of network-related incidents, manages network security, and attends to other operational tasks. May also perform tasks such as help desk technical support and user training.",
+   "skillLevel": "1",
+   "tasks": [
+    "Monitors, maintains and optimises network environments and infrastructure",
+    "Coordinates, installs and maintains computer software and hardware",
+    "Implements, maintains, improves and audits security measures to ensure network security",
+    "Troubleshoots and provides technical support for network-related incidents",
+    "Reviews and updates policies, procedures and documentation relating to network design, infrastructure and security",
+    "Coordinates backup management of all local resources to prevent loss of information"
+   ],
+   "url": "https://www.abs.gov.au/statistics/classifications/osca-occupation-standard-classification-australia/2024-version-1-0/browse-classification/2/27/272/2721/272132"
+  },
+  "272231": {
+   "title": "ICT Quality Assurance Engineer",
+   "lead": "Creates, maintains and manages technical quality assurance processes and procedures to assess efficiency, validity, value and functional performance of computer systems and environments. Audits systems to ensure compliance with accredited internal and external industry quality standards and regulations.",
+   "skillLevel": "1",
+   "tasks": [
+    "Develops and implements quality assurance plans, policies, standards and procedures for ICT systems, software and environments",
+    "Conducts ICT system audits and assessments to identify non-compliance with quality assurance standards, regulatory requirements and accreditation standards",
+    "Creates and oversees manual and automated tests of software and systems",
+    "Develops corrective actions and improvement plans to address quality issues or non-compliance",
+    "Coordinates and collaborates with cross-functional teams to ensure consistent application of quality assurance processes and procedures",
+    "May supervise the work of ICT quality assurance teams"
+   ],
+   "url": "https://www.abs.gov.au/statistics/classifications/osca-occupation-standard-classification-australia/2024-version-1-0/browse-classification/2/27/272/2722/272231"
+  },
+  "272232": {
+   "title": "ICT Support Engineer",
+   "lead": "Develops support procedures and strategies for systems, networks, operating systems and applications development. Solves problems and provides technical expertise and direction in support of system infrastructure and process improvements, and diagnoses and resolves complex system problems.",
+   "skillLevel": "1",
+   "tasks": [
+    "Diagnoses and resolves technical problems related to hardware, software, networks and systems",
+    "Prioritises and triages incoming incidents and service requests to ensure timely response and escalation",
+    "Diagnoses functionality errors and faults in systems and programming code to ensure systems perform to specification",
+    "Develops, conducts and provides technical guidance and training in application software and operational procedures",
+    "Performs system reviews and assessments, and recommends hardware and software strategies and directions"
+   ],
+   "url": "https://www.abs.gov.au/statistics/classifications/osca-occupation-standard-classification-australia/2024-version-1-0/browse-classification/2/27/272/2722/272232"
+  },
+  "272233": {
+   "title": "ICT Test Analyst",
+   "lead": "Specifies, develops and executes test plans and test scripts, produces test cases, carries out testing using various techniques, and documents the results of tests in defect reports and related documentation. Uses automated test software applications to test the behaviour, functionality and integrity of ICT software and systems.",
+   "skillLevel": "1",
+   "tasks": [
+    "Tests, identifies and diagnoses functionality errors and faults in software and/or systems",
+    "Defines user acceptance scenarios based on business requirements",
+    "Develops test plans outlining strategy, scope, resources and timelines for testing software and/or systems",
+    "Develops test cases describing the input, execution conditions and expected output of systems to examine functionality",
+    "Creates and maintains test documentation such as procedural and operational manuals, as well as test cases and test reports",
+    "Conducts unit, integration and functional testing to ensure software meets requirements",
+    "Tests software across different platforms, browsers, operating systems and devices",
+    "Provides feedback and recommendations based on analysis of test results, and ensures it aligns with business requirements and specifications",
+    "May automate software and/or system test cases using testing tools and frameworks",
+    "May undertake system performance, load and stress testing"
+   ],
+   "url": "https://www.abs.gov.au/statistics/classifications/osca-occupation-standard-classification-australia/2024-version-1-0/browse-classification/2/27/272/2722/272233"
+  },
+  "273132": {
+   "title": "Web Developer",
+   "lead": "Plans, produces and maintains websites using web programming languages, software applications, technologies and databases together with specifications of user needs, often in conjunction with other ICT Professionals such as ICT Business Analysts, Web Designers and network and usability specialists.",
+   "skillLevel": "1",
+   "tasks": [
+    "Designs, develops and maintains websites using various programming languages",
+    "Collaborates with other ICT Professionals to plan and produce websites that meet user needs and requirements",
+    "Builds responsive and accessible websites that comply with web accessibility guidelines",
+    "Uses content management systems to manage website content and data",
+    "Ensures websites are optimised for performance, security and compatibility with different devices and browsers",
+    "Develops and tests code to ensure that it meets industry standards, is properly structured, and is compatible with different platforms and operating systems",
+    "Creates and manages databases to support the functionality of web applications and websites",
+    "Designs and develops web applications such as online forms and e-commerce platforms, that provide value to users",
+    "Creates and updates website content such as text, images and multimedia"
+   ],
+   "url": "https://www.abs.gov.au/statistics/classifications/osca-occupation-standard-classification-australia/2024-version-1-0/browse-classification/2/27/273/2731/273132"
+  },
+  "273232": {
+   "title": "ICT Business Analyst",
+   "lead": "Identifies and communicates with users to formulate and produce a requirements specification to create system and software solutions.",
+   "skillLevel": "1",
+   "tasks": [
+    "Gathers requirements from stakeholders to define business, technical and functional needs and specifications of a project",
+    "Analyses and interprets data to understand trends to inform ICT systems decisions",
+    "Maps business processes and systems using techniques such as business process modelling",
+    "Evaluates risks associated with ICT initiatives and recommends mitigations",
+    "Creates functional and technical specifications, use cases and workflow diagrams to communicate requirements",
+    "Develops and implements training programs for users, and provides support to ensure effective use of ICT systems"
+   ],
+   "url": "https://www.abs.gov.au/statistics/classifications/osca-occupation-standard-classification-australia/2024-version-1-0/browse-classification/2/27/273/2732/273232"
+  },
+  "273234": {
+   "title": "Systems Analyst",
+   "lead": "Evaluates processes and methods used in existing ICT systems and proposes modifications, additional system components or new systems to meet user needs as expressed in specifications and other documentation.",
+   "skillLevel": "1",
+   "tasks": [
+    "Analyses existing business processes and systems to identify issues, errors and areas for improvement",
+    "Collaborates with stakeholders to determine system requirements",
+    "Creates functional solutions and system test plans to meet quality expectations",
+    "Develops functional specifications for use by system developers",
+    "Tests and troubleshoots system changes"
+   ],
+   "url": "https://www.abs.gov.au/statistics/classifications/osca-occupation-standard-classification-australia/2024-version-1-0/browse-classification/2/27/273/2732/273234"
+  },
+  "273332": {
+   "title": "DevOps Engineer",
+   "lead": "Facilitates and undertakes communication, collaboration, integration and automation to improve efficiency and workflow across different specialist IT teams.",
+   "skillLevel": "1",
+   "tasks": [
+    "Leads and coordinates software development and operations, including continuous integration, continuous delivery, code deployment and system automation",
+    "Promotes collaboration between development teams and operations teams",
+    "Deploys applications or updates systems to ensure uniformity between networks, servers and automation elements within a given environment",
+    "Automates software and infrastructure deployment using automation tools to improve the software development life cycle",
+    "Implements and manages containerisation technologies",
+    "Conducts performance testing and tuning to optimise the performance and stability of operational infrastructure",
+    "Automates security testing and vulnerability scanning across the entire software development lifecycle"
+   ],
+   "url": "https://www.abs.gov.au/statistics/classifications/osca-occupation-standard-classification-australia/2024-version-1-0/browse-classification/2/27/273/2733/273332"
+  },
+  "273333": {
+   "title": "Software Engineer",
+   "lead": "Designs, develops, modifies, documents, tests and maintains software applications and systems using programming languages and development tools.",
+   "skillLevel": "1",
+   "tasks": [
+    "Designs and implements software architectures to solve complex technical issues in alignment with specified requirements",
+    "Writes, tests and debugs code to ensure functionality, efficiency and adherence to quality accredited standards",
+    "Performs code reviews and optimises algorithms to ensure software quality, maintainability and adherence to best practices",
+    "Implements and manages software development processes and tools",
+    "Identifies, assesses and mitigates potential risks throughout software development",
+    "Collaborates with cross-functional teams to integrate software solutions within broader system infrastructures",
+    "Documents software designs, workflows and user manuals to guide stakeholders and end-users"
+   ],
+   "url": "https://www.abs.gov.au/statistics/classifications/osca-occupation-standard-classification-australia/2024-version-1-0/browse-classification/2/27/273/2733/273333"
+  }
+ }
+}

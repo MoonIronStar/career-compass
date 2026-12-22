@@ -7,6 +7,7 @@
     "apps/*"
   ],
   "scripts": {
+    "data:osca": "tsx scripts/fetch-osca.ts",
     "data:build": "tsx scripts/build-data.ts",
     "data:abs": "tsx scripts/fetch-abs-anzsco.ts",
     "data:roles": "tsx scripts/gen-abs-roles.ts",
