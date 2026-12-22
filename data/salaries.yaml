@@ -1,0 +1,195 @@
+# 由 scripts/build-ato-salaries.ts 生成，勿手改。
+# 指标：ATO 2023–24 Table 15A，全体个人（含兼职）的工薪收入（salary or wage income）中位数/平均，澳元/年；非全职等价年薪。
+# estimated=true：尚无通过 TVD 检验的区间，只展示中位数/平均。
+- anzsco: "135112"
+  year: 2023-24
+  individuals: 34693
+  salary:
+    median: 145168
+    mean: 150394
+    estimated: true
+  source: https://data.gov.au/data/dataset/faea4485-f407-457d-97f8-3f0822ccd654/resource/3286e287-ee87-4be4-87b2-56c5c6602009/download/ts24individual15occupationsex.xlsx
+- anzsco: "224114"
+  year: 2023-24
+  individuals: 14837
+  salary:
+    median: 89634
+    mean: 90970
+    estimated: true
+  source: https://data.gov.au/data/dataset/faea4485-f407-457d-97f8-3f0822ccd654/resource/3286e287-ee87-4be4-87b2-56c5c6602009/download/ts24individual15occupationsex.xlsx
+- anzsco: "224115"
+  year: 2023-24
+  individuals: 3332
+  salary:
+    median: 105143
+    mean: 107277
+    estimated: true
+  source: https://data.gov.au/data/dataset/faea4485-f407-457d-97f8-3f0822ccd654/resource/3286e287-ee87-4be4-87b2-56c5c6602009/download/ts24individual15occupationsex.xlsx
+- anzsco: "224116"
+  year: 2023-24
+  individuals: 2345
+  salary:
+    median: 111413
+    mean: 119835
+    estimated: true
+  source: https://data.gov.au/data/dataset/faea4485-f407-457d-97f8-3f0822ccd654/resource/3286e287-ee87-4be4-87b2-56c5c6602009/download/ts24individual15occupationsex.xlsx
+- anzsco: "261111"
+  year: 2023-24
+  individuals: 46789
+  salary:
+    median: 119229
+    mean: 123441
+    estimated: true
+  source: https://data.gov.au/data/dataset/faea4485-f407-457d-97f8-3f0822ccd654/resource/3286e287-ee87-4be4-87b2-56c5c6602009/download/ts24individual15occupationsex.xlsx
+- anzsco: "261112"
+  year: 2023-24
+  individuals: 13055
+  salary:
+    median: 119204
+    mean: 125940
+    estimated: true
+  source: https://data.gov.au/data/dataset/faea4485-f407-457d-97f8-3f0822ccd654/resource/3286e287-ee87-4be4-87b2-56c5c6602009/download/ts24individual15occupationsex.xlsx
+- anzsco: "261113"
+  year: 2023-24
+  individuals: 1297
+  salary:
+    median: 96090
+    mean: 96929
+    estimated: true
+  source: https://data.gov.au/data/dataset/faea4485-f407-457d-97f8-3f0822ccd654/resource/3286e287-ee87-4be4-87b2-56c5c6602009/download/ts24individual15occupationsex.xlsx
+- anzsco: "261211"
+  year: 2023-24
+  individuals: 2853
+  salary:
+    median: 77289
+    mean: 86525
+    estimated: true
+  source: https://data.gov.au/data/dataset/faea4485-f407-457d-97f8-3f0822ccd654/resource/3286e287-ee87-4be4-87b2-56c5c6602009/download/ts24individual15occupationsex.xlsx
+- anzsco: "261212"
+  year: 2023-24
+  individuals: 5600
+  salary:
+    median: 114401
+    mean: 116471
+    estimated: true
+  source: https://data.gov.au/data/dataset/faea4485-f407-457d-97f8-3f0822ccd654/resource/3286e287-ee87-4be4-87b2-56c5c6602009/download/ts24individual15occupationsex.xlsx
+- anzsco: "261311"
+  year: 2023-24
+  individuals: 8581
+  salary:
+    median: 122234
+    mean: 126060
+    estimated: true
+  source: https://data.gov.au/data/dataset/faea4485-f407-457d-97f8-3f0822ccd654/resource/3286e287-ee87-4be4-87b2-56c5c6602009/download/ts24individual15occupationsex.xlsx
+- anzsco: "261312"
+  year: 2023-24
+  individuals: 47545
+  salary:
+    median: 117992
+    mean: 122258
+    estimated: true
+  source: https://data.gov.au/data/dataset/faea4485-f407-457d-97f8-3f0822ccd654/resource/3286e287-ee87-4be4-87b2-56c5c6602009/download/ts24individual15occupationsex.xlsx
+- anzsco: "261313"
+  year: 2023-24
+  individuals: 84585
+  salary:
+    median: 132758
+    mean: 135788
+    estimated: true
+  source: https://data.gov.au/data/dataset/faea4485-f407-457d-97f8-3f0822ccd654/resource/3286e287-ee87-4be4-87b2-56c5c6602009/download/ts24individual15occupationsex.xlsx
+- anzsco: "261314"
+  year: 2023-24
+  individuals: 7771
+  salary:
+    median: 106142
+    mean: 107317
+    estimated: true
+  source: https://data.gov.au/data/dataset/faea4485-f407-457d-97f8-3f0822ccd654/resource/3286e287-ee87-4be4-87b2-56c5c6602009/download/ts24individual15occupationsex.xlsx
+- anzsco: "261315"
+  year: 2023-24
+  individuals: 2003
+  salary:
+    median: 133128
+    mean: 135653
+    estimated: true
+  source: https://data.gov.au/data/dataset/faea4485-f407-457d-97f8-3f0822ccd654/resource/3286e287-ee87-4be4-87b2-56c5c6602009/download/ts24individual15occupationsex.xlsx
+- anzsco: "261316"
+  year: 2023-24
+  individuals: 666
+  salary:
+    median: 109093
+    mean: 108034
+    estimated: true
+  source: https://data.gov.au/data/dataset/faea4485-f407-457d-97f8-3f0822ccd654/resource/3286e287-ee87-4be4-87b2-56c5c6602009/download/ts24individual15occupationsex.xlsx
+- anzsco: "262111"
+  year: 2023-24
+  individuals: 6711
+  salary:
+    median: 94138
+    mean: 99799
+    estimated: true
+  source: https://data.gov.au/data/dataset/faea4485-f407-457d-97f8-3f0822ccd654/resource/3286e287-ee87-4be4-87b2-56c5c6602009/download/ts24individual15occupationsex.xlsx
+- anzsco: "262113"
+  year: 2023-24
+  individuals: 21835
+  salary:
+    median: 104077
+    mean: 109988
+    estimated: true
+  source: https://data.gov.au/data/dataset/faea4485-f407-457d-97f8-3f0822ccd654/resource/3286e287-ee87-4be4-87b2-56c5c6602009/download/ts24individual15occupationsex.xlsx
+- anzsco: "262116"
+  year: 2023-24
+  individuals: 4070
+  salary:
+    median: 99733
+    mean: 108663
+    estimated: true
+  source: https://data.gov.au/data/dataset/faea4485-f407-457d-97f8-3f0822ccd654/resource/3286e287-ee87-4be4-87b2-56c5c6602009/download/ts24individual15occupationsex.xlsx
+- anzsco: "262117"
+  year: 2023-24
+  individuals: 664
+  salary:
+    median: 180327
+    mean: 181966
+    estimated: true
+  source: https://data.gov.au/data/dataset/faea4485-f407-457d-97f8-3f0822ccd654/resource/3286e287-ee87-4be4-87b2-56c5c6602009/download/ts24individual15occupationsex.xlsx
+- anzsco: "263111"
+  year: 2023-24
+  individuals: 23257
+  salary:
+    median: 128059
+    mean: 134560
+    estimated: true
+  source: https://data.gov.au/data/dataset/faea4485-f407-457d-97f8-3f0822ccd654/resource/3286e287-ee87-4be4-87b2-56c5c6602009/download/ts24individual15occupationsex.xlsx
+- anzsco: "263112"
+  year: 2023-24
+  individuals: 6103
+  salary:
+    median: 108420
+    mean: 115154
+    estimated: true
+  source: https://data.gov.au/data/dataset/faea4485-f407-457d-97f8-3f0822ccd654/resource/3286e287-ee87-4be4-87b2-56c5c6602009/download/ts24individual15occupationsex.xlsx
+- anzsco: "263113"
+  year: 2023-24
+  individuals: 6104
+  salary:
+    median: 126271
+    mean: 133070
+    estimated: true
+  source: https://data.gov.au/data/dataset/faea4485-f407-457d-97f8-3f0822ccd654/resource/3286e287-ee87-4be4-87b2-56c5c6602009/download/ts24individual15occupationsex.xlsx
+- anzsco: "263211"
+  year: 2023-24
+  individuals: 2783
+  salary:
+    median: 110418
+    mean: 114209
+    estimated: true
+  source: https://data.gov.au/data/dataset/faea4485-f407-457d-97f8-3f0822ccd654/resource/3286e287-ee87-4be4-87b2-56c5c6602009/download/ts24individual15occupationsex.xlsx
+- anzsco: "263212"
+  year: 2023-24
+  individuals: 21826
+  salary:
+    median: 88059
+    mean: 95888
+    estimated: true
+  source: https://data.gov.au/data/dataset/faea4485-f407-457d-97f8-3f0822ccd654/resource/3286e287-ee87-4be4-87b2-56c5c6602009/download/ts24individual15occupationsex.xlsx

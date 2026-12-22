@@ -1,0 +1,27 @@
+:root { --fg:#1a1d24; --muted:#5b6270; --line:#e3e6ec; --brand:#1f5eff; --bg:#f7f8fa; --ok:#0a7a3d; --warn:#9a5b00; }
+* { box-sizing: border-box; }
+body { margin:0; background:var(--bg); color:var(--fg); font:16px/1.55 system-ui,-apple-system,"PingFang SC","Noto Sans SC",sans-serif; }
+main { max-width:760px; margin:0 auto; padding:20px 16px 64px; }
+h1 { font-size:22px; margin:0 0 4px; } h2 { font-size:18px; margin:24px 0 8px; }
+.sub { color:var(--muted); margin:0 0 16px; font-size:14px; }
+.bar { display:flex; gap:8px; flex-wrap:wrap; margin:12px 0; }
+input[type=search], select { padding:9px 10px; border:1px solid var(--line); border-radius:8px; font:inherit; background:#fff; }
+input[type=search] { flex:1; min-width:160px; }
+button { font:inherit; padding:9px 14px; border-radius:8px; border:1px solid var(--line); background:#fff; cursor:pointer; }
+button.primary { background:var(--brand); color:#fff; border-color:var(--brand); }
+button.link { border:0; background:none; color:var(--brand); padding:4px 0; }
+button:focus-visible, input:focus-visible, select:focus-visible, a:focus-visible { outline:2px solid var(--brand); outline-offset:2px; }
+.card { background:#fff; border:1px solid var(--line); border-radius:12px; padding:12px 14px; margin:8px 0; display:flex; justify-content:space-between; gap:12px; align-items:center; text-align:left; width:100%; }
+.card .name { font-weight:600; } .card .meta { color:var(--muted); font-size:13px; }
+.card .sal { text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap; }
+.chip { display:inline-block; font-size:12px; padding:1px 8px; border-radius:999px; background:#eef2ff; color:#2f3f9e; margin-left:6px; }
+.chip.plus { background:#f0f1f4; color:var(--muted); }
+.skills { list-style:none; padding:0; margin:0; } .skills li { padding:8px 0; border-bottom:1px solid var(--line); }
+.skills label { display:flex; gap:8px; align-items:flex-start; }
+.stat { display:flex; gap:12px; flex-wrap:wrap; } .stat > div { flex:1; min-width:150px; background:#fff; border:1px solid var(--line); border-radius:12px; padding:12px 14px; }
+.stat b { display:block; font-size:22px; font-variant-numeric:tabular-nums; }
+.pos { color:var(--ok); } .neg { color:var(--warn); }
+.note { color:var(--muted); font-size:13px; margin-top:28px; border-top:1px solid var(--line); padding-top:12px; }
+.note p { margin:4px 0; }
+.fb { display:flex; gap:8px; align-items:center; margin-top:20px; flex-wrap:wrap; }
+.skills a { margin-left:6px; font-size:13px; }

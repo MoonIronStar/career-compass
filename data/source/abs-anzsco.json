@@ -1,0 +1,728 @@
+{
+ "retrievedAt": "2026-12-22",
+ "groups": {
+  "1351": {
+   "url": "https://www.abs.gov.au/statistics/classifications/anzsco-australian-and-new-zealand-standard-classification-occupations/2022/browse-classification/1/13/135/1351",
+   "title": "1351 ICT Managers",
+   "summary": "ICT Managers plan, organise, direct, control and coordinate the acquisition, development, maintenance and use of computer and telecommunication systems within organisations.",
+   "tasks": [
+    "analysing information needs and specifying technology to meet those needs",
+    "formulating and directing information and communication technology (ICT) strategies, policies and plans",
+    "directing the selection and installation of ICT resources and the provision of user training",
+    "directing ICT operations and setting priorities between system developments, maintenance and operations",
+    "overseeing the security of ICT systems"
+   ],
+   "occupations": {
+    "135111": {
+     "name": "Chief Information Officer",
+     "alt": [
+      "Chief Technology Officer"
+     ],
+     "description": "Plans, organises, directs, controls and coordinates the ICT strategies, plans and operations of an organisation to ensure the ICT infrastructure supports the organisation's overall operations and priorities.",
+     "specialisations": [
+      "Chief Information Security Officer"
+     ],
+     "skillLevel": "1"
+    },
+    "135112": {
+     "name": "ICT Project Manager",
+     "alt": [],
+     "description": "Plans, organises, directs, controls and coordinates quality accredited ICT and cyber security projects. Accountable for day-to-day operations of resourcing, scheduling, prioritisation and task coordination, and meeting project milestones, objectives and deliverables within agreed timeframes and budgets.",
+     "specialisations": [
+      "ICT Development Manager",
+      "ICT Security Project Manager"
+     ],
+     "skillLevel": "1"
+    },
+    "135199": {
+     "name": "ICT Managers nec",
+     "alt": [],
+     "description": "This occupation group covers ICT Managers not elsewhere classified.",
+     "specialisations": [],
+     "skillLevel": "1"
+    }
+   }
+  },
+  "2241": {
+   "url": "https://www.abs.gov.au/statistics/classifications/anzsco-australian-and-new-zealand-standard-classification-occupations/2022/browse-classification/2/22/224/2241",
+   "title": "2241 Mathematical Science Professionals",
+   "summary": "Mathematical Science Professionals develop and apply actuarial, mathematical, statistical and quantitative principles and techniques to solve problems in a range of fields such as business and finance, scientific and social research, and engineering. Econometricians are excluded from this unit group.",
+   "tasks": [
+    "defining, analysing and solving complex financial and business problems relating to areas such as insurance premiums, annuities, superannuation funds, pensions and dividends",
+    "examining financial projections for general insurance companies, finance companies, government and other organisations",
+    "designing new types of policies, assessing risks and analysing investments in life insurance, superannuation funds, health insurance, friendly societies, financial markets and other areas",
+    "formulating mathematical models to simulate processes",
+    "applying models to experimental observations, and adjusting and recasting the models",
+    "using numerical analysis methods to develop algorithms and perform computations",
+    "liaising with management and clients to determine the subject or area to be surveyed or examined",
+    "specifying the data to be collected, and the methodology to be used in collection and analysis",
+    "evaluating and describing the reliability and utility of source information",
+    "analysing and interpreting data, and producing relevant statistics to describe and infer particular trends and patterns",
+    "data mining and data cleansing to discover trends to extract insight",
+    "building and deploying machine learning frameworks"
+   ],
+   "occupations": {
+    "224111": {
+     "name": "Actuary",
+     "alt": [],
+     "description": "Analyses mathematical, statistical, demographic, financial or economic data to predict and assess the long-term risk involved in financial decisions and planning. Registration or licensing is required.",
+     "specialisations": [],
+     "skillLevel": "1"
+    },
+    "224112": {
+     "name": "Mathematician",
+     "alt": [],
+     "description": "Develops and applies mathematical principles and techniques to solve problems in all areas of the sciences, engineering, technology, social sciences, business, industry and commerce.",
+     "specialisations": [
+      "Operations Research Analyst"
+     ],
+     "skillLevel": "1"
+    },
+    "224114": {
+     "name": "Data Analyst",
+     "alt": [],
+     "description": "Gathers, cleans and interprets data by processing and applying information technology tools to transform, prepare and communicate results using interactive visualisations such as graphs and charts.",
+     "specialisations": [],
+     "skillLevel": "1"
+    },
+    "224115": {
+     "name": "Data Scientist",
+     "alt": [],
+     "description": "Applies analytical techniques and scientific procedures to large datasets by creating advanced algorithms and data models. Builds and deploys machine learning frameworks to obtain information for strategic planning and decision making.",
+     "specialisations": [],
+     "skillLevel": "1"
+    },
+    "224116": {
+     "name": "Statistician",
+     "alt": [],
+     "description": "Designs and applies statistical principles and techniques for collecting, organising and interpreting quantifiable data, and uses statistical methodologies to produce statistical reports and analyses for government, commercial and other purposes. Registration or licensing may be required.",
+     "specialisations": [
+      "Biometrician",
+      "Biostatistician",
+      "Demographer",
+      "Epidemiologist",
+      "Book traversal links for ANZSCO - Australian and New Zealand Standard Classification of Occupations, 2022",
+      "Previous page",
+      "Information and Organisation Professionals",
+      "Up",
+      "Next page",
+      "Archivists, Curators and Records Managers",
+      "ANZSCO Search",
+      "Back to top of the page",
+      "Home",
+      "Statistics",
+      "Latest and future releases",
+      "Topics",
+      "Data by region",
+      "Statistical geography",
+      "Microdata and TableBuilder",
+      "Data explorer",
+      "Data integration",
+      "Request data",
+      "Understanding statistics",
+      "About",
+      "About our website",
+      "Work with us",
+      "Media centre",
+      "Citing ABS",
+      "Consultation hub",
+      "Contact us",
+      "Security vulnerability disclosure",
+      "Provide feedback",
+      "Help us shape our website",
+      "Social",
+      "Facebook",
+      "Instagram",
+      "X (formerly Twitter)",
+      "LinkedIn",
+      "YouTube",
+      "Footer - Bottom",
+      "Creative commons",
+      "Copyright",
+      "Disclaimer",
+      "Privacy",
+      "Accessibility",
+      "Staff login",
+      "tiktok",
+      "social-twitter",
+      "arrow-down",
+      "arrow-left",
+      "arrow-right",
+      "arrow-up",
+      "cav-down",
+      "cav-right",
+      "close",
+      "download",
+      "external-link",
+      "feedback",
+      "file",
+      "menu",
+      "search",
+      "sign-check",
+      "sign-info",
+      "sign-warning",
+      "social-facebook",
+      "social-instagram",
+      "triangle-down",
+      "link",
+      "print",
+      "quotes-left",
+      "calendar",
+      "date-add",
+      "question",
+      "youtube",
+      "linkedin2",
+      "sphere"
+     ],
+     "skillLevel": "1"
+    }
+   }
+  },
+  "2611": {
+   "url": "https://www.abs.gov.au/statistics/classifications/anzsco-australian-and-new-zealand-standard-classification-occupations/2022/browse-classification/2/26/261/2611",
+   "title": "2611 ICT Business and Systems Analysts",
+   "summary": "ICT Business and Systems Analysts work with users to formulate system requirements, develop system plans and documentation, review and evaluate existing systems, and design and modify systems to meet users&#039; business needs. Non-ICT Business Analysts (for example, Management Consultants) are excluded from this unit group. Non-ICT Business Analysts are included in Unit Group 2247 Management and Organisation Analysts.",
+   "tasks": [
+    "working with users to formulate and document business requirements",
+    "identifying, investigating, and analysing business processes, procedures and work practices",
+    "identifying and evaluating inefficiencies and recommending optimal business practices, and system functionality and behaviour",
+    "using project management methodologies, principles and techniques to develop project plans and to cost, resource and manage projects",
+    "taking responsibility for deploying functional solutions, such as creating, adopting and implementing system test plans, which ensure acceptable quality and integrity of the system",
+    "creating user and training documentation, and conducting formal training classes",
+    "developing functional specifications for use by system developers",
+    "using data and process modelling techniques to create clear system specifications for the design and development of system software",
+    "acting as a central reference and information source, providing guidance and assistance in the system project decision making process",
+    "consulting with users and programmers to design improvements to the functionality of websites, apps and systems"
+   ],
+   "occupations": {
+    "261111": {
+     "name": "ICT Business Analyst",
+     "alt": [
+      "BA (ICT)",
+      "Business Consultant (ICT)"
+     ],
+     "description": "Identifies and communicates with users to formulate and produce a requirements specification to create system and software solutions.",
+     "specialisations": [
+      "Business Systems Analyst"
+     ],
+     "skillLevel": "1"
+    },
+    "261112": {
+     "name": "Systems Analyst",
+     "alt": [],
+     "description": "Evaluates processes and methods used in existing ICT systems, proposes modifications, additional system components or new systems to meet user needs as expressed in specifications and other documentation.",
+     "specialisations": [],
+     "skillLevel": "1"
+    },
+    "261113": {
+     "name": "User Experience Designer",
+     "alt": [
+      "UI Designer",
+      "Usability Architect",
+      "User Interface Designer",
+      "UX Designer"
+     ],
+     "description": "A User Experience Designer is involved in the end to end development process. This includes user research and consultation, strategy, design, branding, usability, function and testing. User Experience Designers predominantly work with digital tools, such as apps and websites.",
+     "specialisations": [],
+     "skillLevel": "1"
+    }
+   }
+  },
+  "2612": {
+   "url": "https://www.abs.gov.au/statistics/classifications/anzsco-australian-and-new-zealand-standard-classification-occupations/2022/browse-classification/2/26/261/2612",
+   "title": "2612 Multimedia Specialists and Web Developers",
+   "summary": "Multimedia Specialists and Web Developers create computer animation, audio, video and graphic image files for multimedia presentations, games, motion pictures, CD-ROMs, information kiosks and the web, and plan, produce and maintain websites and web applications using web programming, scripting, authoring, content management and file transfer software.",
+   "tasks": [
+    "analysing, designing and developing Internet sites applying a mixture of artistry and creativity with software programming and scripting languages and interfacing with operating environments",
+    "designing and developing digital animations, imaging, presentations, games, audio and video clips, and Internet applications using multimedia software, tools and utilities, interactive graphics and programming languages",
+    "communicating with network specialists regarding web-related issues, such as security and hosting websites, to control and enforce Internet and web server security, space allocation, user access, business continuity, website backup and disaster recovery planning",
+    "designing, developing and integrating computer code with other specialised inputs, such as image files, audio files and scripting languages, to produce, maintain and support websites",
+    "assisting in analysing, specifying and developing Internet strategies, web-based methodologies and development plans"
+   ],
+   "occupations": {
+    "261211": {
+     "name": "Multimedia Specialist",
+     "alt": [
+      "Electronic Game Developer",
+      "Multimedia Developer",
+      "Multimedia Programmer"
+     ],
+     "description": "Creates and manipulates computer animation, audio, video and graphic image files into multimedia programs to produce data and content for CD-ROMs, information kiosks, multimedia presentations, websites, mobile telephone resources, electronic gaming environments, e-commerce and e-security solutions, and entertainment and education products.",
+     "specialisations": [],
+     "skillLevel": "1"
+    },
+    "261212": {
+     "name": "Web Developer",
+     "alt": [
+      "Web Programmer"
+     ],
+     "description": "Plans, produces and maintains websites using web programming languages, software applications, technologies and databases together with specifications of user needs, often in conjunction with other ICT Professionals such as Business Analysts, Web Designers and network and usability specialists.",
+     "specialisations": [],
+     "skillLevel": "1"
+    }
+   }
+  },
+  "2613": {
+   "url": "https://www.abs.gov.au/statistics/classifications/anzsco-australian-and-new-zealand-standard-classification-occupations/2022/browse-classification/2/26/261/2613",
+   "title": "2613 Software and Applications Programmers",
+   "summary": "Software and Applications Programmers design, develop, test, maintain and document program code in accordance with user requirements, and system and technical specifications.",
+   "tasks": [
+    "researching, consulting, analysing and evaluating system program needs",
+    "identifying technology limitations and deficiencies in existing systems and associated processes, procedures and methods",
+    "testing, debugging, diagnosing and correcting errors and faults in an applications programming language within established testing protocols, guidelines and quality standards to ensure programs and applications including technical security controls perform to specification",
+    "writing and maintaining program code to meet system requirements, system designs and technical specifications in accordance with quality accredited standards",
+    "writing, updating and maintaining technical program, end user documentation and operational procedures",
+    "providing advice, guidance and expertise in developing proposals and strategies for software design activities such as financial evaluation and costings for recommending software purchases and upgrades",
+    "managing testing and automation of software and application deployments",
+    "collecting and analysing operational metrics",
+    "developing continuous improvement and continuous delivery strategies across system design and software development",
+    "the creation and development of the tools required to support software and its management and security",
+    "performing forensic analysis to identify anomalies or threats",
+    "encryption and decryption",
+    "identification and mitigation of risks that may affect the performance and security throughout the lifecycle of the product."
+   ],
+   "occupations": {
+    "261311": {
+     "name": "Analyst Programmer",
+     "alt": [
+      "Programmer Analyst"
+     ],
+     "description": "Analyses user needs, produces requirements documentation and system plans, and encodes, tests, debugs, maintains and documents programs and applications.",
+     "specialisations": [],
+     "skillLevel": "1"
+    },
+    "261312": {
+     "name": "Developer Programmer",
+     "alt": [
+      "Applications Developer",
+      "ICT Developer",
+      "ICT Programmer"
+     ],
+     "description": "Interprets specifications, technical designs and flow charts, builds, maintains and modifies the code for software applications, constructs technical specifications, including cyber security, from a business functional model, and tests and writes technical documentation.",
+     "specialisations": [
+      "Cyber Security Developer",
+      "Database Developer",
+      "Database Programmer (Systems)",
+      "Network Programmer",
+      "Software Developer",
+      "Software Programmer"
+     ],
+     "skillLevel": "1"
+    },
+    "261313": {
+     "name": "Software Engineer",
+     "alt": [
+      "Software Architect",
+      "Software Designer"
+     ],
+     "description": "Designs, develops, modifies, documents, tests, implements, installs and supports software applications and systems.",
+     "specialisations": [
+      "Computer Applications Engineer",
+      "Database Designer",
+      "Systems Architect"
+     ],
+     "skillLevel": "1"
+    },
+    "261314": {
+     "name": "Software Tester",
+     "alt": [],
+     "description": "Specifies, develops and writes test plans and test scripts, produces test cases, carries out regression testing, and uses automated test software applications to test the behaviour, functionality and integrity of computer software, and documents the results of tests in defect reports and related documentation. It excludes testing of technical security controls.",
+     "specialisations": [],
+     "skillLevel": "1"
+    },
+    "261315": {
+     "name": "Cyber Security Engineer",
+     "alt": [
+      "ICT Security Engineer",
+      "Information Security Engineer"
+     ],
+     "description": "Designs, develops, modifies, documents, tests, implements, installs and supports cybersecurity software applications and systems; ensures they are fully integrated.",
+     "specialisations": [],
+     "skillLevel": "1"
+    },
+    "261316": {
+     "name": "DevOps Engineer",
+     "alt": [],
+     "description": "Facilitate and undertake communication, collaboration, integration and automation to improve efficiency and workflow across different specialist IT teams.",
+     "specialisations": [
+      "Cloud Computing Engineer",
+      "Continuous Integration Engineer"
+     ],
+     "skillLevel": "1"
+    },
+    "261317": {
+     "name": "Penetration Tester",
+     "alt": [
+      "Ethical Hacker",
+      "ICT Vulnerability Tester",
+      "White Hat"
+     ],
+     "description": "Creates test cases using in-depth technical analysis of risks and typical vulnerabilities and produces test scripts, materials and packs to test new and existing software or services, plans, coordinates and conducts cyber threat emulation activities in support of certification, accreditation, and operational priorities to verify deficiencies in technical security controls.",
+     "specialisations": [],
+     "skillLevel": "1"
+    },
+    "261399": {
+     "name": "Software and Applications Programmers nec",
+     "alt": [],
+     "description": "This occupation group covers Software and Applications Programmers not elsewhere classified.",
+     "specialisations": [],
+     "skillLevel": "1"
+    }
+   }
+  },
+  "2621": {
+   "url": "https://www.abs.gov.au/statistics/classifications/anzsco-australian-and-new-zealand-standard-classification-occupations/2022/browse-classification/2/26/262/2621",
+   "title": "2621 Database and Systems Administrators, and ICT Security Specialists",
+   "summary": "Database and Systems Administrators, and ICT Security Specialists plan, develop, maintain, manage and administer organisations&#039; database management systems, operating systems and security policies and procedures to ensure optimal database and system integrity, security, backup, reliability and performance.",
+   "tasks": [
+    "designing and maintaining database architecture, data structures, tables, dictionaries and naming conventions to ensure the accuracy and completeness of all data master files",
+    "performing the operational establishment and preventive maintenance of backups, recovery procedures, and enforcing security and integrity controls",
+    "implementing and administering database documentation, guidelines, policies and procedures",
+    "testing database systems and upgrades, such as debugging, tracking, reproduction, logging and resolving all identified problems, according to approved quality testing scripts, procedures and processes",
+    "accepting responsibility for the processes, procedures and operational management associated with system security and disaster recovery planning",
+    "liaising with security vendors, suppliers, service providers and external resources; analysing, recommending, installing and maintaining software security applications; and monitoring contractual obligations, performance delivery and service level agreements",
+    "troubleshooting and providing service support in diagnosing, resolving and repairing server-related hardware and software malfunctions, encompassing workstations and communication infrastructure",
+    "preparing and maintaining documentation, policies and instructions, and recording and detailing operational procedures and system logs",
+    "ensuring that the design of computer sites allows all components to fit together and work properly, and monitoring and adjusting the performance of networks",
+    "continually surveying the current computer site to determine future network needs and making recommendations for enhancements in the implementation of future servers and networks"
+   ],
+   "occupations": {
+    "262111": {
+     "name": "Database Administrator",
+     "alt": [
+      "Database Operator",
+      "Database Specialist",
+      "Database Support",
+      "DBA"
+     ],
+     "description": "Plans, develops, configures, maintains and supports an organisation's database management system in accordance with user requirements ensuring optimal database integrity, security, backup, reliability and performance.",
+     "specialisations": [
+      "Database Analyst"
+     ],
+     "skillLevel": "1"
+    },
+    "262113": {
+     "name": "Systems Administrator",
+     "alt": [
+      "Systems Manager"
+     ],
+     "description": "Plans, develops, installs, troubleshoots, maintains and supports an operating system and associated server hardware, software and databases ensuring optimum system integrity, security, backup and performance.",
+     "specialisations": [],
+     "skillLevel": "1"
+    },
+    "262114": {
+     "name": "Cyber Governance Risk and Compliance Specialist",
+     "alt": [],
+     "description": "Lead the governance, risk and compliance for cyber security.",
+     "specialisations": [],
+     "skillLevel": "1"
+    },
+    "262115": {
+     "name": "Cyber Security Advice and Assessment Specialist",
+     "alt": [
+      "Cyber Security Adviser",
+      "Cyber Security Consultant",
+      "ICT Security Adviser",
+      "ICT Security Consultant"
+     ],
+     "description": "Conduct risk and security control assessments, interpret security policy and contribute to the development of standards and guidelines, review information system designs, provide guidance on security strategies to manage identified risks, provide specialist advice, explain systems security and the strengths and weaknesses.",
+     "specialisations": [],
+     "skillLevel": "1"
+    },
+    "262116": {
+     "name": "Cyber Security Analyst",
+     "alt": [
+      "ICT Security Analyst",
+      "Information Security Analyst"
+     ],
+     "description": "Analyses and assesses vulnerabilities in the infrastructure (software, hardware, networks), investigates available tools and countermeasures to remedy the detected vulnerabilities, and recommends solutions and best practices. Analyses and assesses damage to the data/infrastructure as a result of security incidents, examines available recovery tools and processes, and recommends solutions.",
+     "specialisations": [
+      "Cyber Security Researcher or Vulnerability Researcher",
+      "Cyber Security Vulnerability Assessor",
+      "Cyber Threat Analyst",
+      "Malware Analyst"
+     ],
+     "skillLevel": "1"
+    },
+    "262117": {
+     "name": "Cyber Security Architect",
+     "alt": [
+      "Enterprise Security Architect",
+      "ICT Security Architect"
+     ],
+     "description": "Designs a security system or major components of a security system and may head a security design team building a new security system.",
+     "specialisations": [],
+     "skillLevel": "1"
+    },
+    "262118": {
+     "name": "Cyber Security Operations Coordinator",
+     "alt": [
+      "Cyber Security Operations Manager",
+      "ICT Security Administrator"
+     ],
+     "description": "Leads the coordination, and response to complex cyber security incidents and hunt investigations, manage tasks across various teams for incident response and hunt operations, advise leadership on current operational collaborations and contribute toward strategic planning, facilitate incident response engagements, assess technical information to develop key messaging.",
+     "specialisations": [
+      "Cyber Security Incident Responder",
+      "Book traversal links for ANZSCO - Australian and New Zealand Standard Classification of Occupations, 2022",
+      "Previous page",
+      "Database and Systems Administrators, and ICT Security Specialists",
+      "Up",
+      "Next page",
+      "ICT Network and Support Professionals",
+      "ANZSCO Search",
+      "Back to top of the page",
+      "Home",
+      "Statistics",
+      "Latest and future releases",
+      "Topics",
+      "Data by region",
+      "Statistical geography",
+      "Microdata and TableBuilder",
+      "Data explorer",
+      "Data integration",
+      "Request data",
+      "Understanding statistics",
+      "About",
+      "About our website",
+      "Work with us",
+      "Media centre",
+      "Citing ABS",
+      "Consultation hub",
+      "Contact us",
+      "Security vulnerability disclosure",
+      "Provide feedback",
+      "Help us shape our website",
+      "Social",
+      "Facebook",
+      "Instagram",
+      "X (formerly Twitter)",
+      "LinkedIn",
+      "YouTube",
+      "Footer - Bottom",
+      "Creative commons",
+      "Copyright",
+      "Disclaimer",
+      "Privacy",
+      "Accessibility",
+      "Staff login",
+      "tiktok",
+      "social-twitter",
+      "arrow-down",
+      "arrow-left",
+      "arrow-right",
+      "arrow-up",
+      "cav-down",
+      "cav-right",
+      "close",
+      "download",
+      "external-link",
+      "feedback",
+      "file",
+      "menu",
+      "search",
+      "sign-check",
+      "sign-info",
+      "sign-warning",
+      "social-facebook",
+      "social-instagram",
+      "triangle-down",
+      "link",
+      "print",
+      "quotes-left",
+      "calendar",
+      "date-add",
+      "question",
+      "youtube",
+      "linkedin2",
+      "sphere"
+     ],
+     "skillLevel": "1"
+    }
+   }
+  },
+  "2631": {
+   "url": "https://www.abs.gov.au/statistics/classifications/anzsco-australian-and-new-zealand-standard-classification-occupations/2022/browse-classification/2/26/263/2631",
+   "title": "2631 Computer Network Professionals",
+   "summary": "Computer Network Professionals research, analyse and recommend strategies for network architecture and development, implement, manage, maintain and configure network hardware and software, and monitor and optimise performance, and troubleshoot and provide user support.",
+   "tasks": [
+    "analysing, developing, interpreting and evaluating complex system design and architecture specifications, data models and diagrams in the development, configuration and integration of computer systems",
+    "researching, analysing, evaluating and monitoring network infrastructure to ensure networks are configured to operate at optimal performance",
+    "assessing and recommending improvements to network operations and integrated hardware, software, communications and operating systems",
+    "providing specialist skills in supporting and troubleshooting network problems and emergencies",
+    "installing, configuring, testing, maintaining and administering new and upgraded networks, software database applications, servers and workstations",
+    "providing network programming in support of specific business needs and requirements",
+    "preparing and maintaining procedures and documentation for network inventory, and recording diagnosis and resolution of network faults, enhancements and modifications to networks, and maintenance instructions",
+    "monitoring network traffic, and activity, capacity and usage to ensure continued integrity and optimal network performance"
+   ],
+   "occupations": {
+    "263111": {
+     "name": "Computer Network and Systems Engineer",
+     "alt": [],
+     "description": "Plans, develops, deploys, tests and optimises network and system services, taking responsibility for configuration management and overall operational readiness of network systems, especially environments with multiple operating systems and configurations, and provides troubleshooting and fault-finding services for network problems.",
+     "specialisations": [
+      "Computer Network Engineer",
+      "Computer Systems Integrator"
+     ],
+     "skillLevel": "1"
+    },
+    "263112": {
+     "name": "Network Administrator",
+     "alt": [
+      "Network Specialist",
+      "Network Support"
+     ],
+     "description": "Installs and maintains hardware and software, documents diagnosis and resolution of faults, manages user passwords, security and inventory documentation, ensures the efficient performance of servers, printers and personal computers, and attends to other operational tasks. May also perform tasks such as help desk support and user training.",
+     "specialisations": [
+      "LAN Administrator"
+     ],
+     "skillLevel": "1"
+    },
+    "263113": {
+     "name": "Network Analyst",
+     "alt": [
+      "Network Designer",
+      "Network Strategist"
+     ],
+     "description": "Researches and analyses network architecture, and recommends policies and strategies for designing, planning and coordinating an organisation's network such as the total system environment and architecture. May also perform operational tasks such as monitoring system performance, software and hardware upgrades, backups, support and network maintenance.",
+     "specialisations": [
+      "Network Architect",
+      "Network Consultant",
+      "Book traversal links for ANZSCO - Australian and New Zealand Standard Classification of Occupations, 2022",
+      "Previous page",
+      "ICT Network and Support Professionals",
+      "Up",
+      "Next page",
+      "ICT Support and Test Engineers",
+      "ANZSCO Search",
+      "Back to top of the page",
+      "Home",
+      "Statistics",
+      "Latest and future releases",
+      "Topics",
+      "Data by region",
+      "Statistical geography",
+      "Microdata and TableBuilder",
+      "Data explorer",
+      "Data integration",
+      "Request data",
+      "Understanding statistics",
+      "About",
+      "About our website",
+      "Work with us",
+      "Media centre",
+      "Citing ABS",
+      "Consultation hub",
+      "Contact us",
+      "Security vulnerability disclosure",
+      "Provide feedback",
+      "Help us shape our website",
+      "Social",
+      "Facebook",
+      "Instagram",
+      "X (formerly Twitter)",
+      "LinkedIn",
+      "YouTube",
+      "Footer - Bottom",
+      "Creative commons",
+      "Copyright",
+      "Disclaimer",
+      "Privacy",
+      "Accessibility",
+      "Staff login",
+      "tiktok",
+      "social-twitter",
+      "arrow-down",
+      "arrow-left",
+      "arrow-right",
+      "arrow-up",
+      "cav-down",
+      "cav-right",
+      "close",
+      "download",
+      "external-link",
+      "feedback",
+      "file",
+      "menu",
+      "search",
+      "sign-check",
+      "sign-info",
+      "sign-warning",
+      "social-facebook",
+      "social-instagram",
+      "triangle-down",
+      "link",
+      "print",
+      "quotes-left",
+      "calendar",
+      "date-add",
+      "question",
+      "youtube",
+      "linkedin2",
+      "sphere"
+     ],
+     "skillLevel": "1"
+    }
+   }
+  },
+  "2632": {
+   "url": "https://www.abs.gov.au/statistics/classifications/anzsco-australian-and-new-zealand-standard-classification-occupations/2022/browse-classification/2/26/263/2632",
+   "title": "2632 ICT Support and Test Engineers",
+   "summary": "ICT Support and Test Engineers develop procedures and strategies to support, create, maintain and manage technical quality assurance processes and guidelines and systems infrastructure, investigate, analyse and resolve system problems and performance issues, and test the behaviour, functionality and integrity of systems.",
+   "tasks": [
+    "scheduling and conducting quality audit inspections, and analysing and reviewing systems, data and documentation",
+    "identifying variations and potential high risk areas in securing adherence to standards and procedures",
+    "recommending corrective action plans and improvements in the resolution of non-compliance with standards detected through monitoring and auditing of processes and procedures",
+    "communicating, educating and liaising with users and management to ensure awareness and adherence to standards, procedures and quality control issues and activities",
+    "assisting in troubleshooting, diagnosing, testing and resolving system problems and issues",
+    "developing, conducting and providing technical guidance and training in application software and operational procedures",
+    "analysing, evaluating and diagnosing technical problems and issues such as installation, maintenance, repair, upgrade and configuration and troubleshooting of desktops, software, hardware, printers, Internet, email, databases, operating systems and security systems",
+    "testing, identifying and diagnosing functionality errors and faults in systems, and programming code within established testing protocols, guidelines and quality standards to ensure systems perform to specification",
+    "performing organisational systems architecture reviews and assessments, and recommending current and future hardware and software strategies and directions",
+    "creating and reviewing technical documentation such as procedural, instructional and operational guides and manuals, technical reports and specifications and maintenance inventory systems"
+   ],
+   "occupations": {
+    "263211": {
+     "name": "ICT Quality Assurance Engineer",
+     "alt": [
+      "Quality Analyst (ICT)",
+      "Quality Manager (ICT)",
+      "Quality Specialist (ICT)"
+     ],
+     "description": "Creates, maintains and manages technical quality assurance processes and procedures to assess efficiency, validity, value and functional performance of computer systems and environments, and audits systems to ensure compliance with, and adherence to, accredited internal and external industry quality standards and regulations. May supervise the work of ICT quality assurance teams.",
+     "specialisations": [
+      "Computer Systems Auditor",
+      "Systems Auditor (ICT)"
+     ],
+     "skillLevel": "1"
+    },
+    "263212": {
+     "name": "ICT Support Engineer",
+     "alt": [
+      "Support Analyst",
+      "Support Architect"
+     ],
+     "description": "Develops support procedures and strategies for systems, networks, operating systems and applications development, solves problems and provides technical expertise and direction in support of system infrastructure and process improvements, and diagnoses and resolves complex system problems.",
+     "specialisations": [],
+     "skillLevel": "1"
+    },
+    "263213": {
+     "name": "ICT Systems Test Engineer",
+     "alt": [
+      "Systems Tester",
+      "Test Analyst (ICT)"
+     ],
+     "description": "Specifies, develops and writes test plans and test scripts, produces test cases, carries out regression testing, and uses automated test software applications to test the behaviour, functionality and integrity of systems, and documents the results of tests in defect reports and related documentation.",
+     "specialisations": [],
+     "skillLevel": "1"
+    },
+    "263299": {
+     "name": "ICT Support and Test Engineers nec",
+     "alt": [],
+     "description": "This occupation group covers ICT Support and Test Engineers not elsewhere classified.",
+     "specialisations": [],
+     "skillLevel": "1"
+    }
+   }
+  }
+ }
+}
