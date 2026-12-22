@@ -34,36 +34,21 @@
 
 **参考**：总方案 https://claude.ai/artifact/6dbeR32g32qW3xMQhHDJhW ；原型 https://claude.ai/artifact/AAV72uwTFiBSGS8mWvvoaY （本会话未读）。
 
-## 进度与待办（2026-12-22 更新）
-**已完成**：问题/用户/产出/成功标准（代拟数字）；AU 整合方案；技术栈与架构草案；接口契约草案（OpenAPI）；仓库转移（核对项待所有者勾选）。
-**未开始**：任何代码；岗位清单与技能数据。
+## 当前状态（2026-12-22，收尾版）
+**已完成（本地端到端验证：真实浏览器走完整流程，指标脚本读到落库数据；`npm run check` 15 个测试通过）**
+- 决定：IT 与数据类、24 个有 ANZSCO 码的职业、技术栈、技能源方案（均记入 decisions.md；仍标「代拟」的可推翻）
+- 数据：`data/salaries.yaml`（ATO 2023–24，24 条）、`data/roles`+`data/skills`（24 岗位 / 75 技能，每条技能带 ABS 原文出处，CI 校验引用必须是原文子串）
+- 后端：Hono 接口（meta/roles/gap/events/feedback）、SQLite 持久化、限流、`/healthz`、托管前台、`npm run metrics`
+- 前台：薪资浏览器（搜索/类别/排序）→ 选现岗位（预填核心技能）→ 选目标 → 差距清单+薪资变化+出处 → 反馈；含数据口径说明
+- 流水线：`data:abs`、`data:salaries`、`data:roles`、`data:build` 均可复现（见 README）
 
-**待办（按顺序）**
-1. 【所有者】确认或推翻：技术栈、不做范围、成功标准数字；是否把本分支并入 `main`
-2. 【需所有者提供/认可】首批 20–30 个岗位清单（行业范围）——Claude 不凭记忆编造 ANZSCO 码与技能出处，须对着官方来源核实
-3. 脚手架：monorepo、zod schema、CI（数据校验：技能必有出处、ANZSCO 存在）
-4. 10 个岗位样例数据 → 实现 `/roles`、`/roles/{id}`、`/gap`，接口测试
-5. 前台四页（薪资浏览器、选岗、结果）+ 事件/反馈上报
-6. ATO 2023–24 → 薪资快照脚本（含 TVD 检验）；补满岗位；内测
-7. 转移清单第二、四节核对（所有者）
+**未做 / 需所有者**
+1. **上线部署**：Dockerfile 已写但未构建验证（沙箱无 Docker）；需选托管（Fly/Render/VPS 等）、域名、挂载 `/app/var` 持久卷——需所有者决定与账号
+2. **种子用户内测**：招募约 3 个月内的种子用户，用 `npm run metrics` 对照 ≥60% / ≥70%（样本 <30 时数字仅供参考）
+3. **技能深度**：现为 ABS 官方描述级（同组岗位靠岗位描述区分）。人工补充（岗位 JD 样本、认证大纲、JSA 职业档案）后置——JSA 站点本会话访问超时；补充时在 `abs-skill-map.yaml` 之外另建带出处的人工映射，保持「无出处不入库」
+4. **TVD 薪资区间**：ATO 只给粗收入区间表，拟合区间可信度低；当前只展示中位数，`estimated` 字段留作将来
+5. **并入 `main`**：CLAUDE.md 约定直推 `main`，本会话指令限定只推 `claude/zealous-mccarthy-ytfaoj`；需所有者点头或自行合并。会话来源仍是旧名 `SMG562`，下个会话请挂 `MoonIronStar/career-compass`
+6. 转移清单（`docs/transfer-checklist.md`）第二、四节核对仍由所有者勾选
+7. 无独立 ANZSCO 码的细分岗（数据工程师、ML 工程师、产品经理等）已后置，见 roles-candidates.md
 
-**分支说明**：本会话在 `claude/zealous-mccarthy-ytfaoj` 上提交；CLAUDE.md 约定直推 `main`，但会话指令限定只推该分支，并入 `main` 需所有者点头。会话来源仍是旧名 `SMG562`。
-
-## 脚手架完成（所有者已确认技术栈）
-- 已有：`packages/shared`（zod schema、差距计算）、`apps/api`（Hono 5 个接口+测试）、`apps/web`（React 骨架：浏览→选现岗位→勾选→选目标→结果→反馈）、`scripts/build-data.ts`（YAML 校验：技能必有出处、引用合法）、CI（`npm run check`）。
-- 本地：`npm i && npm run check`；`npm run data:build && npm -w @cc/api run dev`（:8787）；`npm -w @cc/web run dev`。
-- 事件/反馈目前存内存（`MemoryStore`），上线前换 D1/SQLite；限流未做。`data/` 为空，等岗位清单与出处核实后录入。
-- 下一步：岗位清单（需所有者定行业范围）→ 样例数据 → ATO 薪资快照脚本。
-
-## 岗位与薪资（2026-12-22）
-- 所有者定范围：IT 与数据类。已核实 24 个 ANZSCO 2022 职业码并生成 ATO 薪资快照（`data/salaries.yaml`，`npm run data:salaries`）；详见 `docs/roles-candidates.md`。
-- 会话已切到环境 `career-compass-gov-data`（放行 abs.gov.au、data.gov.au、www.ato.gov.au 被拒、jobsandskills 可放行但本会话访问超时）。ATO 主站 www.ato.gov.au 返回 403，但数据文件在 data.gov.au 上可取。
-- **技能与出处仍为空**（`data/skills`、`data/roles` 无内容）。卡点：技能源未定。JSA 职业档案站点本会话打不开；ABS ANZSCO 页面只有职业描述/任务，没有技能清单。候选源：JSA 职业档案、ABS 任务描述（作为出处）、SFIA（需核实许可）。不编造出处。
-- 所有者已接受「v1 只做 24 个有码职业」；待选技能源（见 roles-candidates.md）。
-- 薪资全部标 `estimated`（无 TVD 区间）→ 前台目前每个薪资都显示「（估算）」，上线前要么实现 TVD 拟合，要么改文案。
-
-## 技能源调研（2026-12-22）
-- ABS ANZSCO 2022 浏览页（`.../2022/browse-classification/2/26/261/2613` 等，可访问）给出**单元组（4 位）级**的「Tasks Include」任务列表，官方、可引用，可作每条技能的出处。
-- 局限：粒度只到 4 位单元组，同组职业共用一份任务（如 261311–261317 全部相同），**区分不了同组岗位**（Data Analyst/Data Scientist 同在 2241，但与 Statistician/Actuary 共组）。直接用会让同组岗位的差距清单几乎一样。
-- JSA 职业档案站点本会话访问超时；SFIA 许可待核实。
-- 代拟建议：v1 先用 ABS 任务做「基线技能」（出处=ABS 页面 URL），同组岗位间的差异由人工补充并另找出处（如岗位 JD 的公开样本、行业认证大纲）；JSA 可达后再补。需所有者拍板是否接受「基线 + 人工补充」。
+**环境提示**：本会话已切到网络环境 `career-compass-gov-data`（放行 abs.gov.au、data.gov.au；www.ato.gov.au 返回 403 但数据文件在 data.gov.au 可取）。Node 的 fetch 不走代理，脚本在沙箱里用 curl/本地文件入口。

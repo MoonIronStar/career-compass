@@ -5,3 +5,8 @@ node_modules/
 *.log
 dist/
 *.tsbuildinfo
+var/
+packages/*/src/**/*.js
+apps/*/src/**/*.js
+src/**/*.d.ts
+*.d.ts

@@ -49,3 +49,28 @@ describe('api', () => {
     expect(store.events).toHaveLength(1);
   });
 });
+
+describe('限流与持久化', () => {
+  it('超过写入上限返回 429 统一错误体', async () => {
+    const app = createApp(ds, new MemoryStore(), { writeLimit: 2 });
+    const sessionId = crypto.randomUUID();
+    expect((await post(app, '/events', { sessionId, type: 'started' })).status).toBe(204);
+    expect((await post(app, '/events', { sessionId, type: 'gap_viewed' })).status).toBe(204);
+    const r = await post(app, '/events', { sessionId, type: 'completed' });
+    expect(r.status).toBe(429);
+    expect((await r.json()).error.code).toBe('rate_limited');
+  });
+  it('SQLite：完成率与满意度；同会话反馈只计最新一次', async () => {
+    const { SqliteStore } = await import('./sqlite-store.js');
+    const s = new SqliteStore(':memory:');
+    const at = new Date().toISOString();
+    for (const id of ['a', 'b', 'c', 'd']) await s.addEvent({ sessionId: id, type: 'started', at });
+    await s.addEvent({ sessionId: 'a', type: 'completed', at });
+    await s.addEvent({ sessionId: 'b', type: 'completed', at });
+    await s.addEvent({ sessionId: 'zz', type: 'completed', at }); // 没有 started 的不计入
+    await s.addFeedback({ sessionId: 'a', useful: false, at });
+    await s.addFeedback({ sessionId: 'a', useful: true, at });
+    await s.addFeedback({ sessionId: 'b', useful: true, at });
+    expect(s.metrics()).toMatchObject({ started: 4, completed: 2, completionRate: 0.5, feedback: 2, useful: 2, satisfaction: 1 });
+  });
+});

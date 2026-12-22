@@ -7,6 +7,7 @@ export type RoleDetail = RoleSummary & { skills: NamedSkill[] };
 
 async function j<T>(r: Response): Promise<T> {
   if (!r.ok) throw new Error((await r.json().catch(() => null))?.error?.message ?? `请求失败 ${r.status}`);
+  if (r.status === 204) return undefined as T;
   return r.json() as Promise<T>;
 }
 export const api = {
