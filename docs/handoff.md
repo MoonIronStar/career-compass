@@ -3,7 +3,7 @@
 会话须挂 `MoonIronStar/career-compass`，与南伴球无关。开工先读 CLAUDE.md、README.md、docs/brief.md、docs/decisions.md。
 
 ## 当前状态
-v1（M1）开发完成，在 `main`；CI 跑类型检查、单元与数据校验、端到端。**未公开部署。**
+v1（M1）开发完成，在 `main`；CI 跑类型检查、单元与数据校验、端到端（含 Firefox、WebKit、iPhone 视口）。**未公开部署。**
 
 - 数据：24 个职业；112 项技能，每条带 ABS 官方原文与链接；薪资为 ATO 2023–24 中位数/平均，20 个职业另有拟合区间，4 个标「估算」
 - 功能：薪资浏览器、岗位详情、选现岗位 → 勾技能 → 选目标 → 差距清单 + 薪资变化、复制清单、出处与说明页
@@ -20,10 +20,10 @@ v1（M1）开发完成，在 `main`；CI 跑类型检查、单元与数据校验
 - 261311 分析程序员、261312 开发程序员、263113 网络分析师：OSCA 没有独立职业，只有 ANZSCO 描述与组任务，技能较少
 - 招聘要求、编程语言与工具、认证：没有可引用的官方来源，未收录（页面标「待核实」）。要补需另定来源（如招聘样本），并确认使用许可
 - 区间是职业组的应税收入拟合值，不是单个职业的官方分位数；对数正态只用五档人数，精度有限
-- 没有找到 ATO 说明其职业码对应 ANZSCO 哪一版的页面（www.ato.gov.au 返回 403），口径依据是 xlsx 表注与实际码值
-- jobsandskills.gov.au 本环境访问失败；Australian Skills Classification 的停用状态来自搜索结果摘要，未读到原页
-- 没有在真机上试过（只有 Chromium 模拟视口），没测 Safari / Firefox
-- `npm audit` 报的问题都在构建/测试依赖链（exceljs→unzipper/uuid、vitest、zod），不进浏览器产物；zod 升 4 属破坏性变更，未做
+- 没有找到 ATO 说明其职业码对应 ANZSCO 哪一版的页面（www.ato.gov.au 对自动访问返回 403，2026-12-22 复试仍是），口径依据是 xlsx 表注与实际码值
+- jobsandskills.gov.au 网络已放行，但站点拒绝自动访问（403/空响应，2026-12-22 复试）；Australian Skills Classification 的停用状态仍只来自搜索结果摘要。要核实需在浏览器里打开
+- 没有在真机上试过。CI 已跑 Chromium、Firefox、WebKit 与 iPhone 视口（均通过），但 WebKit 不等于真机 Safari
+- `npm audit` 已清零（2026-12-22：vitest 5、zod 4，`overrides` 固定 unzipper、exceljs 的 uuid）
 - M1B 自动更新管线未做
 
 ## 环境提示
