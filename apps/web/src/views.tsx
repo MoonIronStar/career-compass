@@ -59,7 +59,9 @@ export function PickFrom({ ds, filter, setFilter, focus, cfg, sessionId }: Ctx) 
   );
 }
 
-export function Skills({ role, ds, names, have, setHave, filter, setFilter, focus }: Ctx & { role: Role }) {
+export function Skills({ role, ds, names, have, setHave, filter, setFilter, focus, cfg, sessionId }: Ctx & { role: Role }) {
+  // 从岗位详情页直接进来的也算「开始」；完成率按 sessionId 去重
+  useEffect(() => { track(cfg, sessionId, 'started'); }, [cfg, sessionId]);
   const checked = have(role.id);
   const toggle = (id: string, on: boolean) => {
     const next = new Set(checked);

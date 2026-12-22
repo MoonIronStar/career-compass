@@ -136,3 +136,12 @@ test('配置了统计与问卷后：发匿名事件并显示问卷链接', async
   await expect.poll(() => new Set(sent.map((s) => (JSON.parse(s) as { type: string }).type))).toEqual(new Set(['started', 'gap_viewed']));
   for (const s of sent) expect(Object.keys(JSON.parse(s) as object).sort()).toEqual(['at', 'sessionId', 'type']);
 });
+
+test('从岗位详情页直接出发也记 started', async ({ page }) => {
+  const types: string[] = [];
+  await page.route('**/config.json', (r) => r.fulfill({ json: { analyticsEndpoint: 'https://stats.example.test/e' } }));
+  await page.route('https://stats.example.test/**', (r) => { types.push((JSON.parse(r.request().postData()!) as { type: string }).type); return r.fulfill({ status: 204 }); });
+  await page.goto('/#/role/data-analyst');
+  await page.getByRole('link', { name: '从这个岗位出发转岗 →' }).click();
+  await expect.poll(() => types).toContain('started');
+});
