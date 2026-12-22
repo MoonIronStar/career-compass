@@ -1,4 +1,4 @@
-import { readdirSync, readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
+import { readdirSync, readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { parse } from 'yaml';
 import { DatasetSchema, RoleSchema, SkillSchema, SalaryStatSchema } from '@cc/shared';
@@ -22,8 +22,7 @@ const parseAll = <T extends z.ZodTypeAny>(items: { file: string; data: unknown }
 
 const skills = parseAll(readYamlDir('data/skills'), SkillSchema);
 const roles = parseAll(readYamlDir('data/roles'), RoleSchema);
-const salaryFile = join(root, 'data/salaries.yaml');
-const salaries = existsSync(salaryFile) ? z.array(SalaryStatSchema).parse(parse(readFileSync(salaryFile, 'utf8')) ?? []) : [];
+const salaries = z.array(SalaryStatSchema).parse(JSON.parse(readFileSync(join(root, 'data/salaries.json'), 'utf8')).salaries);
 
 // 出处校验：每条引用必须能在对应职业/单元组的已抓取原文里找到
 const readJson = (p: string) => JSON.parse(readFileSync(join(root, p), 'utf8'));

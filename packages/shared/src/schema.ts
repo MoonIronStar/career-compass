@@ -20,7 +20,7 @@ export const SalarySchema = z.object({
   mean: z.number().int().positive().optional(),
   p25: z.number().int().positive().nullable().optional(),
   p75: z.number().int().positive().nullable().optional(),
-  /** 区间拟合不过关（TVD>0.15）时为 true，此时不得带 p25/p75 */
+  /** 区间拟合不过关（如 TVD>0.15）时为 true：只有中位数/平均，不得带 p25/p75 */
   estimated: z.boolean(),
 }).refine((s) => !s.estimated || (s.p25 == null && s.p75 == null), {
   message: 'estimated salary must not carry p25/p75',
@@ -57,8 +57,21 @@ export const SalaryStatSchema = z.object({
   salary: SalarySchema,
   /** 样本人数（ATO 个人数） */
   individuals: z.number().int().positive().optional(),
+  /** ATO 表中的职业名称 */
+  atoTitle: z.string().optional(),
   /** 数据来源 URL */
   source: z.string().url().optional(),
+  /** 区间拟合记录（单元组级应税收入分档） */
+  fit: z.object({
+    unitGroup: z.string().regex(/^\d{4}$/),
+    unitGroupTitle: z.string(),
+    bins: z.array(z.number().int().nonnegative()).length(5),
+    groupMedianTaxableIncome: z.number().int().positive(),
+    tvd: z.number().min(0).max(1),
+    fittedMedian: z.number().int().positive(),
+    passed: z.boolean(),
+    reason: z.enum(['tvd', 'median', 'outside']).optional(),
+  }).optional(),
 });
 
 export type Source = z.infer<typeof SourceSchema>;

@@ -1,0 +1,703 @@
+{
+ "retrievedAt": "2026-12-22",
+ "licence": "CC BY 2.5 AU",
+ "sources": {
+  "table14": "https://data.gov.au/data/dataset/faea4485-f407-457d-97f8-3f0822ccd654/resource/3d033f17-e536-4d6f-b6ec-ce40709928d1/download/ts24individual14occupationsextaxableincomerange.xlsx",
+  "table15": "https://data.gov.au/data/dataset/faea4485-f407-457d-97f8-3f0822ccd654/resource/3286e287-ee87-4be4-87b2-56c5c6602009/download/ts24individual15occupationsex.xlsx"
+ },
+ "occupationCoding": "ANZSCO（6 位码；ATO 表注如此标明，非 OSCA）",
+ "salaries": [
+  {
+   "anzsco": "135112",
+   "year": "2023-24",
+   "atoTitle": "Computing professional - project manager",
+   "individuals": 34693,
+   "salary": {
+    "median": 145168,
+    "mean": 150394,
+    "estimated": false,
+    "p25": 93000,
+    "p75": 219000
+   },
+   "fit": {
+    "unitGroup": "1351",
+    "unitGroupTitle": "IT manager",
+    "bins": [
+     922,
+     2681,
+     23238,
+     30116,
+     26831
+    ],
+    "groupMedianTaxableIncome": 148548,
+    "tvd": 0.1195,
+    "fittedMedian": 143046,
+    "passed": true
+   },
+   "source": "https://data.gov.au/data/dataset/faea4485-f407-457d-97f8-3f0822ccd654/resource/3286e287-ee87-4be4-87b2-56c5c6602009/download/ts24individual15occupationsex.xlsx"
+  },
+  {
+   "anzsco": "224114",
+   "year": "2023-24",
+   "atoTitle": "Data analyst",
+   "individuals": 14837,
+   "salary": {
+    "median": 89634,
+    "mean": 90970,
+    "estimated": true
+   },
+   "fit": {
+    "unitGroup": "2241",
+    "unitGroupTitle": "Actuary, mathematician or statistician",
+    "bins": [
+     841,
+     2097,
+     13023,
+     5454,
+     2706
+    ],
+    "groupMedianTaxableIncome": 99067,
+    "tvd": 0.0922,
+    "fittedMedian": 88265,
+    "passed": false,
+    "reason": "median"
+   },
+   "source": "https://data.gov.au/data/dataset/faea4485-f407-457d-97f8-3f0822ccd654/resource/3286e287-ee87-4be4-87b2-56c5c6602009/download/ts24individual15occupationsex.xlsx"
+  },
+  {
+   "anzsco": "224115",
+   "year": "2023-24",
+   "atoTitle": "Data scientist",
+   "individuals": 3332,
+   "salary": {
+    "median": 105143,
+    "mean": 107277,
+    "estimated": true
+   },
+   "fit": {
+    "unitGroup": "2241",
+    "unitGroupTitle": "Actuary, mathematician or statistician",
+    "bins": [
+     841,
+     2097,
+     13023,
+     5454,
+     2706
+    ],
+    "groupMedianTaxableIncome": 99067,
+    "tvd": 0.0922,
+    "fittedMedian": 88265,
+    "passed": false,
+    "reason": "median"
+   },
+   "source": "https://data.gov.au/data/dataset/faea4485-f407-457d-97f8-3f0822ccd654/resource/3286e287-ee87-4be4-87b2-56c5c6602009/download/ts24individual15occupationsex.xlsx"
+  },
+  {
+   "anzsco": "224116",
+   "year": "2023-24",
+   "atoTitle": "Statistician",
+   "individuals": 2345,
+   "salary": {
+    "median": 111413,
+    "mean": 119835,
+    "estimated": true
+   },
+   "fit": {
+    "unitGroup": "2241",
+    "unitGroupTitle": "Actuary, mathematician or statistician",
+    "bins": [
+     841,
+     2097,
+     13023,
+     5454,
+     2706
+    ],
+    "groupMedianTaxableIncome": 99067,
+    "tvd": 0.0922,
+    "fittedMedian": 88265,
+    "passed": false,
+    "reason": "median"
+   },
+   "source": "https://data.gov.au/data/dataset/faea4485-f407-457d-97f8-3f0822ccd654/resource/3286e287-ee87-4be4-87b2-56c5c6602009/download/ts24individual15occupationsex.xlsx"
+  },
+  {
+   "anzsco": "261111",
+   "year": "2023-24",
+   "atoTitle": "Business analyst - IT",
+   "individuals": 46789,
+   "salary": {
+    "median": 119229,
+    "mean": 123441,
+    "estimated": false,
+    "p25": 73000,
+    "p75": 162000
+   },
+   "fit": {
+    "unitGroup": "2611",
+    "unitGroupTitle": "IT business or systems analyst",
+    "bins": [
+     1022,
+     2775,
+     27260,
+     20833,
+     9251
+    ],
+    "groupMedianTaxableIncome": 119158,
+    "tvd": 0.1181,
+    "fittedMedian": 109006,
+    "passed": true
+   },
+   "source": "https://data.gov.au/data/dataset/faea4485-f407-457d-97f8-3f0822ccd654/resource/3286e287-ee87-4be4-87b2-56c5c6602009/download/ts24individual15occupationsex.xlsx"
+  },
+  {
+   "anzsco": "261112",
+   "year": "2023-24",
+   "atoTitle": "Computing professional - systems analyst",
+   "individuals": 13055,
+   "salary": {
+    "median": 119204,
+    "mean": 125940,
+    "estimated": false,
+    "p25": 73000,
+    "p75": 162000
+   },
+   "fit": {
+    "unitGroup": "2611",
+    "unitGroupTitle": "IT business or systems analyst",
+    "bins": [
+     1022,
+     2775,
+     27260,
+     20833,
+     9251
+    ],
+    "groupMedianTaxableIncome": 119158,
+    "tvd": 0.1181,
+    "fittedMedian": 109006,
+    "passed": true
+   },
+   "source": "https://data.gov.au/data/dataset/faea4485-f407-457d-97f8-3f0822ccd654/resource/3286e287-ee87-4be4-87b2-56c5c6602009/download/ts24individual15occupationsex.xlsx"
+  },
+  {
+   "anzsco": "261113",
+   "year": "2023-24",
+   "atoTitle": "User experience designer (ict)",
+   "individuals": 1297,
+   "salary": {
+    "median": 96090,
+    "mean": 96929,
+    "estimated": false,
+    "p25": 73000,
+    "p75": 162000
+   },
+   "fit": {
+    "unitGroup": "2611",
+    "unitGroupTitle": "IT business or systems analyst",
+    "bins": [
+     1022,
+     2775,
+     27260,
+     20833,
+     9251
+    ],
+    "groupMedianTaxableIncome": 119158,
+    "tvd": 0.1181,
+    "fittedMedian": 109006,
+    "passed": true
+   },
+   "source": "https://data.gov.au/data/dataset/faea4485-f407-457d-97f8-3f0822ccd654/resource/3286e287-ee87-4be4-87b2-56c5c6602009/download/ts24individual15occupationsex.xlsx"
+  },
+  {
+   "anzsco": "261211",
+   "year": "2023-24",
+   "atoTitle": "Computing professional - multimedia specialist",
+   "individuals": 2853,
+   "salary": {
+    "median": 77289,
+    "mean": 86525,
+    "estimated": false,
+    "p25": 60000,
+    "p75": 142000
+   },
+   "fit": {
+    "unitGroup": "2612",
+    "unitGroupTitle": "Multimedia specialist or web developer",
+    "bins": [
+     218,
+     734,
+     4318,
+     2263,
+     920
+    ],
+    "groupMedianTaxableIncome": 101551,
+    "tvd": 0.0955,
+    "fittedMedian": 92226,
+    "passed": true
+   },
+   "source": "https://data.gov.au/data/dataset/faea4485-f407-457d-97f8-3f0822ccd654/resource/3286e287-ee87-4be4-87b2-56c5c6602009/download/ts24individual15occupationsex.xlsx"
+  },
+  {
+   "anzsco": "261212",
+   "year": "2023-24",
+   "atoTitle": "Computing professional - web programmer",
+   "individuals": 5600,
+   "salary": {
+    "median": 114401,
+    "mean": 116471,
+    "estimated": false,
+    "p25": 60000,
+    "p75": 142000
+   },
+   "fit": {
+    "unitGroup": "2612",
+    "unitGroupTitle": "Multimedia specialist or web developer",
+    "bins": [
+     218,
+     734,
+     4318,
+     2263,
+     920
+    ],
+    "groupMedianTaxableIncome": 101551,
+    "tvd": 0.0955,
+    "fittedMedian": 92226,
+    "passed": true
+   },
+   "source": "https://data.gov.au/data/dataset/faea4485-f407-457d-97f8-3f0822ccd654/resource/3286e287-ee87-4be4-87b2-56c5c6602009/download/ts24individual15occupationsex.xlsx"
+  },
+  {
+   "anzsco": "261311",
+   "year": "2023-24",
+   "atoTitle": "Computing professional - analyst programmer",
+   "individuals": 8581,
+   "salary": {
+    "median": 122234,
+    "mean": 126060,
+    "estimated": false,
+    "p25": 75000,
+    "p75": 178000
+   },
+   "fit": {
+    "unitGroup": "2613",
+    "unitGroupTitle": "Software and applications programmer",
+    "bins": [
+     3058,
+     7573,
+     57073,
+     54784,
+     28784
+    ],
+    "groupMedianTaxableIncome": 127109,
+    "tvd": 0.1484,
+    "fittedMedian": 115408,
+    "passed": true
+   },
+   "source": "https://data.gov.au/data/dataset/faea4485-f407-457d-97f8-3f0822ccd654/resource/3286e287-ee87-4be4-87b2-56c5c6602009/download/ts24individual15occupationsex.xlsx"
+  },
+  {
+   "anzsco": "261312",
+   "year": "2023-24",
+   "atoTitle": "Applications programmer",
+   "individuals": 47545,
+   "salary": {
+    "median": 117992,
+    "mean": 122258,
+    "estimated": false,
+    "p25": 75000,
+    "p75": 178000
+   },
+   "fit": {
+    "unitGroup": "2613",
+    "unitGroupTitle": "Software and applications programmer",
+    "bins": [
+     3058,
+     7573,
+     57073,
+     54784,
+     28784
+    ],
+    "groupMedianTaxableIncome": 127109,
+    "tvd": 0.1484,
+    "fittedMedian": 115408,
+    "passed": true
+   },
+   "source": "https://data.gov.au/data/dataset/faea4485-f407-457d-97f8-3f0822ccd654/resource/3286e287-ee87-4be4-87b2-56c5c6602009/download/ts24individual15occupationsex.xlsx"
+  },
+  {
+   "anzsco": "261313",
+   "year": "2023-24",
+   "atoTitle": "Computing professional - software engineer",
+   "individuals": 84585,
+   "salary": {
+    "median": 132758,
+    "mean": 135788,
+    "estimated": false,
+    "p25": 75000,
+    "p75": 178000
+   },
+   "fit": {
+    "unitGroup": "2613",
+    "unitGroupTitle": "Software and applications programmer",
+    "bins": [
+     3058,
+     7573,
+     57073,
+     54784,
+     28784
+    ],
+    "groupMedianTaxableIncome": 127109,
+    "tvd": 0.1484,
+    "fittedMedian": 115408,
+    "passed": true
+   },
+   "source": "https://data.gov.au/data/dataset/faea4485-f407-457d-97f8-3f0822ccd654/resource/3286e287-ee87-4be4-87b2-56c5c6602009/download/ts24individual15occupationsex.xlsx"
+  },
+  {
+   "anzsco": "261314",
+   "year": "2023-24",
+   "atoTitle": "Computing professional - software tester",
+   "individuals": 7771,
+   "salary": {
+    "median": 106142,
+    "mean": 107317,
+    "estimated": false,
+    "p25": 75000,
+    "p75": 178000
+   },
+   "fit": {
+    "unitGroup": "2613",
+    "unitGroupTitle": "Software and applications programmer",
+    "bins": [
+     3058,
+     7573,
+     57073,
+     54784,
+     28784
+    ],
+    "groupMedianTaxableIncome": 127109,
+    "tvd": 0.1484,
+    "fittedMedian": 115408,
+    "passed": true
+   },
+   "source": "https://data.gov.au/data/dataset/faea4485-f407-457d-97f8-3f0822ccd654/resource/3286e287-ee87-4be4-87b2-56c5c6602009/download/ts24individual15occupationsex.xlsx"
+  },
+  {
+   "anzsco": "261315",
+   "year": "2023-24",
+   "atoTitle": "Cyber security engineer",
+   "individuals": 2003,
+   "salary": {
+    "median": 133128,
+    "mean": 135653,
+    "estimated": false,
+    "p25": 75000,
+    "p75": 178000
+   },
+   "fit": {
+    "unitGroup": "2613",
+    "unitGroupTitle": "Software and applications programmer",
+    "bins": [
+     3058,
+     7573,
+     57073,
+     54784,
+     28784
+    ],
+    "groupMedianTaxableIncome": 127109,
+    "tvd": 0.1484,
+    "fittedMedian": 115408,
+    "passed": true
+   },
+   "source": "https://data.gov.au/data/dataset/faea4485-f407-457d-97f8-3f0822ccd654/resource/3286e287-ee87-4be4-87b2-56c5c6602009/download/ts24individual15occupationsex.xlsx"
+  },
+  {
+   "anzsco": "261316",
+   "year": "2023-24",
+   "atoTitle": "Devops engineer",
+   "individuals": 666,
+   "salary": {
+    "median": 109093,
+    "mean": 108034,
+    "estimated": false,
+    "p25": 75000,
+    "p75": 178000
+   },
+   "fit": {
+    "unitGroup": "2613",
+    "unitGroupTitle": "Software and applications programmer",
+    "bins": [
+     3058,
+     7573,
+     57073,
+     54784,
+     28784
+    ],
+    "groupMedianTaxableIncome": 127109,
+    "tvd": 0.1484,
+    "fittedMedian": 115408,
+    "passed": true
+   },
+   "source": "https://data.gov.au/data/dataset/faea4485-f407-457d-97f8-3f0822ccd654/resource/3286e287-ee87-4be4-87b2-56c5c6602009/download/ts24individual15occupationsex.xlsx"
+  },
+  {
+   "anzsco": "262111",
+   "year": "2023-24",
+   "atoTitle": "Computing professional - database administrator",
+   "individuals": 6711,
+   "salary": {
+    "median": 94138,
+    "mean": 99799,
+    "estimated": false,
+    "p25": 63000,
+    "p75": 148000
+   },
+   "fit": {
+    "unitGroup": "2621",
+    "unitGroupTitle": "Database or systems administrator, or IT security specialist",
+    "bins": [
+     845,
+     2546,
+     18733,
+     9892,
+     4653
+    ],
+    "groupMedianTaxableIncome": 106238,
+    "tvd": 0.0845,
+    "fittedMedian": 96765,
+    "passed": true
+   },
+   "source": "https://data.gov.au/data/dataset/faea4485-f407-457d-97f8-3f0822ccd654/resource/3286e287-ee87-4be4-87b2-56c5c6602009/download/ts24individual15occupationsex.xlsx"
+  },
+  {
+   "anzsco": "262113",
+   "year": "2023-24",
+   "atoTitle": "Administrator - computer systems",
+   "individuals": 21835,
+   "salary": {
+    "median": 104077,
+    "mean": 109988,
+    "estimated": false,
+    "p25": 63000,
+    "p75": 148000
+   },
+   "fit": {
+    "unitGroup": "2621",
+    "unitGroupTitle": "Database or systems administrator, or IT security specialist",
+    "bins": [
+     845,
+     2546,
+     18733,
+     9892,
+     4653
+    ],
+    "groupMedianTaxableIncome": 106238,
+    "tvd": 0.0845,
+    "fittedMedian": 96765,
+    "passed": true
+   },
+   "source": "https://data.gov.au/data/dataset/faea4485-f407-457d-97f8-3f0822ccd654/resource/3286e287-ee87-4be4-87b2-56c5c6602009/download/ts24individual15occupationsex.xlsx"
+  },
+  {
+   "anzsco": "262116",
+   "year": "2023-24",
+   "atoTitle": "Cyber security analyst",
+   "individuals": 4070,
+   "salary": {
+    "median": 99733,
+    "mean": 108663,
+    "estimated": false,
+    "p25": 63000,
+    "p75": 148000
+   },
+   "fit": {
+    "unitGroup": "2621",
+    "unitGroupTitle": "Database or systems administrator, or IT security specialist",
+    "bins": [
+     845,
+     2546,
+     18733,
+     9892,
+     4653
+    ],
+    "groupMedianTaxableIncome": 106238,
+    "tvd": 0.0845,
+    "fittedMedian": 96765,
+    "passed": true
+   },
+   "source": "https://data.gov.au/data/dataset/faea4485-f407-457d-97f8-3f0822ccd654/resource/3286e287-ee87-4be4-87b2-56c5c6602009/download/ts24individual15occupationsex.xlsx"
+  },
+  {
+   "anzsco": "262117",
+   "year": "2023-24",
+   "atoTitle": "Cyber security architect",
+   "individuals": 664,
+   "salary": {
+    "median": 180327,
+    "mean": 181966,
+    "estimated": true
+   },
+   "fit": {
+    "unitGroup": "2621",
+    "unitGroupTitle": "Database or systems administrator, or IT security specialist",
+    "bins": [
+     845,
+     2546,
+     18733,
+     9892,
+     4653
+    ],
+    "groupMedianTaxableIncome": 106238,
+    "tvd": 0.0845,
+    "fittedMedian": 96765,
+    "passed": false,
+    "reason": "outside"
+   },
+   "source": "https://data.gov.au/data/dataset/faea4485-f407-457d-97f8-3f0822ccd654/resource/3286e287-ee87-4be4-87b2-56c5c6602009/download/ts24individual15occupationsex.xlsx"
+  },
+  {
+   "anzsco": "263111",
+   "year": "2023-24",
+   "atoTitle": "Computer network and systems engineer",
+   "individuals": 23257,
+   "salary": {
+    "median": 128059,
+    "mean": 134560,
+    "estimated": false,
+    "p25": 78000,
+    "p75": 174000
+   },
+   "fit": {
+    "unitGroup": "2631",
+    "unitGroupTitle": "Computer network professional",
+    "bins": [
+     495,
+     1459,
+     14618,
+     11983,
+     6909
+    ],
+    "groupMedianTaxableIncome": 124559,
+    "tvd": 0.1049,
+    "fittedMedian": 116399,
+    "passed": true
+   },
+   "source": "https://data.gov.au/data/dataset/faea4485-f407-457d-97f8-3f0822ccd654/resource/3286e287-ee87-4be4-87b2-56c5c6602009/download/ts24individual15occupationsex.xlsx"
+  },
+  {
+   "anzsco": "263112",
+   "year": "2023-24",
+   "atoTitle": "Computing professional - network administrator",
+   "individuals": 6103,
+   "salary": {
+    "median": 108420,
+    "mean": 115154,
+    "estimated": false,
+    "p25": 78000,
+    "p75": 174000
+   },
+   "fit": {
+    "unitGroup": "2631",
+    "unitGroupTitle": "Computer network professional",
+    "bins": [
+     495,
+     1459,
+     14618,
+     11983,
+     6909
+    ],
+    "groupMedianTaxableIncome": 124559,
+    "tvd": 0.1049,
+    "fittedMedian": 116399,
+    "passed": true
+   },
+   "source": "https://data.gov.au/data/dataset/faea4485-f407-457d-97f8-3f0822ccd654/resource/3286e287-ee87-4be4-87b2-56c5c6602009/download/ts24individual15occupationsex.xlsx"
+  },
+  {
+   "anzsco": "263113",
+   "year": "2023-24",
+   "atoTitle": "Computing professional - network analyst",
+   "individuals": 6104,
+   "salary": {
+    "median": 126271,
+    "mean": 133070,
+    "estimated": false,
+    "p25": 78000,
+    "p75": 174000
+   },
+   "fit": {
+    "unitGroup": "2631",
+    "unitGroupTitle": "Computer network professional",
+    "bins": [
+     495,
+     1459,
+     14618,
+     11983,
+     6909
+    ],
+    "groupMedianTaxableIncome": 124559,
+    "tvd": 0.1049,
+    "fittedMedian": 116399,
+    "passed": true
+   },
+   "source": "https://data.gov.au/data/dataset/faea4485-f407-457d-97f8-3f0822ccd654/resource/3286e287-ee87-4be4-87b2-56c5c6602009/download/ts24individual15occupationsex.xlsx"
+  },
+  {
+   "anzsco": "263211",
+   "year": "2023-24",
+   "atoTitle": "Computing professional - quality assurance engineer",
+   "individuals": 2783,
+   "salary": {
+    "median": 110418,
+    "mean": 114209,
+    "estimated": false,
+    "p25": 58000,
+    "p75": 128000
+   },
+   "fit": {
+    "unitGroup": "2632",
+    "unitGroupTitle": "IT support or test engineer",
+    "bins": [
+     723,
+     2276,
+     18093,
+     6295,
+     2369
+    ],
+    "groupMedianTaxableIncome": 91321,
+    "tvd": 0.0762,
+    "fittedMedian": 86235,
+    "passed": true
+   },
+   "source": "https://data.gov.au/data/dataset/faea4485-f407-457d-97f8-3f0822ccd654/resource/3286e287-ee87-4be4-87b2-56c5c6602009/download/ts24individual15occupationsex.xlsx"
+  },
+  {
+   "anzsco": "263212",
+   "year": "2023-24",
+   "atoTitle": "Computing professional - support engineer",
+   "individuals": 21826,
+   "salary": {
+    "median": 88059,
+    "mean": 95888,
+    "estimated": false,
+    "p25": 58000,
+    "p75": 128000
+   },
+   "fit": {
+    "unitGroup": "2632",
+    "unitGroupTitle": "IT support or test engineer",
+    "bins": [
+     723,
+     2276,
+     18093,
+     6295,
+     2369
+    ],
+    "groupMedianTaxableIncome": 91321,
+    "tvd": 0.0762,
+    "fittedMedian": 86235,
+    "passed": true
+   },
+   "source": "https://data.gov.au/data/dataset/faea4485-f407-457d-97f8-3f0822ccd654/resource/3286e287-ee87-4be4-87b2-56c5c6602009/download/ts24individual15occupationsex.xlsx"
+  }
+ ]
+}
