@@ -43,6 +43,10 @@ export const SalaryStatSchema = z.object({
   anzsco: z.string().regex(/^\d{6}$/),
   year: z.string(),
   salary: SalarySchema,
+  /** 样本人数（ATO 个人数） */
+  individuals: z.number().int().positive().optional(),
+  /** 数据来源 URL */
+  source: z.string().url().optional(),
 });
 
 export type Source = z.infer<typeof SourceSchema>;
