@@ -1,9 +1,18 @@
 import { z } from 'zod';
 
+const DATE = /^\d{4}-\d{2}-\d{2}$/;
+
 export const SourceSchema = z.object({
+  /** osca-task：OSCA 职业 main task；anzsco-description：ANZSCO 职业描述；anzsco-unit-task：ANZSCO 单元组任务 */
+  kind: z.enum(['osca-task', 'anzsco-description', 'anzsco-unit-task']),
+  /** OSCA 职业码 / ANZSCO 职业码 / ANZSCO 单元组码 */
+  ref: z.string().regex(/^\d{4,6}$/),
   url: z.string().url(),
-  note: z.string().optional(),
-  retrievedAt: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
+  /** 官方原文 */
+  quote: z.string().min(1),
+  /** ABS 对照表标注 OSCA 与 ANZSCO 职业只部分对应 */
+  partial: z.boolean().optional(),
+  retrievedAt: z.string().regex(DATE),
 });
 
 export const SalarySchema = z.object({
@@ -36,7 +45,10 @@ export const RoleSchema = z.object({
   industry: z.string().min(1),
   summary: z.string().optional(),
   anzsco: z.array(z.string().regex(/^\d{6}$/)).min(1),
+  osca: z.object({ id: z.string().regex(/^\d{6}$/), title: z.string(), match: z.enum(['exact', 'partial', 'split']), url: z.string().url() }).optional(),
   skills: z.array(RoleSkillSchema),
+  /** 尚未核实、没有官方出处因而未列出的内容 */
+  pending: z.array(z.string()).default([]),
 });
 
 export const SalaryStatSchema = z.object({

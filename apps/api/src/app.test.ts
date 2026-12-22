@@ -3,7 +3,7 @@ import { DatasetSchema } from '@cc/shared';
 import { createApp, MemoryStore } from './app.js';
 
 // 测试夹具：占位数据，非真实岗位
-const src = [{ url: 'https://example.test/x', retrievedAt: '2026-01-01' }];
+const src = [{ kind: 'anzsco-description' as const, ref: '111111', quote: 'x', url: 'https://example.test/x', retrievedAt: '2026-01-01' }];
 const ds = DatasetSchema.parse({
   meta: { dataVersion: 't', atoYear: '2023-24', builtAt: '2026-01-01T00:00:00Z' },
   skills: [{ id: 'a', name: 'Skill A' }],
