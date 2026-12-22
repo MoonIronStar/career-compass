@@ -5,7 +5,7 @@
 ## 核实结果（已对官方来源）
 - **ANZSCO 2022 码**：核对自 ABS `anzsco 2022 structure 062023.xlsx`（abs.gov.au）。
 - **ATO 2023–24 职业表直接使用同一版 6 位码**（Table 15A 含 261316 Devops Engineer 等 2022 版新增码），所以岗位↔薪资是一对一映射，不需要近似映射。
-- 薪资快照 `data/salaries.yaml` 由 `npm run data:salaries` 从 ATO Table 15A 生成（24 条，全部通过）。
+- 薪资快照 `data/salaries.json` 由 `npm run data:salaries` 从 ATO Table 14、15 生成（24 条）。
 - 口径提醒：ATO 数字是**全体个人（含兼职）的工薪收入中位数/平均**，不是全职等价年薪；页面须写明。
 
 ## 候选：以 ANZSCO 职业为岗位（24 个）
