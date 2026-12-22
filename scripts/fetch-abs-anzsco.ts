@@ -1,5 +1,5 @@
 // 抓取 ABS ANZSCO 2022 单元组页：组级「Tasks Include」+ 各职业官方描述，写入 data/source/abs-anzsco.json。
-// 用法：npm run data:abs（Node fetch 不走代理时，用 ABS_CURL=1 通过 curl 抓取）
+// 用法：npm run data:abs（用 curl 抓取，会读 HTTPS_PROXY）
 import { execFileSync } from 'node:child_process';
 import { mkdirSync, writeFileSync } from 'node:fs';
 
@@ -12,10 +12,7 @@ const decode = (s: string) => s.replace(/&nbsp;|\u00a0/g, ' ').replace(/&amp;/g,
 const text = (h: string) => decode(h.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/g, '').replace(/<[^>]+>/g, '\n')).split('\n').map((x) => x.replace(/\s+/g, ' ').trim()).filter(Boolean);
 
 async function get(url: string): Promise<string> {
-  if (process.env.ABS_CURL) return execFileSync('curl', ['-sS', '-m', '40', '-A', 'Mozilla/5.0', url], { encoding: 'utf8', maxBuffer: 20e6 });
-  const r = await fetch(url, { headers: { 'user-agent': 'Mozilla/5.0' } });
-  if (!r.ok) throw new Error(`${url} ${r.status}`);
-  return r.text();
+  return execFileSync('curl', ['-fsSL', '--retry', '3', '-m', '60', '-A', 'Mozilla/5.0', url], { encoding: 'utf8', maxBuffer: 20e6 });
 }
 
 const out: Record<string, unknown> = {};
