@@ -26,3 +26,9 @@
 ## 四、验收
 - [ ] 新会话能 `git pull` 与 `git push` 新名
 - [ ] 一次小提交推到 `main` 成功后，旧会话、旧分支 `claude/busy-tesla-k0gbjn` 可删
+
+## 实测记录（2026-12-22，Claude 会话挂 `MoonIronStar/career-compass`；未勾选任何项，勾选仍由所有者做）
+- 改名提交已在 `main`：`git log main..origin/claude/busy-tesla-k0gbjn` 为空，`git diff main origin/claude/busy-tesla-k0gbjn --stat` 为空；该分支已是 `origin/main` 祖先（与 `main` 同为 `c99fcae`）。
+- 本会话以新名启动成功，`git pull origin main` 正常；`gh api repos/MoonIronStar/career-compass` 正常，默认分支 `main`，权限 admin/push=true，`main` 无分支保护。
+- 第二节第 3 条（Claude GitHub App 覆盖）：上面那条「以新名创建会话被拒」是较早的实测；本会话现已能以新名读写，现状似乎已变，是否更新该条由所有者决定（App 授权设置需组织 owner 在 GitHub 操作，Claude 无法代查）。
+- 旧分支 `claude/busy-tesla-k0gbjn` 保留，待所有者确认后再删。
