@@ -1,27 +1,30 @@
-# 交接（2026-12-22）
+# 交接（2026-12-22，v1 完成版）
 
-会话须挂 `MoonIronStar/career-compass`（原 SMG562），与南伴球无关。开工先读 CLAUDE.md、README.md、docs/brief.md、docs/decisions.md。
+会话须挂 `MoonIronStar/career-compass`，与南伴球无关。开工先读 CLAUDE.md、README.md、docs/brief.md、docs/decisions.md。
 
-当前状态见下；已定事项以 `docs/decisions.md` 为准。
+## 当前状态
+v1（M1）开发完成，在 `main`；CI 跑类型检查、单元与数据校验、端到端。**未公开部署。**
 
-## 当前状态（2026-12-22，收尾版）
-**已完成（本地端到端验证：真实浏览器走完整流程，指标脚本读到落库数据；`npm run check` 15 个测试通过）**
-- 决定：IT 与数据类、24 个有 ANZSCO 码的职业、技术栈、技能源方案（均记入 decisions.md；仍标「代拟」的可推翻）
-- 数据：`data/salaries.yaml`（ATO 2023–24，24 条）、`data/roles`+`data/skills`（24 岗位 / 75 技能，每条技能带 ABS 原文出处，CI 校验引用必须是原文子串）
-- 后端：Hono 接口（meta/roles/gap/events/feedback）、SQLite 持久化、限流、`/healthz`、托管前台、`npm run metrics`
-- 前台：薪资浏览器（搜索/类别/排序）→ 选现岗位（预填核心技能）→ 选目标 → 差距清单+薪资变化+出处 → 反馈；含数据口径说明
-- 流水线：`data:abs`、`data:salaries`、`data:roles`、`data:build` 均可复现（见 README）
+- 数据：24 个职业；112 项技能，每条带 ABS 官方原文与链接；薪资为 ATO 2023–24 中位数/平均，20 个职业另有拟合区间，4 个标「估算」
+- 功能：薪资浏览器、岗位详情、选现岗位 → 勾技能 → 选目标 → 差距清单 + 薪资变化、复制清单、出处与说明页
+- 质量：手机与 320px 宽可用；axe WCAG A/AA 扫描通过（深浅色）；手机截图在 `docs/screenshots/`
 
-**参考**：总方案 https://claude.ai/artifact/6dbeR32g32qW3xMQhHDJhW ；原型 https://claude.ai/artifact/AAV72uwTFiBSGS8mWvvoaY （未读）。
+## 需要所有者做的事
+1. **选静态托管并部署**（建议 Cloudflare Pages 或 GitHub Pages）：需要账号并授权本仓库。构建命令 `npm ci && npm run build`，输出目录 `apps/web/dist`，Node 22。仓库是私有的话，GitHub Pages 需付费方案。域名可选。
+2. **统计与问卷**：注册任一匿名统计与问卷服务，把地址填进 `apps/web/public/config.json`。统计端要能接收 POST 的 JSON `{sessionId,type,at}`（跨域 sendBeacon）；现成服务若格式不同，要改 `apps/web/src/lib.ts` 的 `track`。
+3. **种子用户内测**：目标 ≥60% 走完（有 `gap_viewed` / 有 `started`）、≥70% 认为有用。直接打开分享链接的访问只有 `gap_viewed`，算完成率时按同一 `sessionId` 有 `started` 的来算。
+4. **上线前过目**：免责声明与署名文字（「出处与说明」页）；`decisions.md` 里标「代拟」的条目；技能中文名与归并（`data/authoring/abs-skill-map.yaml`，尤其与你熟悉的岗位）。
+5. `docs/transfer-checklist.md` 仍由你勾选。
 
-**未做 / 需所有者**
-1. **上线部署**：Dockerfile 仍未构建验证（合并时容器里有 Docker，但 Docker Hub 返回 429，拉不到基础镜像）；需选托管（Fly/Render/VPS 等）、域名、挂载 `/app/var` 持久卷——需所有者决定与账号
-2. **种子用户内测**：招募约 3 个月内的种子用户，用 `npm run metrics` 对照 ≥60% / ≥70%（样本 <30 时数字仅供参考）
-3. **技能深度**：现为 ABS 官方描述级（同组岗位靠岗位描述区分）。人工补充（岗位 JD 样本、认证大纲、JSA 职业档案）后置——JSA 站点本会话访问超时；补充时在 `abs-skill-map.yaml` 之外另建带出处的人工映射，保持「无出处不入库」
-4. **TVD 薪资区间**：ATO 只给粗收入区间表，拟合区间可信度低；当前只展示中位数，`estimated` 字段留作将来
-5. **并入 `main`**：分支 `claude/affectionate-heisenberg-r1hn5e` 已合好 `main` 与 v1（`claude/zealous-mccarthy-ytfaoj`）并解完冲突；等所有者点头后快进 `main`。CI 只在 `main` 和 PR 上跑，v1 代码还没经过 CI。下个会话请挂 `MoonIronStar/career-compass`
-6. 转移清单（`docs/transfer-checklist.md`）第二、四节核对仍由所有者勾选
-7. 无独立 ANZSCO 码的细分岗（数据工程师、ML 工程师、产品经理等）已后置，见 roles-candidates.md
+## 没做完 / 未核实
+- 261311 分析程序员、261312 开发程序员、263113 网络分析师：OSCA 没有独立职业，只有 ANZSCO 描述与组任务，技能较少
+- 招聘要求、编程语言与工具、认证：没有可引用的官方来源，未收录（页面标「待核实」）。要补需另定来源（如招聘样本），并确认使用许可
+- 区间是职业组的应税收入拟合值，不是单个职业的官方分位数；对数正态只用五档人数，精度有限
+- 没有找到 ATO 说明其职业码对应 ANZSCO 哪一版的页面（www.ato.gov.au 返回 403），口径依据是 xlsx 表注与实际码值
+- jobsandskills.gov.au 本环境访问失败；Australian Skills Classification 的停用状态来自搜索结果摘要，未读到原页
+- 没有在真机上试过（只有 Chromium 模拟视口），没测 Safari / Firefox
+- `npm audit` 报的问题都在构建/测试依赖链（exceljs→unzipper/uuid、vitest、zod），不进浏览器产物；zod 升 4 属破坏性变更，未做
+- M1B 自动更新管线未做
 
-**环境提示**：本会话已切到网络环境 `career-compass-gov-data`（放行 abs.gov.au、data.gov.au；www.ato.gov.au 返回 403 但数据文件在 data.gov.au 可取）。Node 的 fetch 不走代理，脚本在沙箱里用 curl/本地文件入口。
-8. 技术栈待确认：`main` 上代拟的是纯静态站 + 第三方统计，现有代码是单进程 Node + SQLite（也是代拟）
+## 环境提示
+云端会话网络放行 abs.gov.au、data.gov.au。下载走 curl（读代理），缓存在 `var/cache`。

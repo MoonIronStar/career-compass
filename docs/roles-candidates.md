@@ -19,8 +19,5 @@
 ANZSCO 没有独立职业码的岗位：数据工程师、机器学习工程师、BI 分析师、云工程师、前端/后端/全栈/移动开发、产品经理、Scrum Master、技术文档工程师。它们**没有对应的 ATO 薪资**。
 代拟处理：v1 只做有官方码的 24 个；上述岗位以后可作为「细分方向」挂在最近的 ANZSCO 职业下（如数据工程师→Developer Programmer / Database Administrator，需单独核实，且薪资标近似），不在 v1。
 
-## 技能与出处（未完成，下一步）
-公共职业技能源（如 Jobs and Skills Australia 的职业档案、SFIA 等）具体取哪个、能否按职业给出技能粒度，待核实后再录入 `data/skills`、`data/roles`；没有出处的技能不入库。
-
-## 待所有者确认
-- 是否接受「v1 只做有 ANZSCO 码的 24 个职业，数据工程师等细分岗后置」
+## 现状
+24 个职业的薪资与技能均已入库（见 `docs/handoff.md`）。无独立 ANZSCO 码的细分岗仍后置。
