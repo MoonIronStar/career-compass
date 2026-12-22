@@ -54,3 +54,10 @@
 - 本地：`npm i && npm run check`；`npm run data:build && npm -w @cc/api run dev`（:8787）；`npm -w @cc/web run dev`。
 - 事件/反馈目前存内存（`MemoryStore`），上线前换 D1/SQLite；限流未做。`data/` 为空，等岗位清单与出处核实后录入。
 - 下一步：岗位清单（需所有者定行业范围）→ 样例数据 → ATO 薪资快照脚本。
+
+## 岗位与薪资（2026-12-22）
+- 所有者定范围：IT 与数据类。已核实 24 个 ANZSCO 2022 职业码并生成 ATO 薪资快照（`data/salaries.yaml`，`npm run data:salaries`）；详见 `docs/roles-candidates.md`。
+- 会话已切到环境 `career-compass-gov-data`（放行 abs.gov.au、data.gov.au、www.ato.gov.au 被拒、jobsandskills 可放行但本会话访问超时）。ATO 主站 www.ato.gov.au 返回 403，但数据文件在 data.gov.au 上可取。
+- **技能与出处仍为空**（`data/skills`、`data/roles` 无内容）。卡点：技能源未定。JSA 职业档案站点本会话打不开；ABS ANZSCO 页面只有职业描述/任务，没有技能清单。候选源：JSA 职业档案、ABS 任务描述（作为出处）、SFIA（需核实许可）。不编造出处。
+- 待所有者：接受「v1 只做 24 个有码职业」；选技能源（见 roles-candidates.md）。
+- 薪资全部标 `estimated`（无 TVD 区间）→ 前台目前每个薪资都显示「（估算）」，上线前要么实现 TVD 拟合，要么改文案。
