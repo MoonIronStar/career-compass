@@ -220,16 +220,6 @@
             strategies
           partial: false
           retrievedAt: 2026-12-22
-    - skillId: custom-analysis-scripting
-      importance: core
-      sources:
-        - kind: osca-task
-          ref: "223231"
-          url: https://www.abs.gov.au/statistics/classifications/osca-occupation-standard-classification-australia/2024-version-1-0/browse-classification/2/22/223/2232/223231
-          quote: May write custom scripts and code in programming language to conduct
-            analytical tasks
-          partial: false
-          retrievedAt: 2026-12-22
     - skillId: data-cleaning
       importance: core
       sources:
@@ -237,6 +227,16 @@
           ref: "224114"
           url: https://www.abs.gov.au/statistics/classifications/anzsco-australian-and-new-zealand-standard-classification-occupations/2022/browse-classification/2/22/224/2241
           quote: Gathers, cleans and interprets data
+          retrievedAt: 2026-12-22
+    - skillId: custom-analysis-scripting
+      importance: plus
+      sources:
+        - kind: osca-task
+          ref: "223231"
+          url: https://www.abs.gov.au/statistics/classifications/osca-occupation-standard-classification-australia/2024-version-1-0/browse-classification/2/22/223/2232/223231
+          quote: May write custom scripts and code in programming language to conduct
+            analytical tasks
+          partial: false
           retrievedAt: 2026-12-22
     - skillId: data-collection-design
       importance: plus
@@ -2987,8 +2987,9 @@
         - kind: anzsco-description
           ref: "263113"
           url: https://www.abs.gov.au/statistics/classifications/anzsco-australian-and-new-zealand-standard-classification-occupations/2022/browse-classification/2/26/263/2631
-          quote: monitoring system performance, software and hardware upgrades, backups,
-            support and network maintenance
+          quote: May also perform operational tasks such as monitoring system performance,
+            software and hardware upgrades, backups, support and network
+            maintenance
           retrievedAt: 2026-12-22
         - kind: anzsco-unit-task
           ref: "2631"
@@ -3132,7 +3133,7 @@
           partial: false
           retrievedAt: 2026-12-22
     - skillId: team-leadership
-      importance: core
+      importance: plus
       sources:
         - kind: osca-task
           ref: "272231"

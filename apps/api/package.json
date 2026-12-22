@@ -1,3 +1,0 @@
-{ "name": "@cc/api", "version": "0.0.0", "private": true, "type": "module",
-  "scripts": { "dev": "tsx src/server.ts" },
-  "dependencies": { "@cc/shared": "*", "hono": "^4.6.0", "@hono/node-server": "^1.13.0" } }

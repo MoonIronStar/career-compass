@@ -36,13 +36,17 @@ const roles = Object.entries(spec.roles).map(([code, r]) => {
     if (!spec.skills[skill]) errors.push(`${code}: 未登记技能 ${skill}`);
     const cur = own.get(skill);
     if (!cur) own.set(skill, { skillId: skill, importance, sources: [source] });
-    else if (!cur.sources.some((s) => s.url === source.url && s.quote === source.quote)) cur.sources.push(source);
+    else {
+      if (importance === 'core') cur.importance = 'core';
+      if (!cur.sources.some((s) => s.url === source.url && s.quote === source.quote)) cur.sources.push(source);
+    }
   };
 
   for (const s of r.osca ?? []) {
     const hits = occ?.tasks.filter((t) => t.includes(s.quote)) ?? [];
     if (hits.length !== 1) { errors.push(`${code}/${s.skill}: OSCA 任务应唯一命中，实际 ${hits.length}：${s.quote}`); continue; }
-    add(s.skill, s.importance ?? 'core', { kind: 'osca-task', ref: map.osca!, url: occ!.url, quote: hits[0]!, partial: map.match === 'partial', retrievedAt: osca.retrievedAt });
+    // 原文以 “May …” 开头的任务是可选项，记为加分
+    add(s.skill, s.importance ?? (hits[0]!.startsWith('May ') ? 'plus' : 'core'), { kind: 'osca-task', ref: map.osca!, url: occ!.url, quote: hits[0]!, partial: map.match === 'partial', retrievedAt: osca.retrievedAt });
   }
   for (const s of r.skills) {
     if (!desc?.includes(s.quote)) errors.push(`${code}/${s.skill}: 职业描述中找不到：${s.quote}`);

@@ -402,7 +402,7 @@ roles:
     { skill: backup-recovery, quote: 'backup management' } ] }
   "263113": { id: network-analyst, name: "Network Analyst（网络分析师）", industry: 基础设施, skills: [
     { skill: network-architecture, quote: "Researches and analyses network architecture, and recommends policies and strategies for designing, planning and coordinating an organisation's network" },
-    { skill: network-monitoring, quote: "monitoring system performance, software and hardware upgrades, backups, support and network maintenance", importance: plus } ] }
+    { skill: network-monitoring, quote: "May also perform operational tasks such as monitoring system performance, software and hardware upgrades, backups, support and network maintenance", importance: plus } ] }
   "263211": { id: ict-qa-engineer, name: "ICT Quality Assurance Engineer（ICT 质量保证工程师）", industry: 基础设施, skills: [
     { skill: qa-processes-audit, quote: "Creates, maintains and manages technical quality assurance processes and procedures" },
     { skill: standards-compliance, quote: "audits systems to ensure compliance with, and adherence to, accredited internal and external industry quality standards and regulations" } ], osca: [
