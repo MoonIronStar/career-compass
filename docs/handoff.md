@@ -48,3 +48,9 @@
 7. 转移清单第二、四节核对（所有者）
 
 **分支说明**：本会话在 `claude/zealous-mccarthy-ytfaoj` 上提交；CLAUDE.md 约定直推 `main`，但会话指令限定只推该分支，并入 `main` 需所有者点头。会话来源仍是旧名 `SMG562`。
+
+## 脚手架完成（所有者已确认技术栈）
+- 已有：`packages/shared`（zod schema、差距计算）、`apps/api`（Hono 5 个接口+测试）、`apps/web`（React 骨架：浏览→选现岗位→勾选→选目标→结果→反馈）、`scripts/build-data.ts`（YAML 校验：技能必有出处、引用合法）、CI（`npm run check`）。
+- 本地：`npm i && npm run check`；`npm run data:build && npm -w @cc/api run dev`（:8787）；`npm -w @cc/web run dev`。
+- 事件/反馈目前存内存（`MemoryStore`），上线前换 D1/SQLite；限流未做。`data/` 为空，等岗位清单与出处核实后录入。
+- 下一步：岗位清单（需所有者定行业范围）→ 样例数据 → ATO 薪资快照脚本。
