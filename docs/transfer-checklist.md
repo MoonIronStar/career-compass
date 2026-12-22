@@ -32,3 +32,4 @@
 - 本会话以新名启动成功，`git pull origin main` 正常；`gh api repos/MoonIronStar/career-compass` 正常，默认分支 `main`，权限 admin/push=true，`main` 无分支保护。
 - 第二节第 3 条（Claude GitHub App 覆盖）：上面那条「以新名创建会话被拒」是较早的实测；本会话现已能以新名读写，现状似乎已变，是否更新该条由所有者决定（App 授权设置需组织 owner 在 GitHub 操作，Claude 无法代查）。
 - 旧分支 `claude/busy-tesla-k0gbjn` 保留，待所有者确认后再删。
+- 更新（所有者在 Org settings 给 Claude App 开了 Repository access 之后）：`git push origin HEAD:main` 成功（`c99fcae..b1fc51d`，无 force），推后 `git pull origin main` 正常、本地与 `origin/main` 一致。授权缺失时的报错为 403「Claude doesn't have GitHub access to MoonIronStar/career-compass」。第二节第 3 条、第四节是否勾选，仍由所有者决定。
