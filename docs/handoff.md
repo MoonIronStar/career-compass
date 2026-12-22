@@ -1,6 +1,6 @@
 # 交接（2026-12-22）
 
-会话须挂 `SMG562/career-compass`，与南伴球无关。开工先读 CLAUDE.md、README.md、docs/brief.md、docs/decisions.md。
+会话须挂 `MoonIronStar/career-compass`（原 SMG562），与南伴球无关。开工先读 CLAUDE.md、README.md、docs/brief.md、docs/decisions.md。
 
 ## 已定（见 decisions.md）
 - 转行/换岗路径；用户=工作 1–5 年职场人；面向公众的网页应用
