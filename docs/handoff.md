@@ -7,7 +7,7 @@
 未做：分享链接带勾选、技能归并（552 组岗位对里 422 组核心技能零重合，见 `docs/redesign/proposal.md`）。内测要验证的判断也在该文件。
 
 ## 当前状态
-v1（M1）开发完成，在 `main`；CI 跑类型检查、单元与数据校验、端到端（含 Firefox、WebKit、iPhone 视口）。**已公开部署**：https://moonironstar.github.io/career-compass/ （2026-12-23，推到 `main` 且测试通过后自动发布）。云端会话访问不了 github.io，线上页面未从会话内打开验证。
+v1（M1）开发完成，在 `main`；CI 跑类型检查、单元与数据校验、端到端（含 Firefox、WebKit、iPhone 视口）。**已公开部署**：https://moonironstar.github.io/career-compass/ （2026-12-23，推到 `main` 且测试通过后自动发布）。2026-12-23 改版发布后已在云端会话里用 Chromium 打开线上站点走通主流程（需环境网络放行 `moonironstar.github.io`，`career-compass-gov-data` 环境已放行）。
 
 - 数据：24 个职业；112 项技能，每条带 ABS 官方原文与链接；薪资为 ATO 2023–24 中位数/平均，20 个职业另有拟合区间，4 个标「估算」
 - 功能：薪资浏览器、岗位详情、选现岗位 → 勾技能 → 选目标 → 差距清单 + 薪资变化、复制清单、出处与说明页
