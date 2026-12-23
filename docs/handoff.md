@@ -3,14 +3,14 @@
 会话须挂 `MoonIronStar/career-compass`，与南伴球无关。开工先读 CLAUDE.md、README.md、docs/brief.md、docs/decisions.md。
 
 ## 当前状态
-v1（M1）开发完成，在 `main`；CI 跑类型检查、单元与数据校验、端到端（含 Firefox、WebKit、iPhone 视口）。**未公开部署。**
+v1（M1）开发完成，在 `main`；CI 跑类型检查、单元与数据校验、端到端（含 Firefox、WebKit、iPhone 视口）。**已公开部署**：https://moonironstar.github.io/career-compass/ （2026-12-23，推到 `main` 且测试通过后自动发布）。云端会话访问不了 github.io，线上页面未从会话内打开验证。
 
 - 数据：24 个职业；112 项技能，每条带 ABS 官方原文与链接；薪资为 ATO 2023–24 中位数/平均，20 个职业另有拟合区间，4 个标「估算」
 - 功能：薪资浏览器、岗位详情、选现岗位 → 勾技能 → 选目标 → 差距清单 + 薪资变化、复制清单、出处与说明页
 - 质量：手机与 320px 宽可用；axe WCAG A/AA 扫描通过（深浅色）；手机截图在 `docs/screenshots/`
 
 ## 需要所有者做的事
-1. **选静态托管并部署**（建议 Cloudflare Pages 或 GitHub Pages）：需要账号并授权本仓库。构建命令 `npm ci && npm run build`，输出目录 `apps/web/dist`，Node 22。仓库是私有的话，GitHub Pages 需付费方案。域名可选。
+1. **打开线上站点走一遍**（最好用手机真机），确认正常。
 2. **统计与问卷**：注册任一匿名统计与问卷服务，把地址填进 `apps/web/public/config.json`。统计端要能接收 POST 的 JSON `{sessionId,type,at}`（跨域 sendBeacon）；现成服务若格式不同，要改 `apps/web/src/lib.ts` 的 `track`。
 3. **种子用户内测**：目标 ≥60% 走完（有 `gap_viewed` / 有 `started`）、≥70% 认为有用。直接打开分享链接的访问只有 `gap_viewed`，算完成率时按同一 `sessionId` 有 `started` 的来算。
 4. **上线前过目**：免责声明与署名文字（「出处与说明」页）；`decisions.md` 里标「代拟」的条目；技能中文名与归并（`data/authoring/abs-skill-map.yaml`，尤其与你熟悉的岗位）。
