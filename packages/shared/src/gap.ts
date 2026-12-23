@@ -34,3 +34,37 @@ export function computeGap(ds: Dataset, fromRoleId: string, toRoleId: string, ha
     salaryChange: { from, to: toSal, deltaMedian: from && toSal ? toSal.salary.median - from.salary.median : null },
   };
 }
+
+/** 有多少个岗位把这项技能列为核心；用于缺口排序（通用程度，不代表难度或学习顺序） */
+export function coreUseCount(ds: Dataset, skillId: string): number {
+  return ds.roles.filter((r) => r.skills.some((s) => s.skillId === skillId && s.importance === 'core')).length;
+}
+
+export type Target = {
+  role: Dataset['roles'][number];
+  coreTotal: number;
+  coreHave: number;
+  /** base：核心技能有重合；near：只有加分重合或同一 ANZSCO 小类（前三位）；wide：都没有 */
+  group: 'base' | 'near' | 'wide';
+  salary: SalaryStat | null;
+  deltaMedian: number | null;
+};
+
+export function rankTargets(ds: Dataset, fromRoleId: string, haveSkillIds: Iterable<string>, sort: 'near' | 'pay'): Target[] {
+  const from = ds.roles.find((r) => r.id === fromRoleId);
+  if (!from) return [];
+  const have = new Set(haveSkillIds);
+  const list = ds.roles.filter((r) => r.id !== fromRoleId).map((role) => {
+    const gap = computeGap(ds, fromRoleId, role.id, have)!;
+    const coreTotal = role.skills.filter((s) => s.importance === 'core').length;
+    const coreHave = gap.matched.filter((s) => s.importance === 'core').length;
+    const sameMinor = role.anzsco[0]!.slice(0, 3) === from.anzsco[0]!.slice(0, 3);
+    const group: Target['group'] = coreHave ? 'base' : gap.matched.length || sameMinor ? 'near' : 'wide';
+    const t: Target = { role, coreTotal, coreHave, group, salary: gap.salaryChange.to, deltaMedian: gap.salaryChange.deltaMedian };
+    return { t, any: gap.matched.length, sameMinor };
+  });
+  const delta = (x: (typeof list)[number]) => x.t.deltaMedian ?? -Infinity;
+  return list
+    .sort((a, b) => (sort === 'pay' ? 0 : b.t.coreHave - a.t.coreHave || b.any - a.any || Number(b.sameMinor) - Number(a.sameMinor)) || delta(b) - delta(a))
+    .map((x) => x.t);
+}

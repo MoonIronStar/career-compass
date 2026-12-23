@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { computeGap, prefillSkills, roleSalary } from './gap.js';
+import { computeGap, coreUseCount, prefillSkills, rankTargets, roleSalary } from './gap.js';
 import { DatasetSchema, RoleSchema } from './schema.js';
 
 // 夹具为测试用占位数据，非真实岗位/技能/出处
@@ -43,5 +43,19 @@ describe('schema 规则', () => {
   });
   it('估算薪资不得带区间', () => {
     expect(DatasetSchema.shape.salaries.element.safeParse(stat('123456', 1, { p25: 1, estimated: true })).success).toBe(false);
+  });
+});
+
+describe('rankTargets', () => {
+  it('按核心重合分组，不含现岗位', () => {
+    expect(rankTargets(ds, 'r1', ['b'], 'near').map((t) => [t.role.id, t.group, t.coreHave, t.coreTotal])).toEqual([['r2', 'base', 1, 2], ['r3', 'wide', 0, 0]]);
+    expect(rankTargets(ds, 'r1', ['a'], 'near')[0]!.group).toBe('near');
+    expect(rankTargets(ds, 'nope', [], 'near')).toEqual([]);
+  });
+  it('按薪资排时，没有薪资的排最后', () => {
+    expect(rankTargets(ds, 'r1', [], 'pay').map((t) => [t.role.id, t.deltaMedian])).toEqual([['r2', 20000], ['r3', null]]);
+  });
+  it('核心使用次数只数核心', () => {
+    expect([coreUseCount(ds, 'a'), coreUseCount(ds, 'b')]).toEqual([1, 1]);
   });
 });
