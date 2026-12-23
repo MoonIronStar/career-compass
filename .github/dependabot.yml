@@ -5,8 +5,14 @@ updates:
     schedule: { interval: monthly }
     groups:
       minor-and-patch: { update-types: [minor, patch] }
+    # 大版本需要人主动升级；playwright 与 package.json 的 overrides 要一起改
+    ignore:
+      - { dependency-name: '*', update-types: ['version-update:semver-major'] }
+      - { dependency-name: '@playwright/test' }
   - package-ecosystem: github-actions
     directory: /
     schedule: { interval: monthly }
     groups:
       actions: { patterns: ['*'] }
+    ignore:
+      - { dependency-name: '*', update-types: ['version-update:semver-major'] }
