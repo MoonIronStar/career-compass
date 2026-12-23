@@ -34,3 +34,15 @@
 | 漂移 | 同上 +30% | 拦下，未写入，给出放行键 |
 | 表结构变化 | 改中位数列名 | 失败：`Table 15A: 表头中找不到唯一的列 median` |
 | 回滚 | `git revert` 模拟更新后重建 | `salaries.json` 与更新前逐字节一致 |
+
+## 技能打标（P3）
+前提：仓库 Settings → Secrets and variables → Actions 里有 `ANTHROPIC_API_KEY`。模型与价格见 `pipeline/label/core.ts`，默认 `claude-opus-5-6`。
+按顺序在 Actions → `label-skills` 手动运行（本机用 `npm run label -- …`，参数相同）：
+1. `estimate`：只算费用，不需要密钥。现有 111 项词表下：试点 874 条任务约 2 美元，全部 6,790 条约 15 美元（估计值；词表扩大后要重算）。
+2. `propose`：按试点次大类提词表候选 → PR 里的 `data/labeling/candidates.jsonl`。人审后把要的搬进 `vocabulary.yaml`。
+3. 人工标 `data/labeling/gold.jsonl`：填 `skills`（词表 id，没有合适的填 `[]`）和 `annotator`。不要先看模型结果。
+4. `gold`：给样本打标并评测，门槛精确率 ≥0.90、召回 ≥0.80 → `eval-report.json`。
+5. `pilot`：打试点次大类。达标且所有者认可后，再做接入发布层和页面（尚未实现）。
+
+故障：预算用完或中途报错，已打完的批次仍在缓存里（工作流照样带出 PR），合并后重跑只补缺的。改词表、提示词或换模型，缓存全部失效，必须重新评测。
+撤下：技能层目前不影响线上页面。

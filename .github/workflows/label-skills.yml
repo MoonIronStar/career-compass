@@ -1,0 +1,79 @@
+# 技能打标。只有这个工作流持有模型密钥（仓库密钥 ANTHROPIC_API_KEY）；手动触发，带美元上限；结果走 PR。
+name: label-skills
+on:
+  workflow_dispatch:
+    inputs:
+      command:
+        description: estimate 只算费用（不需要密钥）；propose 提词表候选；pilot 打试点次大类；gold 打金标准样本并评测
+        type: choice
+        options: [estimate, propose, pilot, gold]
+        default: estimate
+      groups:
+        description: 次大类两位码，逗号分隔；all 为全部；留空用 data/labeling/config.json 的试点
+        default: ''
+      max_usd:
+        description: 本次花费上限（美元）
+        default: '5'
+permissions:
+  contents: read
+concurrency:
+  group: label-skills
+jobs:
+  label:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with: { persist-credentials: false }
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      # 输入一律经环境变量传入，不拼进脚本文本
+      - name: estimate
+        env: { GROUPS_INPUT: '${{ inputs.groups }}' }
+        run: npx tsx pipeline/label.ts estimate ${GROUPS_INPUT:+--groups "$GROUPS_INPUT"} | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: label
+        id: label
+        if: inputs.command != 'estimate'
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          COMMAND: ${{ inputs.command }}
+          GROUPS_INPUT: ${{ inputs.groups }}
+          MAX_USD: ${{ inputs.max_usd }}
+        run: |
+          if [ -z "$ANTHROPIC_API_KEY" ]; then echo "缺少仓库密钥 ANTHROPIC_API_KEY（Settings → Secrets and variables → Actions）"; exit 1; fi
+          case "$COMMAND" in
+            propose) npx tsx pipeline/label.ts propose --max-usd "$MAX_USD" ${GROUPS_INPUT:+--groups "$GROUPS_INPUT"} ;;
+            pilot) npx tsx pipeline/label.ts run --max-usd "$MAX_USD" ${GROUPS_INPUT:+--groups "$GROUPS_INPUT"} ;;
+            gold)
+              npx tsx pipeline/label.ts run --gold --max-usd "$MAX_USD"
+              # 评测不达标也要把报告带回来
+              npx tsx pipeline/label.ts eval | tee -a "$GITHUB_STEP_SUMMARY" || true ;;
+          esac
+      # 中途失败或预算用完时，已付费的结果也要带出来
+      - name: patch
+        if: ${{ !cancelled() && inputs.command != 'estimate' && steps.label.outcome != 'skipped' }}
+        run: |
+          mkdir -p out
+          git add -N data
+          git diff --binary -- data/labeling > out/data.patch
+      - if: ${{ !cancelled() && inputs.command != 'estimate' && steps.label.outcome != 'skipped' }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with: { name: labels, path: out, retention-days: 30 }
+
+  publish:
+    needs: label
+    if: ${{ !cancelled() && inputs.command != 'estimate' }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+      issues: write
+      actions: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with: { node-version: 22 }
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with: { name: labels, path: '${{ runner.temp }}/out' }
+      - run: node pipeline/ops/publish-labels.ts "$RUNNER_TEMP/out"
+        env: { GH_TOKEN: '${{ github.token }}' }

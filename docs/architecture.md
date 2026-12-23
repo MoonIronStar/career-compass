@@ -15,6 +15,7 @@ data/* ─pipeline/build（assemble + validate/gates）─▶ apps/web/public/da
 - 勾选与上次查看的职业存在浏览器 `localStorage`（键 `cc.saved`），可清除、不上传。
 - 统计与问卷由 `config.json` 开关，默认关闭。
 - 自动化：`.github/workflows/` 的 `ci`（检查、部署、线上核验）、`data-watch`、`data-update`；逻辑在 `pipeline/`，见 `docs/runbook.md`。
+- 技能打标：`pipeline/label.ts`（`label/` 下为缓存、评测、模型接口），数据在 `data/labeling/`，手动工作流 `label-skills`；与发布数据未连接。
 
 ## 数据模型
 职业以 OSCA 2024 六位码为主键（页面 id 登记在 `data/curated/occupation-ids.json`，只追加）。ANZSCO 只是薪资的编码：经 ABS 官方对照表连接，每个来源单独保存，标明部分对应与合并口径。
