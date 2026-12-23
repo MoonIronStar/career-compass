@@ -1,14 +1,14 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it, vi } from 'vitest';
 import { DatasetSchema } from '@cc/shared';
-import { filterRoles, fmt, fmtDelta, parseConfig, parseRoute, track } from '../apps/web/src/lib.js';
+import { filterRoles, fmt, fmtDelta, parseConfig, parseRoute, parseSaved, roleNames, track } from '../apps/web/src/lib.js';
 
 const ds = DatasetSchema.parse(JSON.parse(readFileSync(new URL('../apps/web/public/data.json', import.meta.url), 'utf8')));
 
 describe('路由', () => {
   it.each([
-    ['', { view: 'home' }], ['#/', { view: 'home' }], ['#/about', { view: 'about' }], ['#/start', { view: 'from' }],
-    ['#/role/x', { view: 'role', id: 'x' }], ['#/skills/x', { view: 'skills', from: 'x' }], ['#/gap/a/b', { view: 'gap', from: 'a', to: 'b' }],
+    ['', { view: 'home' }], ['#/', { view: 'home' }], ['#/about', { view: 'about' }], ['#/start', { view: 'home' }], ['#/salaries', { view: 'salaries' }],
+    ['#/role/x', { view: 'role', id: 'x' }], ['#/from/x', { view: 'from', from: 'x' }], ['#/skills/x', { view: 'from', from: 'x' }], ['#/gap/a/b', { view: 'gap', from: 'a', to: 'b' }],
     ['#/gap/a', { view: 'notfound' }], ['#/role', { view: 'notfound' }], ['#/x', { view: 'notfound' }], ['#/gap/a/b/c', { view: 'notfound' }],
   ])('%s', (hash, expected) => expect(parseRoute(hash)).toEqual(expected));
 });
@@ -49,4 +49,16 @@ describe('统计与问卷配置', () => {
     expect(Object.keys(JSON.parse(send.mock.calls[0]![1] as string))).toEqual(['sessionId', 'type', 'at']);
   });
   it('发送抛错不影响页面', () => expect(track(parseConfig({ analyticsEndpoint: 'https://a.test/e' }), 's', 'started', () => { throw new Error('x'); })).toBe(false));
+});
+
+describe('本机记录与岗位名', () => {
+  it('坏数据一律当作没有', () => {
+    for (const raw of [null, '', 'x', 'null', '[]', '{"have":{"a":"b"},"last":{"from":1}}']) expect(parseSaved(raw)).toEqual({ have: {} });
+    expect(parseSaved('{"have":{"a":["x"]},"last":{"from":"a","to":"b"}}')).toEqual({ have: { a: ['x'] }, last: { from: 'a', to: 'b' } });
+  });
+  it('中文为主、英文为副', () => {
+    expect(roleNames('Data Analyst（数据分析师）')).toEqual({ en: 'Data Analyst', zh: '数据分析师' });
+    expect(roleNames('R1')).toEqual({ zh: 'R1', en: '' });
+    for (const r of ds.roles) expect(roleNames(r.name).en, r.name).not.toBe('');
+  });
 });

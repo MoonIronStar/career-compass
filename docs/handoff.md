@@ -2,6 +2,10 @@
 
 会话须挂 `MoonIronStar/career-compass`，与南伴球无关。开工先读 CLAUDE.md、README.md、docs/brief.md、docs/decisions.md。
 
+## 界面改版（2026-12-23，所有者同意上线，已合进 `main`）
+内容：选现岗位直接给「能去哪」、差距清单可打勾并存本机、首页只问现岗位、新界面规范（`docs/design.md`）。下面「当前状态」里的流程描述是改版前的，以本节为准。
+未做：分享链接带勾选、技能归并（552 组岗位对里 422 组核心技能零重合，见 `docs/redesign/proposal.md`）。内测要验证的判断也在该文件。
+
 ## 当前状态
 v1（M1）开发完成，在 `main`；CI 跑类型检查、单元与数据校验、端到端（含 Firefox、WebKit、iPhone 视口）。**已公开部署**：https://moonironstar.github.io/career-compass/ （2026-12-23，推到 `main` 且测试通过后自动发布）。云端会话访问不了 github.io，线上页面未从会话内打开验证。
 
@@ -14,7 +18,7 @@ v1（M1）开发完成，在 `main`；CI 跑类型检查、单元与数据校验
 
 - [x] **P0 打底**：`scripts/` → `pipeline/`；来源登记与指纹清单；按表头解析；漂移闸门与发布闸门；契约、坏样本、闸门注入测试；输出确定。迁移对照只有时间戳类字段差异。
 - [ ] **P1 自动化**：`data-watch`（每周，CKAN `package_show` 发现新年度、比对 sha256）、`data-update`（在本工作流内跑完整 `check` 与 e2e 后开 PR，附差异报告）、原始文件存 GitHub Releases、失败开/更新同一 issue、部署后线上核验、Action 按 SHA 固定、Dependabot、`docs/runbook.md`。演练：无变化、模拟新版本、模拟表结构变化、回滚。
-- [ ] **P2 全量**：OSCA 6 位码为主键、旧链接跳转（`data/curated/legacy-ids.json`）、ATO 全职业、`exact/shared/partial/none` 薪资链接与 A–D 分档、样本 <100 不显示、分档不完整（`parseBins().suppressed`）标估算、数据分片与体积预算、搜索与按类别浏览、执照提示与技能等级、中文名、全量渲染烟测。前端可参考 `redesign/proposal` 分支方向 A（所有者未选，按最佳实践代拟并标注）。
+- [ ] **P2 全量**：OSCA 6 位码为主键、旧链接跳转（`data/curated/legacy-ids.json`）、ATO 全职业、`exact/shared/partial/none` 薪资链接与 A–D 分档、样本 <100 不显示、分档不完整（`parseBins().suppressed`）标估算、数据分片与体积预算、搜索与按类别浏览、执照提示与技能等级、中文名、全量渲染烟测。在已上线的改版（`docs/design.md`）之上做；本机保存的勾选按岗位/技能 id，id 不能变或要迁移。「能去哪」分组在千级职业下要重新设计性能与信息量。
 - [ ] **P3 技能**：封闭词表、打标程序（结果按哈希缓存，CI 不调模型）、300 条金标准与门槛（精确率 ≥0.90、召回 ≥0.80）、试点 3 个次大类。**需要所有者的模型 API 密钥**：没有密钥就做到程序、缓存格式、评测脚本和假模型测试为止，不用会话内手工打标冒充。
 - [ ] P4（JSA 需求信号需对方授权；行业交叉；NST）不做，只记录。
 

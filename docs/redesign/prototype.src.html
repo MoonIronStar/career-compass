@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Career Compass 改版原型</title>
+<meta name="claude:search" content="Career Compass 转岗工具的改版原型，含两个可点击方向：按接近程度分组的清单，和薪资阶梯加打勾清单。选现岗位后查看可去的岗位与技能差距。">
+<style>
+/* 单栏手机优先；A=分组清单，B=薪资阶梯+打勾清单 */
+:root{--bg:#f6f7f9;--card:#fff;--fg:#17202b;--muted:#556170;--line:#dde2e8;--accent:#1d4ed8;--on:#fff;--tint:#e8eefc;--pos:#146c43;--neg:#a4322a;--warn:#fdf0d2;--warnfg:#664500}
+:root[data-dir="B"]{--accent:#0f6b5c;--tint:#e0f1ed}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#111418;--card:#1a1f26;--fg:#e9ecf0;--muted:#a7b1be;--line:#2e3540;--accent:#93b4ff;--on:#0b1730;--tint:#202b45;--pos:#72d5a0;--neg:#ff9e95;--warn:#45350e;--warnfg:#ffdc8a}
+:root:not([data-theme="light"])[data-dir="B"]{--accent:#6fd3bf;--tint:#163430}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#111418;--card:#1a1f26;--fg:#e9ecf0;--muted:#a7b1be;--line:#2e3540;--accent:#93b4ff;--on:#0b1730;--tint:#202b45;--pos:#72d5a0;--neg:#ff9e95;--warn:#45350e;--warnfg:#ffdc8a}
+:root[data-theme="dark"][data-dir="B"]{--accent:#6fd3bf;--tint:#163430}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+.wrap{max-width:34rem;margin:0 auto;padding:0 16px 96px}
+.proto{display:flex;gap:8px;align-items:center;padding:8px 0;border-bottom:1px dashed var(--line);font-size:13px;color:var(--muted)}
+.proto button{min-height:36px;padding:0 12px;border-radius:99px}
+.proto button[aria-pressed="true"]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+top,.top{display:flex;justify-content:space-between;align-items:center;min-height:52px;font-size:14px}
+button,input{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:12px;min-height:44px}
+button{cursor:pointer;padding:0 14px}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.link{border:0;background:none;color:var(--accent);padding:0;min-height:44px;font-size:14px;text-align:left}
+.primary{background:var(--accent);color:var(--on);border-color:var(--accent);font-weight:600;width:100%;min-height:52px}
+h1{font-size:28px;line-height:1.25;margin:12px 0 8px;text-wrap:balance}
+h2{font-size:17px;margin:28px 0 4px}
+h3{font-size:13px;color:var(--muted);margin:20px 0 6px;font-weight:600}
+.sub{color:var(--muted);font-size:14px;margin:0 0 8px}
+input[type=search]{width:100%;padding:0 14px;margin:8px 0}
+.list{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.row{display:flex;gap:12px;align-items:center;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:12px 14px;min-height:60px}
+.list>:last-child,.list>:last-child>.row{border-bottom:0}
+.row .t{flex:1;min-width:0}
+.row b{display:block;font-weight:600}
+.row small{display:block;color:var(--muted);font-size:12.5px;line-height:1.4}
+.money{text-align:right;flex:none;font-variant-numeric:tabular-nums;font-weight:600}
+.money small{font-weight:400}
+.pos{color:var(--pos)}.neg{color:var(--neg)}
+.est{display:inline-block;font-size:11px;background:var(--warn);color:var(--warnfg);border-radius:6px;padding:0 6px;margin-left:4px}
+.pips{display:flex;gap:3px;margin-top:6px}
+.pips i{flex:1;max-width:28px;height:6px;border-radius:3px;border:1px solid var(--accent)}
+.pips i.on{background:var(--accent)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{background:var(--tint);border:0;border-radius:99px;padding:6px 12px;font-size:14px}
+button.chip{min-height:44px;border:1px solid var(--line);background:var(--card)}
+button.chip[aria-pressed="true"]{background:var(--tint);border-color:var(--accent);font-weight:600}
+button.chip[aria-pressed="true"]::before{content:"✓ "}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin:12px 0}
+.skill{border-bottom:1px solid var(--line);padding:10px 14px}
+.skill:last-child{border-bottom:0}
+.skill .hd{display:flex;gap:10px;align-items:flex-start}
+.skill .hd>div{flex:1}
+.num{width:24px;height:24px;border-radius:99px;background:var(--tint);font-size:13px;display:grid;place-items:center;flex:none}
+details summary{cursor:pointer;color:var(--accent);font-size:13px;min-height:32px;padding-top:6px}
+details.fold>summary{font-size:15px;min-height:44px;padding-top:10px}
+q{display:block;font-size:13px;color:var(--muted);margin:4px 0 8px}
+a{color:var(--accent)}
+.cmp{display:grid;grid-template-columns:auto 1fr auto;gap:6px 10px;align-items:center;font-size:14px;font-variant-numeric:tabular-nums}
+.cmp i{height:10px;border-radius:5px;background:var(--line);display:block}
+.cmp i.to{background:var(--accent)}
+.note{font-size:12.5px;color:var(--muted)}
+.dock{position:fixed;left:0;right:0;bottom:0;background:var(--bg);border-top:1px solid var(--line);padding:10px 16px}
+.dock>div{max-width:34rem;margin:0 auto}
+.check{display:flex;gap:12px;align-items:center;min-height:44px;cursor:pointer}
+.check input{width:22px;height:22px;min-height:0;flex:none;accent-color:var(--accent)}
+.you{background:var(--accent);color:var(--on);padding:12px 14px;display:flex;justify-content:space-between;font-weight:600}
+footer{border-top:1px solid var(--line);margin-top:32px;padding-top:12px;font-size:12.5px;color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="proto">原型 · 方向
+<button id="dA">A 直接给答案</button><button id="dB">B 地图加清单</button></div>
+<main id="app"></main>
+<footer>薪资：ATO Taxation statistics 2023–24（CC BY 2.5 AU），含兼职，非全职等价年薪。技能：ABS OSCA 2024、ANZSCO 2022（CC BY 4.0）。独立项目，与政府无关联；仅供一般参考，不构成职业、财务或移民建议。</footer>
+</div>
+<script>
+const D=/*DATA*/null;
+const R=Object.fromEntries(D.roles.map(r=>[r.id,r])), N=Object.fromEntries(D.skills.map(s=>[s.id,s.name]));
+const S=Object.fromEntries(D.salaries.map(s=>[s.anzsco,s]));
+const zh=r=>(r.name.match(/（(.+)）/)||[0,r.name])[1], en=r=>r.name.split('（')[0];
+const sal=r=>S[r.anzsco[0]].salary, est=r=>sal(r).estimated?'<span class="est">估算</span>':'';
+const $=n=>'$'+n.toLocaleString('en-AU'), delta=n=>(n>0?'+':n<0?'−':'±')+$(Math.abs(n));
+const core=r=>r.skills.filter(s=>s.importance==='core');
+const reuse=id=>D.roles.filter(r=>core(r).some(s=>s.skillId===id)).length;
+const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch{return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
+let st={dir:'A',view:'home',from:null,to:null,q:'',sort:'near',have:{},only:false,edit:false,msg:''};
+const have=()=>st.have[st.from]??=new Set(core(R[st.from]).map(s=>s.skillId));
+const cmp=id=>{const r=R[id],h=have(),c=core(r),m=c.filter(s=>h.has(s.skillId)).length;
+ return{r,m,n:c.length,any:r.skills.filter(s=>h.has(s.skillId)).length,d:sal(r).median-sal(R[st.from]).median,group:r.anzsco[0].slice(0,3)===R[st.from].anzsco[0].slice(0,3)}};
+const targets=()=>D.roles.filter(r=>r.id!==st.from).map(r=>cmp(r.id));
+const bySt=(a,b)=>st.sort==='pay'?b.d-a.d:(b.m-a.m||b.any-a.any||b.group-a.group||b.d-a.d);
+const pips=(m,n)=>`<span class="pips" role="img" aria-label="核心技能 ${n} 项，已有 ${m} 项">${Array.from({length:n},(_,i)=>`<i class="${i<m?'on':''}"></i>`).join('')}</span>`;
+const src=s=>`<details><summary>官方原文</summary>${s.sources.map(x=>`<q lang="en">${x.quote}</q><p class="note"><a href="${x.url}" target="_blank" rel="noreferrer">ABS ${x.kind.startsWith('osca')?'OSCA 2024':'ANZSCO 2022'} · ${x.ref}</a>${x.partial?' · 部分对应':''}</p>`).join('')}</details>`;
+
+function home(){
+ const q=st.q.trim().toLowerCase(), list=D.roles.filter(r=>!q||r.name.toLowerCase().includes(q));
+ const groups=[...new Set(list.map(r=>r.industry))];
+ const last=st.dir==='B'&&store.get('cc.proto');
+ return `<div class="top"><strong>Career Compass</strong></div>
+ <h1>你现在做什么？</h1><p class="sub">选一个最接近的岗位，看看能往哪走、差几项。覆盖澳洲 IT 与数据类 24 个职业。</p>
+ ${last&&R[last.from]&&R[last.to]?`<button class="row card" data-resume>
+  <span class="t"><small>接着上次</small><b>${zh(R[last.from])} → ${zh(R[last.to])}</b></span><span aria-hidden="true">›</span></button>`:''}
+ <input type="search" id="q" placeholder="搜索，例如 测试、analyst" aria-label="搜索岗位" value="${st.q}">
+ ${groups.map(g=>`<h3>${g}</h3><div class="list">${list.filter(r=>r.industry===g).map(r=>`<button class="row" data-from="${r.id}"><span class="t"><b>${zh(r)}</b><small>${en(r)}</small></span><span aria-hidden="true">›</span></button>`).join('')}</div>`).join('')||'<p class="sub">没有匹配的岗位。目前只覆盖 IT 与数据类。</p>'}`;
+}
+const thin=()=>core(R[st.from]).length<3?'<p class="card note">这个岗位的官方任务描述很少，下面的重合比较参考价值有限。</p>':'';
+
+/* A */
+const rowA=x=>`<button class="row" data-to="${x.r.id}"><span class="t"><b>${zh(x.r)}</b><small>${x.m?`核心 ${x.n} 项，你已有 ${x.m} 项`:x.any?`有 ${x.any} 项加分技能重合`:`核心 ${x.n} 项`}</small>${x.m?pips(x.m,x.n):''}</span>
+<span class="money ${x.d>=0?'pos':'neg'}">${delta(x.d)}<small>中位数 ${$(sal(x.r).median)}${est(x.r)}</small></span></button>`;
+function mapA(){
+ const t=targets().sort(bySt), a=t.filter(x=>x.m>0), b=t.filter(x=>!x.m&&(x.any||x.group)), c=t.filter(x=>!x.m&&!x.any&&!x.group);
+ const h=have(), f=R[st.from];
+ const g=(title,sub,l)=>l.length?`<h2>${title}（${l.length}）</h2><p class="sub">${sub}</p><div class="list">${l.map(rowA).join('')}</div>`:'';
+ return `<div class="top"><button class="link" data-go="home">‹ 换岗位</button></div>
+ <h1>从${zh(f)}出发</h1><p class="sub">现岗位中位数 ${$(sal(f).median)}${est(f)}</p>
+ <details class="card fold" ${st.edit?'open':''} id="edit"><summary>按你带着 ${f.skills.filter(s=>h.has(s.skillId)).length} 项技能计算 · 改一下</summary>
+  <div class="chips">${f.skills.map(s=>`<button class="chip" data-skill="${s.skillId}" aria-pressed="${h.has(s.skillId)}">${N[s.skillId]}</button>`).join('')}</div></details>${thin()}
+ <div class="chips" role="group" aria-label="排序"><button class="chip" data-sort="near" aria-pressed="${st.sort==='near'}">按接近程度</button><button class="chip" data-sort="pay" aria-pressed="${st.sort==='pay'}">按薪资变化</button></div>
+ ${g('有现成基础','目标岗位的核心技能里，你已经有一部分。',a)}
+ ${g('相邻方向','同一官方职业大类或只有加分技能重合。',b)}
+ ${c.length?`<details class="fold"><summary>跨度更大的方向（${c.length}）</summary><p class="sub">官方任务描述里没找到同名技能，不代表经验完全用不上。</p><div class="list">${c.map(rowA).join('')}</div></details>`:''}
+ <p class="note">金额是两个岗位中位数之差，不是你换岗后能拿到的涨幅。标「估算」的岗位：区间拟合未通过检验，只有官方中位数和平均。</p>`;
+}
+const skillRow=(s,i)=>`<div class="skill"><div class="hd">${i?`<span class="num">${i}</span>`:''}<div><b>${N[s.skillId]}</b>${reuse(s.skillId)>1?`<small class="note" style="display:block">共 ${reuse(s.skillId)} 个岗位把它列为核心</small>`:''}${src(s)}</div></div></div>`;
+function salaryCard(f,t){const a=sal(f).median,b=sal(t).median,m=Math.max(a,b),d=b-a;
+ return `<h2>薪资中位数</h2><div class="card"><div class="cmp"><span>现在</span><i style="width:${a/m*100}%"></i><span>${$(a)}${est(f)}</span><span>目标</span><i class="to" style="width:${b/m*100}%"></i><span>${$(b)}${est(t)}</span></div>
+ <p class="note">差额 <b class="${d>=0?'pos':'neg'}">${delta(d)}</b>。ATO 工薪收入中位数，含兼职。</p>${[f,t].map(r=>{const s=sal(r);return`<p class="note">${zh(r)}区间：${!s.estimated&&s.p25?`${$(s.p25)} – ${$(s.p75)}（职业组拟合）`:'未给出（拟合未通过检验）'}</p>`}).join('')}</div>`}
+const pend=t=>`<p class="note card">还没覆盖：${t.pending.join('；')}</p>`;
+function gapA(){
+ const f=R[st.from],t=R[st.to],h=have(),x=cmp(st.to);
+ const got=t.skills.filter(s=>h.has(s.skillId)), miss=core(t).filter(s=>!h.has(s.skillId)).sort((a,b)=>reuse(b.skillId)-reuse(a.skillId)), plus=t.skills.filter(s=>s.importance==='plus'&&!h.has(s.skillId));
+ return `<div class="top"><button class="link" data-go="map">‹ 其他方向</button></div>
+ <h1>${zh(f)} → ${zh(t)}</h1>
+ <div class="card"><b>${got.length?`你已经带着 ${got.length} 项`:'这是一个跨度较大的方向'}</b>${got.length?`<div class="chips" style="margin:8px 0">${got.map(s=>`<span class="chip">${N[s.skillId]}</span>`).join('')}</div>`:''}
+ <p class="sub" style="margin:8px 0 0">核心 ${x.n} 项：已有 ${x.m}，还差 ${x.n-x.m}</p>${pips(x.m,x.n)}</div>
+ <h2>先看这 ${Math.min(3,miss.length)} 项</h2><p class="sub">按通用程度排：越多岗位要用的越靠前。不代表难度或学习顺序。</p>
+ <div class="list">${miss.slice(0,3).map((s,i)=>skillRow(s,i+1)).join('')||'<div class="skill">核心技能已全部覆盖。</div>'}</div>
+ ${miss.length>3?`<details class="fold"><summary>其余 ${miss.length-3} 项核心</summary><div class="list">${miss.slice(3).map(s=>skillRow(s)).join('')}</div></details>`:''}
+ ${plus.length?`<details class="fold"><summary>加分项 ${plus.length}</summary><div class="list">${plus.map(s=>skillRow(s)).join('')}</div></details>`:''}
+ ${salaryCard(f,t)}${pend(t)}
+ <button class="primary" data-copy>复制清单带走</button><p role="status" class="note">${st.msg}</p>`;
+}
+
+/* B */
+function skillsB(){
+ const f=R[st.from],h=have();
+ return `<div class="top"><button class="link" data-go="home">‹ 换岗位</button><span class="note">第 2 步 / 共 2 步</span></div>
+ <h1>哪些事你做过？</h1><p class="sub">已按${zh(f)}的核心任务替你选好，点一下增减。</p>
+ <div class="chips">${f.skills.map(s=>`<button class="chip" data-skill="${s.skillId}" aria-pressed="${h.has(s.skillId)}">${N[s.skillId]}</button>`).join('')}</div>
+ <div class="dock"><div><button class="primary" data-go="map">看我能去哪（已选 ${f.skills.filter(s=>h.has(s.skillId)).length} 项）</button></div></div>`;
+}
+function mapB(){
+ const f=R[st.from]; let t=targets(); if(st.only)t=t.filter(x=>x.any);
+ const all=[...t,{self:true,d:0}].sort((a,b)=>b.d-a.d);
+ return `<div class="top"><button class="link" data-go="skills">‹ 改技能</button></div>
+ <h1>你的薪资地图</h1><p class="sub">按中位数从高到低。方格是该岗位核心技能，实心代表你已有。</p>${thin()}
+ <div class="chips"><button class="chip" data-only aria-pressed="${st.only}">只看有重合的</button></div><br>
+ <div class="list">${all.map(x=>x.self?`<div class="you" id="you"><span>你在这里 · ${zh(f)}</span><span>${$(sal(f).median)}${est(f)}</span></div>`:`<button class="row" data-to="${x.r.id}"><span class="t"><b>${zh(x.r)}</b>${pips(x.m,x.n)}</span><span class="money">${$(sal(x.r).median)}${est(x.r)}<small class="${x.d>=0?'pos':'neg'}">${delta(x.d)}</small></span></button>`).join('')}</div>
+ <p class="note">金额差是两个岗位中位数之差，不是个人涨幅。标「估算」的岗位：区间拟合未通过检验，只有官方中位数和平均。</p>`;
+}
+function gapB(){
+ const f=R[st.from],t=R[st.to],h=have(),x=cmp(st.to);
+ const items=l=>l.sort((a,b)=>h.has(a.skillId)-h.has(b.skillId)||reuse(b.skillId)-reuse(a.skillId)).map(s=>`<div class="skill"><label class="check"><input type="checkbox" id="k-${s.skillId}" data-tick="${s.skillId}" ${h.has(s.skillId)?'checked':''}><span>${N[s.skillId]}</span></label>${src(s)}</div>`).join('');
+ const plus=t.skills.filter(s=>s.importance==='plus');
+ return `<div class="top"><button class="link" data-go="map">‹ 薪资地图</button></div>
+ <h1>去做${zh(t)}</h1><p class="sub">从${zh(f)}出发</p>
+ <div class="card"><b style="font-size:22px">${x.m} / ${x.n}</b> 项核心已经有了${pips(x.m,x.n)}<p class="note">会了一项就勾上。进度只存在这台设备的浏览器里。</p></div>
+ <h2>核心清单</h2><div class="list">${items(core(t))}</div>
+ ${plus.length?`<details class="fold"><summary>加分项 ${plus.length}</summary><div class="list">${items(plus)}</div></details>`:''}
+ ${salaryCard(f,t)}${pend(t)}
+ <button class="primary" data-copy>复制清单带走</button><p role="status" class="note">${st.msg}</p>
+ <button class="link" data-clear>清除本机保存的进度</button>`;
+}
+function render(){
+ document.documentElement.dataset.dir=st.dir;
+ for(const d of['A','B'])document.getElementById('d'+d).setAttribute('aria-pressed',st.dir===d);
+ const v={A:{home,map:mapA,gap:gapA},B:{home,skills:skillsB,map:mapB,gap:gapB}}[st.dir];
+ const open=[...document.querySelectorAll('#app details')].map(d=>d.open), key=st.dir+st.view+st.to;
+ document.getElementById('app').innerHTML=(v[st.view]||home)();
+ if(key===render.key)document.querySelectorAll('#app details').forEach((d,i)=>d.open=open[i]);
+ render.key=key;
+}
+function go(view,extra={}){Object.assign(st,extra,{view,msg:''});render();scrollTo(0,0)}
+const save=()=>{if(st.dir==='B')store.set('cc.proto',{from:st.from,to:st.to,have:[...have()]})};
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+ if(b.id==='dA'||b.id==='dB'){st.dir=b.id[1];go(st.from?(st.dir==='B'&&st.view==='home'?'home':st.view==='skills'?'map':st.view):'home')}
+ else if(d.from){go(st.dir==='A'?'map':'skills',{from:d.from,q:''})}
+ else if(d.to){go('gap',{to:d.to});save()}
+ else if(d.go)go(d.go)
+ else if('resume'in d){const l=store.get('cc.proto');st.have[l.from]=new Set(l.have);go('gap',{from:l.from,to:l.to})}
+ else if(d.skill){const h=have();h.has(d.skill)?h.delete(d.skill):h.add(d.skill);render();document.querySelector(`[data-skill="${d.skill}"]`).focus()}
+ else if(d.sort){st.sort=d.sort;render()}
+ else if('only'in d){st.only=!st.only;render()}
+ else if('clear'in d){try{localStorage.removeItem('cc.proto')}catch{}st.msg='已清除';render()}
+ else if('copy'in d){const t=R[st.to],h=have();const text=`${zh(R[st.from])} → ${zh(t)}\n要补：\n`+t.skills.filter(s=>!h.has(s.skillId)).map(s=>`- ${N[s.skillId]}（${s.importance==='core'?'核心':'加分'}）`).join('\n');
+  Promise.resolve().then(()=>navigator.clipboard.writeText(text)).then(()=>st.msg='已复制',()=>st.msg='复制失败，请手动选择文字').then(render)}
+});
+document.addEventListener('input',e=>{if(e.target.id==='q'){st.q=e.target.value;const p=e.target.selectionStart;render();const i=document.getElementById('q');i.focus();i.setSelectionRange(p,p)}});
+document.addEventListener('change',e=>{const id=e.target.dataset.tick;if(!id)return;const h=have();e.target.checked?h.add(id):h.delete(id);save();render();document.getElementById('k-'+id)?.focus()});
+render();
+</script>
+</body>
+</html>

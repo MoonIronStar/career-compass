@@ -10,8 +10,8 @@ data/* ─pipeline/build（assemble + validate/gates）─▶ apps/web/public/da
 ```
 
 - 差距计算在浏览器里做（`packages/shared/src/gap.ts`）。
-- 路由用 `#/…`，任何静态托管都不需要改写规则。页面：`/` 薪资浏览器、`/role/:id`、`/start`、`/skills/:from`、`/gap/:from/:to`、`/about`。
-- 勾选只存在浏览器 `sessionStorage`；分享 `/gap` 链接时对方看到的是默认预填的结果。
+- 路由用 `#/…`，任何静态托管都不需要改写规则。页面：`/` 问现岗位、`/from/:id` 能去哪、`/gap/:from/:to` 差距清单、`/salaries` 薪资浏览器、`/role/:id`、`/about`；旧链接 `/start`、`/skills/:from` 仍可用。
+- 勾选与上次查看的岗位存在浏览器 `localStorage`（键 `cc.saved`），可清除、不上传；分享 `/gap` 链接时对方看到的是自己本机的勾选（没有则为默认预填）。
 - 统计与问卷由 `config.json` 开关，默认关闭。
 - 将来需要自己持有用户数据时，升级到 C（边缘函数 + 轻量存储）。
 

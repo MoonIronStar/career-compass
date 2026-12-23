@@ -1,6 +1,6 @@
 import { useEffect, useRef, type ReactNode } from 'react';
 import type { Dataset, Role, RoleSkill, SalaryStat, Source } from '@cc/shared';
-import { filterRoles, fmt, type Filter, type Sort } from './lib';
+import { filterRoles, fmt, roleNames, type Filter, type Sort } from './lib';
 
 /** 页面标题：切换页面后把焦点移到这里，读屏与键盘用户能知道换页了 */
 export function Title({ children, focus = true }: { children: string; focus?: boolean }) {
@@ -41,11 +41,11 @@ export function SalaryDetail({ stat }: { stat: SalaryStat | null }) {
   );
 }
 
-export function RoleList({ ds, filter, setFilter, href, exclude }: {
-  ds: Dataset; filter: Filter; setFilter: (f: Filter) => void; href: (r: Role) => string; exclude?: string;
+export function RoleList({ ds, filter, setFilter, href }: {
+  ds: Dataset; filter: Filter; setFilter: (f: Filter) => void; href: (r: Role) => string;
 }) {
   const industries = [...new Set(ds.roles.map((r) => r.industry))];
-  const shown = filterRoles(ds, filter).filter((x) => x.role.id !== exclude);
+  const shown = filterRoles(ds, filter);
   return (
     <>
       <div className="bar" role="search">
@@ -62,7 +62,7 @@ export function RoleList({ ds, filter, setFilter, href, exclude }: {
         {shown.map(({ role, stat }) => (
           <li key={role.id}>
             <a className="card" href={href(role)}>
-              <span><span className="name">{role.name}</span><span className="meta">{role.industry}</span></span>
+              <span><RoleName role={role} /><span className="meta">{role.industry}</span></span>
               <SalaryLine stat={stat} />
             </a>
           </li>
@@ -71,6 +71,18 @@ export function RoleList({ ds, filter, setFilter, href, exclude }: {
     </>
   );
 }
+
+export function RoleName({ role }: { role: Role }) {
+  const { zh, en } = roleNames(role.name);
+  return <><span className="name">{zh}</span><span className="meta" lang="en">{en}</span></>;
+}
+
+/** 核心技能已有/还差的格子；旁边一定有同样意思的文字，所以对读屏隐藏 */
+export const Pips = ({ have, total }: { have: number; total: number }) => (
+  <span className="pips" aria-hidden="true">{Array.from({ length: total }, (_, i) => <i key={i} className={i < have ? 'on' : ''} />)}</span>
+);
+
+export const Est = () => <span className="chip est">估算</span>;
 
 export const Level = ({ importance }: { importance: RoleSkill['importance'] }) =>
   <span className={`chip ${importance}`}>{importance === 'core' ? '核心' : '加分'}</span>;
@@ -84,7 +96,7 @@ const KIND: Record<Source['kind'], string> = {
 export function Sources({ skill, name }: { skill: RoleSkill; name: string }) {
   return (
     <details className="sources">
-      <summary>出处（{skill.sources.length}）<span className="sr">：{name}</span></summary>
+      <summary>官方原文<span className="sr">：{name}</span></summary>
       <ul>
         {skill.sources.map((s, i) => (
           <li key={i}>
