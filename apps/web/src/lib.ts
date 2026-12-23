@@ -5,8 +5,8 @@ export const fmt = (n: number) => `$${n.toLocaleString('en-AU')}`;
 export const fmtDelta = (n: number) => `${n > 0 ? '+' : n < 0 ? '−' : '±'}${fmt(Math.abs(n))}`;
 
 export type Route =
-  | { view: 'home' } | { view: 'about' } | { view: 'from' }
-  | { view: 'role'; id: string } | { view: 'skills'; from: string } | { view: 'gap'; from: string; to: string }
+  | { view: 'home' } | { view: 'about' } | { view: 'salaries' }
+  | { view: 'role'; id: string } | { view: 'from'; from: string } | { view: 'gap'; from: string; to: string }
   | { view: 'notfound' };
 
 export function parseRoute(hash: string): Route {
@@ -14,9 +14,11 @@ export function parseRoute(hash: string): Route {
   if (!a) return { view: 'home' };
   if (rest.length) return { view: 'notfound' };
   if (a === 'about' && !b) return { view: 'about' };
-  if (a === 'start' && !b) return { view: 'from' };
+  // start、skills 是旧链接，继续可用
+  if (a === 'start' && !b) return { view: 'home' };
+  if (a === 'salaries' && !b) return { view: 'salaries' };
   if (a === 'role' && b && !c) return { view: 'role', id: b };
-  if (a === 'skills' && b && !c) return { view: 'skills', from: b };
+  if ((a === 'from' || a === 'skills') && b && !c) return { view: 'from', from: b };
   if (a === 'gap' && b && c) return { view: 'gap', from: b, to: c };
   return { view: 'notfound' };
 }
@@ -48,4 +50,23 @@ export function track(cfg: Config, sessionId: string, type: EventType, send: (ur
   if (!cfg.analyticsEndpoint) return false;
   try { send(cfg.analyticsEndpoint, JSON.stringify({ sessionId, type, at: new Date().toISOString() })); } catch { return false; }
   return true;
+}
+
+/** 岗位名形如 "Data Analyst（数据分析师）"：中文为主、英文为副 */
+export function roleNames(name: string): { zh: string; en: string } {
+  const m = /^(.*?)（(.+)）$/.exec(name);
+  return m ? { en: m[1]!, zh: m[2]! } : { zh: name, en: '' };
+}
+
+/** 本机保存的勾选与上次查看的岗位；只存在浏览器里，不上传 */
+export type Saved = { have: Record<string, string[]>; last?: { from: string; to: string } };
+export const STORE_KEY = 'cc.saved';
+export function parseSaved(raw: string | null): Saved {
+  try {
+    const o = JSON.parse(raw ?? '') as { have?: unknown; last?: { from?: unknown; to?: unknown } };
+    const have = Object.fromEntries(Object.entries((o.have ?? {}) as Record<string, unknown>)
+      .filter((e): e is [string, string[]] => Array.isArray(e[1]) && e[1].every((x) => typeof x === 'string')));
+    const { from, to } = o.last ?? {};
+    return typeof from === 'string' && typeof to === 'string' ? { have, last: { from, to } } : { have };
+  } catch { return { have: {} }; }
 }

@@ -11,50 +11,64 @@ function watch(page: Page) {
 const noOverflow = async (page: Page) =>
   expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(0);
 
-test('首页：薪资浏览器可搜索、筛选、排序', async ({ page }) => {
+const rows = (page: Page) => page.locator('a.row');
+
+test('首页只问现岗位，可搜索', async ({ page }) => {
   const log = watch(page);
   await page.goto('/');
-  await expect(page.getByRole('heading', { level: 1, name: '薪资浏览器' })).toBeVisible();
-  const cards = page.locator('ul.cards li');
-  await expect(cards).toHaveCount(24);
+  await expect(page.getByRole('heading', { level: 1, name: '你现在做什么？' })).toBeVisible();
+  await expect(rows(page)).toHaveCount(24);
   await page.getByRole('searchbox', { name: '搜索岗位' }).fill('cyber');
-  await expect(cards).toHaveCount(3);
+  await expect(rows(page)).toHaveCount(3);
   await page.getByRole('searchbox').fill('zzz');
   await expect(page.getByRole('status')).toHaveText('没有符合条件的岗位');
-  await page.getByRole('searchbox').fill('');
-  await page.getByRole('combobox', { name: '类别' }).selectOption('网络安全');
-  await expect(cards).toHaveCount(3);
-  await page.getByRole('combobox', { name: '类别' }).selectOption('');
-  await page.getByRole('combobox', { name: '排序' }).selectOption('high');
-  await expect(cards.first()).toContainText('Cyber Security Architect');
   await noOverflow(page);
   await expect(page.getByRole('contentinfo')).toContainText('不构成职业、财务或移民建议');
   expect(log.errors).toEqual([]);
   expect(log.external).toEqual([]);
 });
 
-test('完整流程：现岗位 → 预填勾选 → 目标岗位 → 差距与薪资变化', async ({ page }) => {
+test('薪资浏览器可搜索、筛选、排序', async ({ page }) => {
+  await page.goto('/');
+  await page.getByRole('link', { name: '只想看薪资 →' }).click();
+  await expect(page.getByRole('heading', { level: 1, name: '薪资浏览器' })).toBeVisible();
+  const cards = page.locator('ul.cards li');
+  await expect(cards).toHaveCount(24);
+  await page.getByRole('searchbox').fill('cyber');
+  await expect(cards).toHaveCount(3);
+  await page.getByRole('searchbox').fill('');
+  await page.getByRole('combobox', { name: '类别' }).selectOption('网络安全');
+  await expect(cards).toHaveCount(3);
+  await page.getByRole('combobox', { name: '类别' }).selectOption('');
+  await page.getByRole('combobox', { name: '排序' }).selectOption('high');
+  await expect(cards.first()).toContainText('网络安全架构师');
+  await noOverflow(page);
+});
+
+test('完整流程：现岗位 → 能去哪 → 差距清单与薪资变化', async ({ page }) => {
   const log = watch(page);
   await page.goto('/');
-  await page.getByRole('link', { name: '看技能差距 →' }).click();
-  await expect(page.getByRole('heading', { level: 1 })).toBeFocused();
-  await page.getByRole('link', { name: /Data Analyst（数据分析师）/ }).click();
+  await page.getByRole('link', { name: /数据分析师/ }).click();
+  await expect(page.getByRole('heading', { level: 1, name: '从数据分析师出发' })).toBeFocused();
+  await expect(page.getByRole('heading', { name: /有现成基础/ })).toBeVisible();
+  await noOverflow(page);
 
+  await page.getByText(/技能计算 · 改一下/).click();
   const boxes = page.getByRole('checkbox');
-  await expect(page.getByRole('heading', { level: 1 })).toContainText('第 2 步');
   const total = await boxes.count();
   const checked = await page.locator('input[type=checkbox]:checked').count();
   expect(checked).toBeGreaterThan(3);
   expect(total).toBeGreaterThan(checked); // 组级「加分」项不预填
   await expect(page.getByRole('checkbox', { name: /机器学习/ })).not.toBeChecked();
 
-  await page.getByRole('link', { name: /Data Scientist（数据科学家）/ }).click();
-  await expect(page.getByRole('heading', { level: 1 })).toContainText('Data Scientist');
+  await page.getByRole('link', { name: /数据科学家/ }).click();
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('数据分析师 → 数据科学家');
   await expect(page.getByText('年薪中位数变化').locator('..')).toContainText('+$15,509');
-  const missing = page.locator('h2:has-text("还需要补的技能") + ul');
-  await expect(missing).toContainText('机器学习建模与部署');
+  await expect(page.getByText('核心 8 项：已有 2，还差 6')).toBeVisible();
+  await expect(page.locator('main')).not.toContainText('%');
 
-  const item = missing.locator('li', { hasText: '机器学习建模与部署' });
+  const item = page.locator('.checklist li', { hasText: '机器学习建模与部署' });
+  if (!(await item.isVisible())) await page.getByText(/其余 \d+ 项核心/).click();
   await item.locator('summary').click();
   await expect(item.getByRole('link').first()).toHaveAttribute('href', /^https:\/\/www\.abs\.gov\.au\//);
   await expect(item.locator('q').first()).toContainText(/machine learning/i);
@@ -65,34 +79,68 @@ test('完整流程：现岗位 → 预填勾选 → 目标岗位 → 差距与�
   expect(log.external).toEqual([]); // 未配置统计时不向外发任何请求
 });
 
-test('勾选会影响结果，后退与刷新后保留', async ({ page }) => {
-  await page.goto('/#/skills/data-analyst');
-  const ml = page.getByRole('checkbox', { name: /机器学习/ });
-  await ml.check();
-  await page.getByRole('link', { name: /Data Scientist/ }).click();
-  await expect(page.locator('h2:has-text("已具备") + ul')).toContainText('机器学习建模与部署');
+test('跨度大的方向折叠，可展开，返回后仍展开', async ({ page }) => {
+  await page.goto('/#/from/data-analyst');
+  await page.getByText(/跨度更大的方向/).click();
+  await page.getByRole('link', { name: /网络分析师/ }).click();
   await page.goBack();
-  await expect(ml).toBeChecked();
+  await expect(page.getByRole('link', { name: /网络分析师/ })).toBeVisible();
+  await page.getByRole('button', { name: '按薪资变化' }).click();
+  await expect(page.getByRole('button', { name: '按薪资变化' })).toHaveAttribute('aria-pressed', 'true');
+  await noOverflow(page);
+});
+
+test('打勾保存在本机：刷新后保留、可从首页接着看、可清除', async ({ page }) => {
+  await page.goto('/#/gap/data-analyst/data-scientist');
+  const first = page.locator('.checklist input').first();
+  await first.check();
+  await expect(page.getByText('核心 8 项：已有 3，还差 5')).toBeVisible();
+  await expect(first).toBeFocused(); // 打勾后条目不跳走
   await page.reload();
-  await expect(ml).toBeChecked();
-  await page.getByRole('button', { name: '恢复预填' }).click();
-  await expect(ml).not.toBeChecked();
+  await expect(page.getByText('核心 8 项：已有 3，还差 5')).toBeVisible();
+
+  await page.goto('/');
+  await page.getByRole('link', { name: /接着上次/ }).click();
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('数据分析师 → 数据科学家');
+
+  await page.getByRole('button', { name: '清除本机保存的记录' }).click();
+  await expect(page.getByText('已清除')).toBeVisible();
+  await expect(page.getByText('核心 8 项：已有 2，还差 6')).toBeVisible();
+  await page.goto('/');
+  await expect(page.getByRole('link', { name: /接着上次/ })).toHaveCount(0);
+});
+
+test('在「能去哪」页改勾选会影响结果', async ({ page }) => {
+  await page.goto('/#/from/data-analyst');
+  await page.getByText(/技能计算 · 改一下/).click();
   await page.getByRole('button', { name: '全部取消' }).click();
-  await page.getByRole('link', { name: /Data Scientist/ }).click();
-  await expect(page.getByText('目标岗位核心技能覆盖率').locator('..')).toContainText('0%');
+  await expect(page.getByRole('heading', { name: /有现成基础/ })).toHaveCount(0);
+  await page.goto('/#/gap/data-analyst/data-scientist');
+  await expect(page.getByText('核心 8 项：已有 0，还差 8')).toBeVisible();
+  await page.goBack();
+  await page.getByText(/技能计算 · 改一下/).click();
+  await page.getByRole('button', { name: '恢复预填' }).click();
+  await expect(page.getByRole('heading', { name: /有现成基础/ })).toBeVisible();
 });
 
 test('键盘可走完流程', async ({ page }) => {
-  await page.goto('/#/start');
-  await page.getByRole('link', { name: /Web Developer/ }).focus();
+  await page.goto('/');
+  await page.getByRole('link', { name: /Web 开发者/ }).focus();
   await page.keyboard.press('Enter');
-  const first = page.getByRole('checkbox').first();
+  await page.getByRole('link', { name: /软件工程师/ }).focus();
+  await page.keyboard.press('Enter');
+  await expect(page.getByRole('heading', { level: 1 })).toContainText('软件工程师');
+  const first = page.locator('.checklist input').first();
   await first.focus();
   await page.keyboard.press('Space');
-  await expect(first).not.toBeChecked();
-  await page.getByRole('link', { name: /Software Engineer（/ }).focus();
-  await page.keyboard.press('Enter');
-  await expect(page.getByRole('heading', { level: 1 })).toContainText('Software Engineer');
+  await expect(first).toBeChecked();
+});
+
+test('旧链接仍可用', async ({ page }) => {
+  await page.goto('/#/start');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('你现在做什么？');
+  await page.goto('/#/skills/data-analyst');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('从数据分析师出发');
 });
 
 test('区间：通过检验的显示区间，未通过的标估算', async ({ page }) => {
@@ -129,9 +177,9 @@ test('配置了统计与问卷后：发匿名事件并显示问卷链接', async
   const sent: string[] = [];
   await page.route('**/config.json', (r) => r.fulfill({ json: { analyticsEndpoint: 'https://stats.example.test/e', surveyUrl: 'https://forms.example.test/s' } }));
   await page.route('https://stats.example.test/**', (r) => { sent.push(r.request().postData() ?? ''); return r.fulfill({ status: 204 }); });
-  await page.goto('/#/start');
-  await page.getByRole('link', { name: /Data Analyst/ }).click();
-  await page.getByRole('link', { name: /Data Scientist/ }).click();
+  await page.goto('/');
+  await page.getByRole('link', { name: /数据分析师/ }).click();
+  await page.getByRole('link', { name: /数据科学家/ }).click();
   await expect(page.getByRole('link', { name: '填写问卷（第三方页面）' })).toHaveAttribute('href', 'https://forms.example.test/s');
   await expect.poll(() => new Set(sent.map((s) => (JSON.parse(s) as { type: string }).type))).toEqual(new Set(['started', 'gap_viewed']));
   for (const s of sent) expect(Object.keys(JSON.parse(s) as object).sort()).toEqual(['at', 'sessionId', 'type']);
