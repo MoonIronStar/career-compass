@@ -1,10 +1,10 @@
 # Career Compass
 
-澳洲 IT 与数据类 24 个职业：看薪资（ATO 2023–24），选现岗位与目标岗位，得到技能差距清单与薪资变化。每条技能带官方原文出处。纯静态站，无后端、无账号。
+澳洲 IT 与数据类 24 个职业：选现岗位，看能往哪走、差几项技能与薪资变化；差距清单可打勾，进度存本机；另可单独浏览薪资（ATO 2023–24）。每条技能带官方原文出处。纯静态站，无后端、无账号。
 
 线上：https://moonironstar.github.io/career-compass/
 
-手机截图：`docs/screenshots/`。当前状态与待办：`docs/handoff.md`。
+手机截图：`docs/screenshots/`。界面规范：`docs/design.md`。当前状态与待办：`docs/handoff.md`。
 
 ## 运行
 需要 Node 22。

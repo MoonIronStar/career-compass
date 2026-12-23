@@ -2,6 +2,10 @@
 
 会话须挂 `MoonIronStar/career-compass`，与南伴球无关。开工先读 CLAUDE.md、README.md、docs/brief.md、docs/decisions.md。
 
+## 界面改版（2026-12-23，未上线）
+分支 `redesign/v2`：选现岗位直接给「能去哪」、差距清单可打勾并存本机、首页只问现岗位、新界面规范（`docs/design.md`）。**所有者看过实际页面并同意后才合进 `main`。** 下面其余内容描述的是线上现状。
+未做：分享链接带勾选、技能归并（552 组岗位对里 422 组核心技能零重合，见 `docs/redesign/proposal.md`）。内测要验证的判断也在该文件。
+
 ## 当前状态
 v1（M1）开发完成，在 `main`；CI 跑类型检查、单元与数据校验、端到端（含 Firefox、WebKit、iPhone 视口）。**已公开部署**：https://moonironstar.github.io/career-compass/ （2026-12-23，推到 `main` 且测试通过后自动发布）。云端会话访问不了 github.io，线上页面未从会话内打开验证。
 
