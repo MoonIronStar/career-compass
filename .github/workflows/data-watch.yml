@@ -1,0 +1,74 @@
+# 每周看一次官方来源有没有新内容。没变化就结束（顺手确认原始文件已归档）；变了就走 data-update。
+name: data-watch
+on:
+  schedule: [{ cron: '23 3 * * 1' }]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency: { group: data, cancel-in-progress: false }
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    outputs:
+      changed: ${{ steps.diff.outputs.changed }}
+      osca_new: ${{ steps.discover.outputs.osca_new }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - id: discover
+        run: npx tsx pipeline/discover.ts --apply
+      - run: npm run data:fetch
+      # 清单的取得日期只在内容变化时才动，所以 data/ 无 diff 即无新内容
+      - id: diff
+        run: |
+          if git diff --quiet -- data; then echo changed=false; else git diff --stat -- data; echo changed=true; fi >> "$GITHUB_OUTPUT"
+      - if: steps.diff.outputs.changed == 'false'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with: { name: raw-current, path: 'var/cache/*.xlsx', retention-days: 1 }
+
+  archive:
+    needs: watch
+    if: needs.watch.outputs.changed == 'false'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with: { node-version: 22 }
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with: { name: raw-current, path: '${{ runner.temp }}/raw' }
+      - run: node pipeline/ops/archive.ts "$RUNNER_TEMP/raw"
+        env: { GH_TOKEN: '${{ github.token }}' }
+
+  update:
+    needs: watch
+    if: needs.watch.outputs.changed == 'true'
+    uses: ./.github/workflows/data-update.yml
+    permissions:
+      contents: write
+      pull-requests: write
+      issues: write
+      actions: write
+
+  notify:
+    needs: [watch, archive, update]
+    if: ${{ !cancelled() && (failure() || needs.watch.outputs.osca_new != '') }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with: { node-version: 22 }
+      - if: failure()
+        run: node pipeline/ops/issue.ts "[data-watch] 运行失败" "发现、下载、生成或发布中有一步失败，线上数据保持不变。"
+        env: { GH_TOKEN: '${{ github.token }}' }
+      - if: needs.watch.outputs.osca_new != ''
+        run: node pipeline/ops/issue.ts "[data-watch] ABS 发布了新版本的 OSCA" "版本：$OSCA_NEW。换版需要人工迁移分类，见 docs/runbook.md。"
+        env:
+          GH_TOKEN: '${{ github.token }}'
+          OSCA_NEW: ${{ needs.watch.outputs.osca_new }}

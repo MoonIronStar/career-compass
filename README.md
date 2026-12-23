@@ -37,6 +37,7 @@ npm run data:update   # 下载 → OSCA → 薪资 → 岗位 → 闸门与打�
 | `npm run data:roles` | 人工映射 `data/authoring/abs-skill-map.yaml` + 原文 → `data/roles`、`data/skills` |
 | `npm run data:build` | 组装、过闸门 → `apps/web/public/data.json` |
 
+- 平时不用手动跑：`data-watch` 每周检查来源，有新内容时开数据 PR 由所有者合并。出问题看 `docs/runbook.md`。
 - 输出是确定的：来源没变就没有 diff。
 - 官方站点拒绝自动下载时，人工下载后走同一检查：`npm run data:fetch -- --from ato-table15=路径`。
 - 换 ATO 年度：改 `data/sources.yaml` 的 `atoYear` 与两个网址。漂移被拦时核对原表，确认无误后在 `data/curated/drift-waivers.yaml` 写理由。

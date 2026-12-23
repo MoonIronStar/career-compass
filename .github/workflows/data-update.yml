@@ -1,0 +1,63 @@
+# 下载 → 生成 → 在本工作流内跑完整检查 → 独立分支开 PR（默认令牌开的 PR 不会触发别的工作流，所以检查放在这里）。
+name: data-update
+on:
+  workflow_call:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  # 下载与解析外部文件的这一步没有任何写权限
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with: { persist-credentials: false }
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: npx tsx pipeline/discover.ts --apply
+      - run: npm run data:update
+      - run: npm run check
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:e2e
+      - run: |
+          mkdir -p out/raw
+          npx tsx pipeline/report.ts out/report.md
+          git add -N data
+          git diff --binary -- data > out/data.patch
+          cp var/cache/*.xlsx out/raw/
+          cat out/report.md >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with: { name: data-update, path: out, retention-days: 30 }
+
+  publish:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+      issues: write
+      actions: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with: { node-version: 22 }
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with: { name: data-update, path: '${{ runner.temp }}/out' }
+      - run: node pipeline/ops/publish.ts "$RUNNER_TEMP/out"
+        env: { GH_TOKEN: '${{ github.token }}' }
+
+  notify:
+    needs: [build, publish]
+    # 从 data-watch 调用时由调用方告警
+    if: failure() && github.workflow == 'data-update'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with: { node-version: 22 }
+      - run: node pipeline/ops/issue.ts "[data-update] 运行失败" "生成、检查或发布失败，线上数据保持不变。"
+        env: { GH_TOKEN: '${{ github.token }}' }

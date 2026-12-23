@@ -5,7 +5,7 @@ export default defineConfig({
   fullyParallel: true,
   forbidOnly: !!process.env.CI,
   reporter: process.env.CI ? 'github' : 'list',
-  use: { baseURL: 'http://localhost:4173', trace: 'off' },
+  use: { baseURL: process.env.LIVE_URL ?? 'http://localhost:4173', trace: 'off' },
   // Firefox、WebKit（Safari 内核）默认不跑，需要先装对应浏览器；CI 里开启
   projects: [
     { name: 'desktop', use: { ...devices['Desktop Chrome'] } },
@@ -17,5 +17,5 @@ export default defineConfig({
       { name: 'iphone', use: { ...devices['iPhone 13'] } },
     ] : []),
   ],
-  webServer: { command: 'npm run build && npm run preview', url: 'http://localhost:4173', reuseExistingServer: !process.env.CI, timeout: 120_000 },
+  webServer: process.env.LIVE_URL ? undefined : { command: 'npm run build && npm run preview', url: 'http://localhost:4173', reuseExistingServer: !process.env.CI, timeout: 120_000 },
 });

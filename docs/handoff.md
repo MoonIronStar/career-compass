@@ -17,7 +17,7 @@ v1（M1）开发完成，在 `main`；CI 跑类型检查、单元与数据校验
 所有者授权自主推进到收尾、中途不问、做完统一汇报（见 decisions.md）。
 
 - [x] **P0 打底**：`scripts/` → `pipeline/`；来源登记与指纹清单；按表头解析；漂移闸门与发布闸门；契约、坏样本、闸门注入测试；输出确定。迁移对照只有时间戳类字段差异。
-- [ ] **P1 自动化**：`data-watch`（每周，CKAN `package_show` 发现新年度、比对 sha256）、`data-update`（在本工作流内跑完整 `check` 与 e2e 后开 PR，附差异报告）、原始文件存 GitHub Releases、失败开/更新同一 issue、部署后线上核验、Action 按 SHA 固定、Dependabot、`docs/runbook.md`。演练：无变化、模拟新版本、模拟表结构变化、回滚。
+- [x] **P1 自动化**：`data-watch`（每周）、`data-update`（生成与完整检查后开数据 PR，附差异报告）、原始文件归档 Releases、失败 issue、部署后线上核验（`version.json` + 浏览器冒烟）、Action 按 SHA 固定、Dependabot、`docs/runbook.md`。本地演练：无变化、模拟新版本、表结构变化、漂移、回滚（记录见 runbook）。
 - [ ] **P2 全量**：OSCA 6 位码为主键、旧链接跳转（`data/curated/legacy-ids.json`）、ATO 全职业、`exact/shared/partial/none` 薪资链接与 A–D 分档、样本 <100 不显示、分档不完整（`parseBins().suppressed`）标估算、数据分片与体积预算、搜索与按类别浏览、执照提示与技能等级、中文名、全量渲染烟测。在已上线的改版（`docs/design.md`）之上做；本机保存的勾选按岗位/技能 id，id 不能变或要迁移。「能去哪」分组在千级职业下要重新设计性能与信息量。
 - [ ] **P3 技能**：封闭词表、打标程序（结果按哈希缓存，CI 不调模型）、300 条金标准与门槛（精确率 ≥0.90、召回 ≥0.80）、试点 3 个次大类。**需要所有者的模型 API 密钥**：没有密钥就做到程序、缓存格式、评测脚本和假模型测试为止，不用会话内手工打标冒充。
 - [ ] P4（JSA 需求信号需对方授权；行业交叉；NST）不做，只记录。
@@ -37,7 +37,7 @@ v1（M1）开发完成，在 `main`；CI 跑类型检查、单元与数据校验
 - jobsandskills.gov.au 网络已放行，但站点拒绝自动访问（403/空响应，2026-12-22 复试）；Australian Skills Classification 的停用状态仍只来自搜索结果摘要。要核实需在浏览器里打开
 - 没有在真机上试过。CI 已跑 Chromium、Firefox、WebKit 与 iPhone 视口（均通过），但 WebKit 不等于真机 Safari
 - `npm audit` 已清零（2026-12-22：vitest 5、zod 4，`overrides` 固定 unzipper、exceljs 的 uuid）
-- 自动更新：见上面 P1
+- 模拟新版本只在本地演练过；线上还没出现过真实的新数据，`data-update` 的开 PR 一步未在 GitHub 上实跑
 
 ## 环境提示
 云端会话网络放行 abs.gov.au、data.gov.au。下载走 curl（读代理），缓存在 `var/cache`。

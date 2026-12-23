@@ -1,4 +1,10 @@
+import { readFileSync } from 'node:fs';
 import { expect, test, type Page } from '@playwright/test';
+import type { Dataset } from '../packages/shared/src/schema';
+import { fmt, fmtDelta } from '../apps/web/src/lib';
+
+const data = () => JSON.parse(readFileSync(new URL('../apps/web/public/data.json', import.meta.url), 'utf8')) as Dataset;
+const salary = (id: string) => { const ds = data(); return ds.salaries.find((s) => s.anzsco === ds.roles.find((r) => r.id === id)!.anzsco[0])!.salary; };
 
 /** 收集控制台错误与发往外站的请求 */
 function watch(page: Page) {
@@ -63,7 +69,7 @@ test('完整流程：现岗位 → 能去哪 → 差距清单与薪资变化', a
 
   await page.getByRole('link', { name: /数据科学家/ }).click();
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('数据分析师 → 数据科学家');
-  await expect(page.getByText('年薪中位数变化').locator('..')).toContainText('+$15,509');
+  await expect(page.getByText('年薪中位数变化').locator('..')).toContainText(fmtDelta(salary('data-scientist').median - salary('data-analyst').median));
   await expect(page.getByText('核心 8 项：已有 2，还差 6')).toBeVisible();
   await expect(page.locator('main')).not.toContainText('%');
 
@@ -146,9 +152,13 @@ test('旧链接仍可用', async ({ page }) => {
 });
 
 test('区间：通过检验的显示区间，未通过的标估算', async ({ page }) => {
-  await page.goto('/#/role/ict-business-analyst');
-  await expect(page.getByText('$73,000 – $162,000')).toBeVisible();
-  await page.goto('/#/role/data-scientist');
+  const ds = data();
+  const pick = (estimated: boolean) => ds.roles.find((r) => ds.salaries.some((s) => s.anzsco === r.anzsco[0] && s.salary.estimated === estimated))!;
+  const shown = pick(false), hidden = pick(true);
+  const range = salary(shown.id);
+  await page.goto(`/#/role/${shown.id}`);
+  await expect(page.getByText(`${fmt(range.p25!)} – ${fmt(range.p75!)}`)).toBeVisible();
+  await page.goto(`/#/role/${hidden.id}`);
   await expect(page.getByText('区间拟合未通过检验')).toBeVisible();
   await expect(page.locator('.facts')).toContainText('估算');
 });

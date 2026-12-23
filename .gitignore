@@ -13,3 +13,4 @@ src/**/*.d.ts
 apps/web/public/data.json
 test-results/
 playwright-report/
+apps/web/public/version.json
