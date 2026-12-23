@@ -1,71 +1,75 @@
 import { useState } from 'react';
-import type { Role } from '@cc/shared';
-import { computeGap } from '@cc/shared/gap';
+import type { Occupation } from '@cc/shared';
+import { computeGap, isTagged } from '@cc/shared/gap';
 import type { Ctx } from '../context';
-import { matchRole, pairKey, roleNames, type Pair } from '../lib';
+import { groupName, pairKey, search, type Pair } from '../lib';
 import { ClearSaved, Pips, RoleName, Title, useMore } from '../ui';
 
-/** 超过这么多岗位时，不再全部铺开：按类别收起，靠搜索 */
+/** 超过这么多时，不再全部铺开：按类别收起，靠搜索 */
 const BROWSE_ALL = 60;
 
-const RoleRows = ({ items }: { items: { role: Role; alias?: string }[] }) => (
-  <ul className="rows">
-    {items.map(({ role, alias }) => (
-      <li key={role.id}><a className="row pick" href={`#/from/${role.id}`}><span className="grow"><RoleName role={role} />{alias && <span className="meta">别名：<span lang="en">{alias}</span></span>}</span></a></li>
-    ))}
-  </ul>
+const Picks = ({ list }: { list: Occupation[] }) => (
+  <ul className="rows">{list.map((o) => <li key={o.id}><a className="row pick" href={`#/from/${o.id}`}><span className="grow"><RoleName role={o} /></span></a></li>)}</ul>
 );
 
-function Category({ name, roles }: { name: string; roles: Role[] }) {
+function Category({ name, list }: { name: string; list: Occupation[] }) {
   const [open, setOpen] = useState(false);
-  const { n, more } = useMore(roles.length, 40);
+  const { n, more } = useMore(list.length, 40);
   return (
     <details className="category" onToggle={(e) => setOpen(e.currentTarget.open)}>
-      <summary>{name}<span className="meta">{roles.length} 个</span></summary>
-      {open && <><RoleRows items={roles.slice(0, n).map((role) => ({ role }))} />{more}</>}
+      <summary>{name}<span className="meta">{list.length} 个</span></summary>
+      {open && <><Picks list={list.slice(0, n)} />{more}</>}
     </details>
   );
 }
 
 function Picker({ ctx }: { ctx: Ctx }) {
-  const { ds, filter, setFilter } = ctx;
-  const hits = ds.roles.flatMap((role) => { const m = matchRole(role, filter.q); return m ? [{ role, ...m }] : []; })
-    .sort((a, b) => a.role.name.localeCompare(b.role.name, 'en'));
-  const industries = [...new Set(ds.roles.map((r) => r.industry))];
-  const { n, more } = useMore(hits.length, 30);
-  const searching = filter.q.trim() !== '';
-  const big = ds.roles.length > BROWSE_ALL;
+  const { index, filter, setFilter } = ctx;
+  const q = filter.q.trim();
+  const hits = search(index.occupations, q);
+  const featured = index.occupations.filter(isTagged);
+  const groups = [...new Set(featured.map((o) => o.code.slice(0, 3)))].sort();
   return (
     <>
-      <input type="search" className="search" placeholder="输入职位名，例如 测试、analyst" aria-label="搜索岗位" value={filter.q} onChange={(e) => setFilter({ ...filter, q: e.target.value })} />
-      <p className="sr" role="status">{hits.length ? `${hits.length} 个岗位` : '没有符合条件的岗位'}</p>
-      {!hits.length && <p className="empty" aria-hidden="true">没有匹配的岗位。可以换个说法，或用英文职位名。目前只覆盖部分职业。</p>}
-      {searching && big ? (<><RoleRows items={hits.slice(0, n)} />{more}</>) : (
-        <div className="categories">
-          {industries.map((industry) => {
-            const items = hits.filter((x) => x.role.industry === industry);
-            if (!items.length) return null;
-            return big
-              ? <Category key={industry} name={industry} roles={items.map((x) => x.role)} />
-              : <section key={industry}><h3>{industry}</h3><RoleRows items={items} /></section>;
-          })}
-        </div>
+      <input type="search" className="search" placeholder="输入职业名，例如 测试、护士、analyst" aria-label="搜索职业" value={filter.q} onChange={(e) => setFilter({ ...filter, q: e.target.value })} />
+      <p className="sr" role="status">{q ? (hits.length ? `找到 ${hits.length} 个职业` : '没有符合条件的职业') : ''}</p>
+      {q ? (
+        <>
+          {!hits.length && <p className="empty" aria-hidden="true">没有匹配的职业。换个说法或用英文名试试。</p>}
+          <Picks list={hits.slice(0, 30)} />
+          {hits.length > 30 && <p className="meta">只显示前 30 个，再多输几个字缩小范围。</p>}
+        </>
+      ) : (
+        <>
+          <h3 className="featured">能看到技能差距清单的职业（{featured.length}）</h3>
+          <p className="meta">目前整理了 ICT 与数据类；其他职业可以比薪资、门槛和官方任务。</p>
+          <div className="categories">
+            {groups.map((g) => {
+              const list = featured.filter((o) => o.code.startsWith(g));
+              return featured.length > BROWSE_ALL
+                ? <Category key={g} name={groupName(index, g)} list={list} />
+                : <section key={g}><h4>{groupName(index, g)}</h4><Picks list={list} /></section>;
+            })}
+          </div>
+          <p><a className="button" href="#/browse">按职业类别浏览全部 →</a></p>
+        </>
       )}
     </>
   );
 }
 
-function Direction({ ctx, pair, from, to }: { ctx: Ctx; pair: Pair; from: Role; to: Role }) {
+function Direction({ ctx, pair, from, to }: { ctx: Ctx; pair: Pair; from: Occupation; to: Occupation }) {
   const have = ctx.have(from.id);
-  const core = to.skills.filter((s) => s.importance === 'core');
-  const got = computeGap(ctx.ds, from.id, to.id, have)!.matched.filter((s) => s.importance === 'core').length;
-  const focus = (ctx.saved.focus?.[pairKey(pair)] ?? []).filter((id) => !have.has(id) && to.skills.some((s) => s.skillId === id));
+  const comparable = isTagged(from) && isTagged(to);
+  const core = comparable ? to.core ?? [] : [];
+  const got = computeGap(to, have).matched.filter((s) => core.includes(s)).length;
+  const focus = (ctx.saved.focus?.[pairKey(pair)] ?? []).filter((id) => !have.has(id) && core.concat(to.plus ?? []).includes(id));
   return (
     <li className="card">
       <a href={`#/gap/${from.id}/${to.id}`}>
-        <span className="meta">{roleNames(from.name).zh} →</span>
-        <b className="name">{roleNames(to.name).zh}</b>
-        <span className="meta">{core.length ? `核心 ${core.length} 项，已有 ${got} 项` : '暂无可比较的技能'}</span>
+        <span className="meta">{from.zh} →</span>
+        <b className="name">{to.zh}</b>
+        <span className="meta">{core.length ? `核心 ${core.length} 项，已有 ${got} 项` : '比薪资、门槛和任务'}</span>
         <Pips have={got} total={core.length} />
       </a>
       {focus.length > 0 && <p className="next"><span className="meta">接下来想做</span>{focus.map((id) => ctx.names.get(id) ?? id).join('、')}</p>}
@@ -85,23 +89,22 @@ const Contours = () => (
 );
 
 export function Home(ctx: Ctx) {
-  const { ds, saved, focus } = ctx;
-  const role = (id?: string) => ds.roles.find((r) => r.id === id);
-  const pairs = (saved.shortlist ?? []).flatMap((p) => { const from = role(p.from), to = role(p.to); return from && to ? [{ pair: p, from, to }] : []; });
-  const lastFrom = role(saved.last?.from), lastTo = role(saved.last?.to);
-  const current = role(saved.from) ?? lastFrom;
-  const returning = Boolean(current || pairs.length);
+  const { index, byId, saved, focus } = ctx;
+  const occ = (id?: string) => byId.get(id ?? '');
+  const pairs = (saved.shortlist ?? []).flatMap((p) => { const from = occ(p.from), to = occ(p.to); return from && to ? [{ pair: p, from, to }] : []; });
+  const lastFrom = occ(saved.last?.from), lastTo = occ(saved.last?.to);
+  const current = occ(saved.from) ?? lastFrom;
 
-  if (!returning) {
+  if (!current && !pairs.length) {
     return (
       <div className="home">
         <section className="hero">
           <Contours />
           <p className="eyebrow">换个方向之前，先看清楚那份工作</p>
           <Title focus={focus}>你现在做什么？</Title>
-          <p className="lead">选一个最接近的岗位，看看能往哪走、要补什么、值不值。覆盖澳洲 IT 与数据类 {ds.roles.length} 个职业。</p>
+          <p className="lead">选一个最接近的职业，看看能往哪走、要补什么、值不值。收录澳洲官方分类里的 {index.occupations.length.toLocaleString('en-AU')} 个职业。</p>
         </section>
-        <section className="picker" aria-label="选现在的岗位"><h2 className="sr">选现在的岗位</h2><Picker ctx={ctx} /></section>
+        <section className="picker" aria-label="选现在的职业"><h2 className="sr">选现在的职业</h2><Picker ctx={ctx} /></section>
         <aside className="promise" aria-labelledby="promise-h">
           <h2 id="promise-h">你会看到</h2>
           <ol>
@@ -120,13 +123,13 @@ export function Home(ctx: Ctx) {
       <Title focus={focus}>我的进展</Title>
       {current && (
         <div className="panel you">
-          <p><span className="meta">你现在</span><b className="name">{roleNames(current.name).zh}</b></p>
+          <p><span className="meta">你现在</span><b className="name">{current.zh}</b></p>
           <p className="actions"><a className="button primary" href={`#/from/${current.id}`}>看能去哪</a></p>
         </div>
       )}
       {lastFrom && lastTo && lastFrom.id !== lastTo.id && (
         <a className="resume" href={`#/gap/${lastFrom.id}/${lastTo.id}`}>
-          <span className="meta">接着上次</span><b>{roleNames(lastFrom.name).zh} → {roleNames(lastTo.name).zh}</b>
+          <span className="meta">接着上次</span><b>{lastFrom.zh} → {lastTo.zh}</b>
         </a>
       )}
       <section aria-labelledby="saved-h">
@@ -137,7 +140,7 @@ export function Home(ctx: Ctx) {
           : <p className="empty">还没有收藏。看到感兴趣的方向时点「☆ 收藏」，这里会记下进度。</p>}
       </section>
       <section aria-labelledby="change-h">
-        <h2 id="change-h">换一个现在的岗位</h2>
+        <h2 id="change-h">换一个现在的职业</h2>
         <Picker ctx={ctx} />
       </section>
       <ClearSaved ctx={ctx} />

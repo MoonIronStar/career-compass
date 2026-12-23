@@ -1,14 +1,14 @@
-// 由人工映射 data/authoring/abs-skill-map.yaml + ABS 原文（ANZSCO、OSCA）生成 data/skills、data/roles。
+// 由人工映射 data/authoring/abs-skill-map.yaml + ABS 原文（ANZSCO、OSCA）生成人工整理的技能标签（按 OSCA 码）。
 // 每条 quote 必须能在对应职业/单元组的原文中找到，否则失败（出处不可编造）。用法：npm run data:roles
 import { parse, stringify } from 'yaml';
 import type { RoleSkill, Source } from '@cc/shared';
 import { readText, writeIfChanged } from './lib/io.js';
 
 type Q = { skill: string; quote: string; importance?: 'core' | 'plus' };
-type Spec = { skills: Record<string, string>; groups: Record<string, Q[]>; roles: Record<string, { id: string; name: string; industry: string; baseline?: 'all' | 'none' | string[]; skills: Q[]; osca?: Q[] }> };
+type Spec = { skills: Record<string, string>; groups: Record<string, Q[]>; roles: Record<string, { baseline?: 'all' | 'none' | string[]; skills: Q[]; osca?: Q[] }> };
 type Abs = { retrievedAt: string; groups: Record<string, { url: string; tasks: string[]; occupations: Record<string, { description: string }> }> };
 type Osca = { retrievedAt: string; occupations: Record<string, { title: string; url: string; tasks: string[] }> };
-type Mapping = Record<string, { osca: string | null; match?: 'exact' | 'partial' | 'split'; reason?: string }>;
+type Mapping = Record<string, { osca: string; match: 'exact' | 'partial' | 'split' }>;
 
 const read = readText;
 const spec = parse(read('data/authoring/abs-skill-map.yaml')) as Spec;
@@ -18,17 +18,16 @@ const mapping = parse(read('data/mapping/anzsco-osca.yaml')) as Mapping;
 const errors: string[] = [];
 
 const used = new Set<string>();
-const roles = Object.entries(spec.roles).map(([code, r]) => {
+const tagged = Object.entries(spec.roles).map(([code, r]) => {
   const g = code.slice(0, 4);
   const grp = abs.groups[g];
   const map = mapping[code];
   if (!grp || !map) { errors.push(`${code}: 缺少单元组或 OSCA 映射`); return null; }
   const desc = grp.occupations[code]?.description;
   if (!desc) errors.push(`${code}: ABS 页面无职业描述`);
-  const occ = map.osca ? osca.occupations[map.osca] : undefined;
-  if (map.osca && !occ) errors.push(`${code}: osca.json 缺少 ${map.osca}`);
-  if (occ && !r.osca?.length) errors.push(`${code}: 有 OSCA 映射但没有整理任务`);
-  if (!occ && r.osca?.length) errors.push(`${code}: 无 OSCA 映射却整理了任务`);
+  const occ = osca.occupations[map.osca];
+  if (!occ) errors.push(`${code}: osca.json 缺少 ${map.osca}`);
+  if (!r.osca?.length) errors.push(`${code}: 没有整理 OSCA 任务`);
 
   const own = new Map<string, RoleSkill>();
   const add = (skill: string, importance: 'core' | 'plus', source: Source) => {
@@ -45,7 +44,7 @@ const roles = Object.entries(spec.roles).map(([code, r]) => {
     const hits = occ?.tasks.filter((t) => t.includes(s.quote)) ?? [];
     if (hits.length !== 1) { errors.push(`${code}/${s.skill}: OSCA 任务应唯一命中，实际 ${hits.length}：${s.quote}`); continue; }
     // 原文以 “May …” 开头的任务是可选项，记为加分
-    add(s.skill, s.importance ?? (hits[0]!.startsWith('May ') ? 'plus' : 'core'), { kind: 'osca-task', ref: map.osca!, url: occ!.url, quote: hits[0]!, partial: map.match === 'partial', retrievedAt: osca.retrievedAt });
+    add(s.skill, s.importance ?? (hits[0]!.startsWith('May ') ? 'plus' : 'core'), { kind: 'osca-task', ref: map.osca, url: occ!.url, quote: hits[0]!, partial: map.match === 'partial', retrievedAt: osca.retrievedAt });
   }
   for (const s of r.skills) {
     if (!desc?.includes(s.quote)) errors.push(`${code}/${s.skill}: 职业描述中找不到：${s.quote}`);
@@ -60,20 +59,15 @@ const roles = Object.entries(spec.roles).map(([code, r]) => {
   }
   const skills = [...own.values()].sort((a, b) => (a.importance === b.importance ? 0 : a.importance === 'core' ? -1 : 1));
   skills.forEach((s) => used.add(s.skillId));
-  const pending = ['岗位招聘要求、工具与编程语言、认证：尚无可引用的官方来源（待核实）'];
-  if (!occ) pending.unshift(`OSCA 2024 逐职业任务：${map.reason}（待核实）`);
-  return {
-    id: r.id, name: r.name, industry: r.industry, summary: desc, anzsco: [code],
-    ...(occ ? { osca: { id: map.osca!, title: occ.title, match: map.match!, url: occ.url } } : {}),
-    skills, pending,
-  };
-}).filter(Boolean);
+  return { code: map.osca, anzsco: code, skills };
+}).filter((x) => x !== null).sort((a, b) => a.code.localeCompare(b.code));
 
 for (const id of Object.keys(spec.skills)) if (!used.has(id)) errors.push(`技能 ${id} 登记了但没有被任何岗位使用`);
 for (const code of Object.keys(mapping)) if (!spec.roles[code]) errors.push(`映射 ${code} 没有对应岗位`);
+if (new Set(tagged.map((t) => t.code)).size !== tagged.length) errors.push('两个 ANZSCO 条目落在同一个 OSCA 职业上，需要合并');
 if (errors.length) { console.error(errors.join('\n')); process.exit(1); }
 
 const hdr = '# 由 pipeline/roles.ts 从 data/authoring/abs-skill-map.yaml 生成，勿手改。\n';
 writeIfChanged('data/skills/it-data.yaml', hdr + stringify(Object.entries(spec.skills).map(([id, name]) => ({ id, name })).filter((s) => used.has(s.id))));
-writeIfChanged('data/roles/it-data.yaml', hdr + stringify(roles, { aliasDuplicateObjects: false }));
-console.log(`生成 ${roles.length} 岗位，${used.size} 技能`);
+writeIfChanged('data/roles/it-data.yaml', hdr + stringify(tagged, { aliasDuplicateObjects: false }));
+console.log(`人工整理技能：${tagged.length} 个职业，${used.size} 项技能`);

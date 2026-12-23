@@ -127,8 +127,6 @@
   name: 网络规划、部署与优化
 - id: network-monitoring
   name: 网络监控与容量管理
-- id: network-architecture
-  name: 网络架构设计与策略
 - id: network-programming
   name: 网络编程
 - id: configuration-management

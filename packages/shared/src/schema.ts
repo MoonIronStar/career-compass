@@ -39,41 +39,6 @@ export const RoleSkillSchema = z.object({
   sources: z.array(SourceSchema).min(1),
 });
 
-const TextSchema = z.object({
-  /** 官方英文原文 */
-  en: z.string().min(1),
-  /** 中文整理翻译（非官方）；没有时页面只显示原文 */
-  zh: z.string().min(1).optional(),
-});
-
-/** 详情页素材：工作内容与门槛。全部来自官方原文；缺什么就不给什么 */
-export const RoleDetailSchema = z.object({
-  url: z.string().url(),
-  /** occupation：本职业的 main tasks；unit-group：只有 ANZSCO 职业组任务；none：官方没有任务清单 */
-  taskScope: z.enum(['occupation', 'unit-group', 'none']),
-  lead: TextSchema.optional(),
-  tasks: z.array(TextSchema),
-  /** 官方技能等级 1（要求最高）到 5 */
-  skillLevel: z.string().regex(/^[1-5]$/).optional(),
-  /** OSCA 的注册或执照说明原文；缺省且 licensingChecked 为真表示官方没有列出 */
-  licensing: z.string().min(1).optional(),
-  licensingChecked: z.boolean(),
-  aliases: z.array(z.string().min(1)),
-});
-
-export const RoleSchema = z.object({
-  id: z.string().regex(/^[a-z0-9-]+$/),
-  name: z.string().min(1),
-  industry: z.string().min(1),
-  summary: z.string().optional(),
-  anzsco: z.array(z.string().regex(/^\d{6}$/)).min(1),
-  osca: z.object({ id: z.string().regex(/^\d{6}$/), title: z.string(), match: z.enum(['exact', 'partial', 'split']), url: z.string().url() }).optional(),
-  skills: z.array(RoleSkillSchema),
-  /** 尚未核实、没有官方出处因而未列出的内容 */
-  pending: z.array(z.string()).default([]),
-  detail: RoleDetailSchema.optional(),
-});
-
 export const SalaryStatSchema = z.object({
   anzsco: z.string().regex(/^\d{6}$/),
   year: z.string(),
@@ -97,22 +62,78 @@ export const SalaryStatSchema = z.object({
   }).optional(),
 });
 
+/** 样本少于这个人数的薪资不显示 */
+export const MIN_INDIVIDUALS = 100;
+
+/** exact：一对一；shared：几个职业共用一个 ANZSCO 薪资；partial：官方只部分对应或来自多个 ANZSCO；none：没有可显示的薪资 */
+export const QualitySchema = z.enum(['exact', 'shared', 'partial', 'none']);
+/** A：精确薪资+任务+技能；B：精确薪资+任务；C：薪资为合并口径或缺失；D：官方没有任务原文 */
+export const GradeSchema = z.enum(['A', 'B', 'C', 'D']);
+const ID = z.string().regex(/^[a-z0-9-]+$/);
+const OSCA = z.string().regex(/^\d{6}$/);
+
+/** 搜索与列表用的一行；详情在 data/occ/<id>.<hash>.json 里按需加载 */
+export const OccupationSchema = z.strictObject({
+  id: ID,
+  code: OSCA,
+  en: z.string().min(1),
+  zh: z.string().min(1),
+  alt: z.array(z.string()).optional(),
+  level: z.number().int().min(1).max(5),
+  licensed: z.literal(true).optional(),
+  grade: GradeSchema,
+  quality: QualitySchema,
+  /** 列表与比较用的那一个薪资来源；多个来源口径且没有同名者时不给 */
+  pay: z.strictObject({ median: z.number().int().positive(), anzsco: z.string().regex(/^\d{6}$/), estimated: z.literal(true).optional() }).optional(),
+  core: z.array(ID).optional(),
+  plus: z.array(ID).optional(),
+  hash: z.string().regex(/^[0-9a-f]{8}$/),
+});
+
+export const SalaryLinkSchema = z.strictObject({
+  anzsco: z.string().regex(/^\d{6}$/),
+  title: z.string(),
+  /** 官方对照表标了部分对应 */
+  partial: z.boolean(),
+  /** 同一个 ANZSCO 还对应几个别的 OSCA 职业 */
+  sharedWith: z.number().int().nonnegative(),
+  stat: SalaryStatSchema.nullable(),
+  unavailable: z.enum(['small-sample', 'no-median', 'not-in-ato']).optional(),
+});
+
+export const DetailSchema = z.strictObject({
+  id: ID,
+  code: OSCA,
+  lead: z.string(),
+  licensing: z.string().nullable(),
+  url: z.url(),
+  tasks: z.array(z.string()),
+  links: z.array(SalaryLinkSchema),
+  skills: z.array(RoleSkillSchema),
+});
+
+export const IndexSchema = z.object({
+  meta: z.object({
+    dataVersion: z.string(), atoYear: z.string(),
+    salaryRetrievedAt: z.string(), skillsRetrievedAt: z.string(),
+    attributions: z.array(z.object({ name: z.string(), licence: z.string(), text: z.string(), url: z.url(), licenceUrl: z.url() })),
+  }),
+  /** 1–3 位分类码 → 名称 */
+  groups: z.record(z.string(), z.strictObject({ en: z.string(), zh: z.string().optional() })),
+  skills: z.array(SkillSchema),
+  aliases: z.record(ID, ID),
+  occupations: z.array(OccupationSchema),
+});
+
 export type Source = z.infer<typeof SourceSchema>;
 export type Salary = z.infer<typeof SalarySchema>;
 export type Skill = z.infer<typeof SkillSchema>;
 export type RoleSkill = z.infer<typeof RoleSkillSchema>;
-export type Role = z.infer<typeof RoleSchema>;
-export type RoleDetail = z.infer<typeof RoleDetailSchema>;
 export type SalaryStat = z.infer<typeof SalaryStatSchema>;
 
-export const DatasetSchema = z.object({
-  meta: z.object({
-    dataVersion: z.string(), atoYear: z.string(),
-    salaryRetrievedAt: z.string(), skillsRetrievedAt: z.string(),
-    attributions: z.array(z.object({ name: z.string(), licence: z.string(), text: z.string(), url: z.string().url(), licenceUrl: z.string().url() })),
-  }),
-  skills: z.array(SkillSchema),
-  roles: z.array(RoleSchema),
-  salaries: z.array(SalaryStatSchema),
-});
-export type Dataset = z.infer<typeof DatasetSchema>;
+export type Quality = z.infer<typeof QualitySchema>;
+export type Grade = z.infer<typeof GradeSchema>;
+export type Occupation = z.infer<typeof OccupationSchema>;
+export type SalaryLink = z.infer<typeof SalaryLinkSchema>;
+export type Detail = z.infer<typeof DetailSchema>;
+export type Index = z.infer<typeof IndexSchema>;

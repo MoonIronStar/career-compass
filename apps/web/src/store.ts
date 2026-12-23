@@ -65,3 +65,37 @@ export function setNote(s: Saved, skillId: string, text: string): Saved {
   if (text) notes[skillId] = text.slice(0, NOTE_MAX); else delete notes[skillId];
   return { ...s, notes };
 }
+
+/**
+ * 旧职业页合并后，本机记录跟着搬。勾选：新页面已有记录则保留它，否则取旧记录的并集。
+ * 没有任何旧 id 时原样返回。
+ */
+export function migrateSaved(saved: Saved, aliases: Record<string, string>): Saved {
+  const to = (id: string) => (Object.hasOwn(aliases, id) ? aliases[id]! : id);
+  const pairIds = [saved.last, ...(saved.shortlist ?? [])].flatMap((p) => (p ? [p.from, p.to] : []));
+  const ids = [...Object.keys(saved.have), saved.from ?? '', ...pairIds, ...Object.keys(saved.focus ?? {}).flatMap((k) => k.split('/'))];
+  if (!ids.some((id) => to(id) !== id)) return saved;
+  const move = (p: Pair): Pair | undefined => {
+    const next = { from: to(p.from), to: to(p.to) };
+    return next.from === next.to ? undefined : next;
+  };
+  const have: Record<string, string[]> = {};
+  for (const [id, list] of Object.entries(saved.have)) if (to(id) === id) have[id] = list;
+  const own = new Set(Object.keys(have));
+  for (const [id, list] of Object.entries(saved.have)) if (to(id) !== id && !own.has(to(id))) have[to(id)] = [...new Set([...(have[to(id)] ?? []), ...list])];
+  const out: Saved = { have };
+  const last = saved.last && move(saved.last);
+  if (last) out.last = last;
+  if (saved.from) out.from = to(saved.from);
+  const list = (saved.shortlist ?? []).flatMap((p) => move(p) ?? []);
+  if (list.length) out.shortlist = [...new Map(list.map((p) => [pairKey(p), p])).values()];
+  const focus: Record<string, string[]> = {};
+  for (const [key, skills] of Object.entries(saved.focus ?? {})) {
+    const [a = '', b = ''] = key.split('/');
+    const next = move({ from: a, to: b });
+    if (next) focus[pairKey(next)] = [...new Set([...(focus[pairKey(next)] ?? []), ...skills])].slice(0, FOCUS_MAX);
+  }
+  if (Object.keys(focus).length) out.focus = focus;
+  if (saved.notes) out.notes = saved.notes;
+  return out;
+}

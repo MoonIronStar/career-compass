@@ -29,10 +29,10 @@ header nav a:hover { color: var(--fg); text-decoration: underline; }
 .count { display: inline-grid; place-items: center; min-width: 1.25rem; height: 1.25rem; border-radius: 99px; background: var(--accent); color: var(--on-accent); font-size: var(--f-xs); }
 main { padding-top: var(--s4); padding-bottom: var(--s7); animation: in .25s ease-out; }
 /* 单列阅读页收窄，列表页放宽 */
-main.view-about, main.view-compare, main.view-plan, main.view-role, main.view-salaries, main.view-notfound { max-width: 52rem; }
+main.view-about, main.view-compare, main.view-plan, main.view-role, main.view-salaries, main.view-browse, main.view-notfound { max-width: 52rem; }
 main:focus, h1:focus, h2:focus { outline: none; }
 footer { border-top: 1px solid var(--line); color: var(--muted); font-size: var(--f-s); padding-block: var(--s4) var(--s6); }
-@keyframes in { from { opacity: 0; transform: translateY(4px); } }
+@keyframes in { from { transform: translateY(6px); } }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
 
 h1, h2, h3 { font-family: var(--head); text-wrap: balance; }
@@ -117,7 +117,8 @@ li.card:hover { border-color: var(--accent); }
 @media (prefers-color-scheme: light) { .eyebrow { color: #a83a0a; } }
 .categories { columns: 2 18rem; column-gap: var(--s4); }
 .categories > section { break-inside: avoid; }
-.categories h3 { font-size: var(--f-s); color: var(--muted); }
+.categories h4 { font-size: var(--f-s); color: var(--muted); margin: var(--s4) 0 var(--s2); }
+h3.featured { margin-bottom: 0; }
 .category summary { display: flex; justify-content: space-between; align-items: center; padding: var(--s2) var(--s3); background: var(--card); border: 1px solid var(--line); border-radius: var(--r2); margin-top: var(--s2); }
 .promise { border-top: 2px solid var(--fg); }
 .promise h2 { margin-top: var(--s3); }
@@ -242,6 +243,16 @@ summary { cursor: pointer; color: var(--accent); min-height: var(--tap); padding
 .axis span { position: absolute; transform: translateX(-50%); white-space: nowrap; }
 .paychart .plot { margin: 0 1.25rem; }
 
+/* 薪资来源明细 */
+.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); gap: var(--s2); margin: 0; }
+.facts > div { background: var(--card); border: 1px solid var(--line); border-radius: var(--r2); padding: var(--s2) var(--s3); min-width: 0; }
+.facts .wide { grid-column: 1 / -1; }
+.facts dt { font-size: var(--f-s); color: var(--muted); }
+.facts dd { margin: 0; font-weight: 600; font-variant-numeric: tabular-nums; }
+.facts dd .meta { display: block; font-weight: 400; }
+.facts .chip { margin-left: 0; }
+.link h3 { line-height: 1.4; }
+
 /* 门槛 */
 .thresholds { display: grid; gap: var(--s3); grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); margin: var(--s3) 0; }
 .thresholds > div { background: var(--card); border: 1px solid var(--line); border-radius: var(--r3); padding: var(--s3) var(--s4); }
@@ -277,4 +288,11 @@ tbody tr:last-child > * { border-bottom: 0; }
   body { font-size: 11pt; }
   header.site, footer, .no-print, .skip { display: none; }
   main { padding: 0; animation: none; }
+}
+
+@media (max-width: 30rem) {
+  .brand { font-size: var(--f-s); }
+  header nav { gap: 0 var(--s2); }
+  tbody th, thead td { width: 5.5rem; }
+  th, td { padding: var(--s2); }
 }

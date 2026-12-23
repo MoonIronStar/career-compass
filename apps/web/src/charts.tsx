@@ -1,8 +1,10 @@
-import type { SalaryStat } from '@cc/shared';
+import type { Detail, Occupation, SalaryStat } from '@cc/shared';
 import { fmt, fmtShort, scaleFor } from './lib';
 import { Est } from './ui';
 
-export type PayRow = { key: string; label: string; stat: SalaryStat | null; tone: 'now' | 'goal' };
+export type PayRow = { key: string; label: string; stat: SalaryStat | null; tone: 'now' | 'goal'; empty?: string; note?: string };
+/** 列表用的那一个薪资来源的完整数字 */
+export const statOf = (o: Occupation, d?: Detail): SalaryStat | null => d?.links.find((l) => l.anzsco === o.pay?.anzsco)?.stat ?? null;
 const values = (s: SalaryStat | null) => (s ? [s.salary.median, s.salary.p25, s.salary.p75].filter((x): x is number => x != null) : []);
 const hasRange = (s: SalaryStat) => !s.salary.estimated && s.salary.p25 != null && s.salary.p75 != null;
 
@@ -16,9 +18,10 @@ export function PayChart({ rows }: { rows: PayRow[] }) {
         <li><i className="dot" aria-hidden="true" />本职业中位数</li>
         {anyRange && <li><i className="bar" aria-hidden="true" />25–75 分位（职业组拟合）</li>}
       </ul>
-      {rows.map(({ key, label, stat, tone }) => (
+      {rows.map(({ key, label, stat, tone, empty, note }) => (
         <div className={`pay ${tone}`} key={key}>
-          <p className="pay-head"><span>{label}</span><b>{stat ? fmt(stat.salary.median) : '暂无薪资'}</b></p>
+          <p className="pay-head"><span>{label}</span><b>{stat ? fmt(stat.salary.median) : empty ?? '暂无薪资'}</b></p>
+          {note && <p className="meta">{note}。</p>}
           {stat && (
             <>
               <span className="plot" aria-hidden="true">

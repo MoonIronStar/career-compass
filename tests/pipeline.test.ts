@@ -11,6 +11,9 @@ import { readSheet } from '../pipeline/lib/xlsx.js';
 import { parseBins, parseGroupMedians, parseOccupations } from '../pipeline/parse/ato.js';
 import { checkMapping, parseCorrespondence, parseDescriptions, type Mapping } from '../pipeline/parse/osca.js';
 import { driftIssues } from '../pipeline/validate/drift.js';
+import { assignIds } from '../pipeline/ids.js';
+import { parseGroups } from '../pipeline/parse/groups.js';
+import { buildSalaries } from '../pipeline/salary-build.js';
 
 const file = (n: string) => fileURLToPath(new URL(`./fixtures/${n}.xlsx`, import.meta.url));
 const t15a = await readSheet(file('ato-table15'), 'Table 15A');
@@ -82,6 +85,7 @@ describe('OSCA 解析', () => {
   it('对照表：续行归到上一个 ANZSCO 码，p 记为部分对应', () => {
     const pairs = parseCorrespondence(corr, few);
     expect(pairs.get('111212')!.map((p) => [p.osca, p.partial])).toEqual([['121232', false], ['149231', true]]);
+    expect(pairs.get('111212')!.map((p) => p.anzscoTitle)).toEqual(['Defence Force Senior Officer', 'Defence Force Senior Officer']);
   });
   it('对照表分组表头或标记变了就失败', () => {
     expect(() => parseCorrespondence(rename(corr, 4, 2, 'Something'), few)).toThrow(/表头/);
@@ -145,5 +149,40 @@ describe('漂移闸门', () => {
     expect(driftIssues(base, jump, [w])).toEqual([]);
     for (const bad of [{ ...w, year: '2023-24' }, { ...w, reason: ' ' }, { ...w, key: 'median:100001' }])
       expect(driftIssues(base, jump, [bad])).toHaveLength(1);
+  });
+});
+
+describe('全量扩展', () => {
+  const occupations = new Map([
+    ['111111', { title: 'a', unitTitle: 'u', n: 500, median: 100000, mean: 110000 }],
+    ['111211', { title: 'b', unitTitle: 'u', n: 99, median: 90000, mean: 91000 }],
+    ['134111', { title: 'c', unitTitle: 'u', n: 500, median: 80000, mean: 81000 }],
+    ['999999', { title: 'd', unitTitle: 'u', n: 500, median: 1, mean: 1 }],
+    ['111311', { title: 'e', unitTitle: 'u', n: 500, median: 0, mean: 0 }],
+  ]);
+  const out = buildSalaries({
+    year: '2023-24', source: 'https://x.test/a', occupations,
+    bins: new Map([['1111', [1, 10, 200, 20, 5]]]), medians: new Map([['1111', 100000], ['1341', 80000]]),
+    suppressed: new Set(['1341']), known: new Set(['111111', '111211', '134111', '111311']),
+  });
+  it('每个职业码要么入选要么带原因', () => {
+    expect(out.atoCodes).toBe(5);
+    expect(out.salaries.map((s) => s.anzsco)).toEqual(['111111', '134111']);
+    expect(out.excluded.map((e) => [e.anzsco, e.reason])).toEqual([['111211', 'small-sample'], ['111311', 'no-median'], ['999999', 'not-in-correspondence']]);
+  });
+  it('分档不完整的单元组只给中位数并标估算，写明原因', () => {
+    expect(out.salaries[1]!.salary).toEqual({ median: 80000, mean: 81000, estimated: true });
+    expect(out.salaries[1]!.fit).toBeUndefined();
+    expect(out.noRange).toEqual({ '1341': 'suppressed' });
+  });
+  it('页面 id 只追加不改；重名与保留名加职业码', () => {
+    const first = assignIds({ '1': 'kept' }, new Map([['1', 'Renamed Later'], ['2', 'Kept'], ['3', 'A & B (nec)'], ['4', 'Old Page']]), ['old-page']);
+    expect(first).toEqual({ '1': 'kept', '2': 'kept-2', '3': 'a-and-b-nec', '4': 'old-page-4' });
+    expect(assignIds(first, new Map([['3', 'Other']]))).toEqual(first);
+  });
+  it('分类层级解析', async () => {
+    const groups = parseGroups(await readSheet(file('osca-descriptions'), 'Table 2'), { min: 1, max: 99 });
+    expect(groups.get('27')).toBe('ICT Professionals');
+    expect(() => parseGroups([['Identifier', 'Name']], { min: 0, max: 1 })).toThrow(/title/);
   });
 });

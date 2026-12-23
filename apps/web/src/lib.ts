@@ -1,5 +1,4 @@
-import type { Dataset, Role, SalaryStat } from '@cc/shared';
-import { roleSalary } from '@cc/shared/gap';
+import type { Index, Occupation, Quality, RoleSkill } from '@cc/shared';
 export * from './store';
 
 export const fmt = (n: number) => `$${n.toLocaleString('en-AU')}`;
@@ -8,7 +7,7 @@ export const fmtDelta = (n: number) => `${n > 0 ? '+' : n < 0 ? '−' : '±'}${f
 export const fmtShort = (n: number) => `$${Math.round(n / 1000)}k`;
 
 export type Route =
-  | { view: 'home' } | { view: 'about' } | { view: 'salaries' } | { view: 'compare' }
+  | { view: 'home' } | { view: 'about' } | { view: 'salaries' } | { view: 'compare' } | { view: 'browse'; group: string }
   | { view: 'role'; id: string } | { view: 'from'; from: string }
   | { view: 'gap'; from: string; to: string } | { view: 'plan'; from: string; to: string }
   | { view: 'notfound' };
@@ -22,69 +21,94 @@ export function parseRoute(hash: string): Route {
   if (a === 'start' && !b) return { view: 'home' };
   if (a === 'salaries' && !b) return { view: 'salaries' };
   if (a === 'compare' && !b) return { view: 'compare' };
+  if (a === 'browse' && !c) return { view: 'browse', group: b ?? '' };
   if (a === 'role' && b && !c) return { view: 'role', id: b };
   if ((a === 'from' || a === 'skills') && b && !c) return { view: 'from', from: b };
   if ((a === 'gap' || a === 'plan') && b && c) return { view: a, from: b, to: c };
   return { view: 'notfound' };
 }
 
-/** 岗位名形如 "Data Analyst（数据分析师）"：中文为主、英文为副 */
-export function roleNames(name: string): { zh: string; en: string } {
-  const m = /^(.*?)（(.+)）$/.exec(name);
-  return m ? { en: m[1]!, zh: m[2]! } : { zh: name, en: '' };
+/** 合并掉的旧职业页 → 现在的地址；不需要跳转时返回 null */
+export function redirect(route: Route, aliases: Record<string, string>): string | null {
+  const to = (id: string) => (Object.hasOwn(aliases, id) ? aliases[id]! : id);
+  if (route.view === 'role' && to(route.id) !== route.id) return `#/role/${to(route.id)}`;
+  if (route.view === 'from' && to(route.from) !== route.from) return `#/from/${to(route.from)}`;
+  if ((route.view === 'gap' || route.view === 'plan') && (to(route.from) !== route.from || to(route.to) !== route.to))
+    return to(route.from) === to(route.to) ? `#/from/${to(route.from)}` : `#/${route.view}/${to(route.from)}/${to(route.to)}`;
+  return null;
 }
 
-/** 按中文名、英文名、官方别名、职业码搜索。返回命中的别名（只在名字本身没命中时） */
-export function matchRole(r: Role, query: string): { alias?: string } | null {
-  const q = query.trim().toLowerCase();
-  if (!q) return {};
-  if (r.name.toLowerCase().includes(q) || (r.anzsco[0] ?? '').startsWith(q)) return {};
-  const alias = r.detail?.aliases.find((a) => a.toLowerCase().includes(q));
-  return alias ? { alias } : null;
+/**
+ * 在中文名、英文名、官方别名、OSCA 码里找；按匹配位置排序（名称开头 > 名称中 > 别名），空查询返回空。
+ * 空格分开的多个词要全部命中。
+ */
+export function search(list: Occupation[], query: string): Occupation[] {
+  const terms = query.trim().toLowerCase().split(/\s+/).filter(Boolean);
+  if (!terms.length) return [];
+  const score = (o: Occupation) => {
+    const names = [o.zh.toLowerCase(), o.en.toLowerCase()];
+    const alts = (o.alt ?? []).map((a) => a.toLowerCase());
+    let total = 0;
+    for (const t of terms) {
+      if (names.some((n) => n.startsWith(t))) total += 0;
+      else if (names.some((n) => n.includes(t))) total += 1;
+      else if (alts.some((n) => n.includes(t))) total += 2;
+      else if (/^\d+$/.test(t) && o.code.startsWith(t)) total += 3;
+      else return null;
+    }
+    return total;
+  };
+  return list.flatMap((o) => { const s = score(o); return s === null ? [] : [{ o, s }]; })
+    .sort((a, b) => a.s - b.s || a.o.en.length - b.o.en.length || a.o.en.localeCompare(b.o.en, 'en')).map((x) => x.o);
 }
 
 export type Sort = 'name' | 'high' | 'low';
-export type Filter = { q: string; industry: string; sort: Sort };
+export type Filter = { q: string; group: string; sort: Sort };
 
-export function filterRoles(ds: Dataset, f: Filter): { role: Role; stat: SalaryStat | null }[] {
-  const list = ds.roles
-    .filter((r) => (!f.industry || r.industry === f.industry) && matchRole(r, f.q))
-    .map((role) => ({ role, stat: roleSalary(ds, role.id) }));
-  const byName = (a: (typeof list)[number], b: (typeof list)[number]) => a.role.name.localeCompare(b.role.name, 'en');
-  if (f.sort === 'name') return list.sort(byName);
-  // 没有薪资的排最后，两个方向都是
-  const dir = f.sort === 'high' ? -1 : 1;
-  return list.sort((a, b) => {
-    const x = a.stat?.salary.median, y = b.stat?.salary.median;
-    if (x == null || y == null) return x == null && y == null ? byName(a, b) : x == null ? 1 : -1;
-    return (x - y) * dir;
-  });
+export function filterList(index: Pick<Index, 'occupations'>, f: Filter): Occupation[] {
+  const base = f.q.trim() ? search(index.occupations, f.q) : [...index.occupations].sort((a, b) => a.en.localeCompare(b.en, 'en'));
+  const list = base.filter((o) => !f.group || o.code.startsWith(f.group));
+  // 没有薪资的排在最后
+  if (f.sort === 'high') list.sort((a, b) => (b.pay?.median ?? -1) - (a.pay?.median ?? -1));
+  if (f.sort === 'low') list.sort((a, b) => (a.pay?.median ?? Infinity) - (b.pay?.median ?? Infinity));
+  return list;
 }
 
+/** 次大类（两位码），按码排序，带职业数 */
+export function subMajors(index: Pick<Index, 'occupations' | 'groups'>): { code: string; name: string; count: number }[] {
+  return Object.keys(index.groups).filter((g) => g.length === 2).sort().map((code) => ({
+    code, name: index.groups[code]!.zh ?? index.groups[code]!.en, count: index.occupations.filter((o) => o.code.startsWith(code)).length,
+  }));
+}
+
+export const groupName = (index: Pick<Index, 'groups'>, code: string) => index.groups[code]?.zh ?? index.groups[code]?.en ?? code;
+
+export const QUALITY_NOTE: Record<Quality, string> = {
+  exact: '',
+  shared: '合并口径：这个数字同时覆盖几个职业',
+  partial: '口径只部分对应，或来自不止一个旧职业码',
+  none: '没有可显示的薪资',
+};
+
+export const noPayText = (o: Occupation) => (o.quality === 'none' ? '暂无薪资' : '多个薪资口径');
+
 /** 这条任务在本站技能归并里对应哪些技能（出处引用了它的那些） */
-export function taskSkillIds(role: Role, taskEn: string): string[] {
-  return role.skills.filter((s) => s.sources.some((src) => src.quote === taskEn || taskEn.includes(src.quote))).map((s) => s.skillId);
+export function taskSkillIds(skills: RoleSkill[], task: string): string[] {
+  return skills.filter((s) => s.sources.some((src) => src.quote === task || task.includes(src.quote))).map((s) => s.skillId);
 }
 
 export type Fit = 'have' | 'part' | 'new';
 /** 对用户来说这条任务熟不熟。没归并到任何技能时不下判断 */
-export function taskFit(role: Role, taskEn: string, have: Set<string>): Fit | null {
-  const ids = taskSkillIds(role, taskEn);
+export function taskFit(skills: RoleSkill[], task: string, have: Set<string>): Fit | null {
+  const ids = taskSkillIds(skills, task);
   if (!ids.length) return null;
   const n = ids.filter((id) => have.has(id)).length;
   return n === ids.length ? 'have' : n ? 'part' : 'new';
 }
 
-export function taskOverview(role: Role, have: Set<string>) {
-  const tasks = role.detail?.tasks ?? [];
-  const fits = tasks.map((t) => taskFit(role, t.en, have));
-  return { total: tasks.length, related: fits.filter((f) => f === 'have' || f === 'part').length };
-}
-
 /** 招聘网站的搜索链接：只带目标职业英文名，不带任何用户信息 */
-export function jobSearchLinks(role: Role): { name: string; url: string }[] {
-  const { zh, en } = roleNames(role.name);
-  const q = encodeURIComponent(en || zh);
+export function jobSearchLinks(o: Pick<Occupation, 'en'>): { name: string; url: string }[] {
+  const q = encodeURIComponent(o.en);
   return [
     { name: 'SEEK', url: `https://www.seek.com.au/jobs?keywords=${q}` },
     { name: 'LinkedIn', url: `https://www.linkedin.com/jobs/search/?keywords=${q}&location=Australia` },
