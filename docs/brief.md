@@ -44,7 +44,7 @@
 - [x] v1（M1）开发与测试完成
 - [x] 部署上线（GitHub Pages）
 - [x] 界面改版上线（方案见 `docs/redesign/proposal.md`）
-- [ ] 决定体验升级（v3，分支 `v3/decision`，预览给所有者过目后决定上线）
+- [x] 决定体验升级（v3，所有者看过预览后决定上线，已合进 `main`）
 - [ ] 种子用户内测（见 `docs/handoff.md`）
 
 ## M1 最小清单【代拟】
