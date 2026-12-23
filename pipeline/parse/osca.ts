@@ -2,7 +2,7 @@
 import { expectRows, normHeader, readColumns, type Rows } from '../lib/table.js';
 
 export type OscaOccupation = { title: string; alternativeTitles: string[]; lead: string; licensing: string | null; skillLevel: string; tasks: string[] };
-export type Pair = { osca: string; title: string; partial: boolean };
+export type Pair = { osca: string; title: string; partial: boolean; anzscoTitle: string };
 export type Limits = { min: number; max: number };
 const LIMITS: Limits = { min: 1000, max: 1400 };
 
@@ -31,13 +31,13 @@ export function parseCorrespondence(rows: Rows, limits = LIMITS): Map<string, Pa
   const ok = rows.slice(0, 12).some((r) => normHeader(r[0] ?? null).startsWith('anzsco 2022') && normHeader(r[2] ?? null).startsWith('osca 2024'));
   if (!ok) throw new Error('对照表 Table 5: 找不到「ANZSCO 2022 | OSCA 2024」表头（表结构可能变了）');
   const out = new Map<string, Pair[]>();
-  let current = '';
+  let current = '', currentTitle = '';
   for (const r of rows) {
-    if (/^\d{6}$/.test(String(r[0] ?? ''))) current = String(r[0]);
+    if (/^\d{6}$/.test(String(r[0] ?? ''))) { current = String(r[0]); currentTitle = String(r[1] ?? ''); }
     if (!current || !/^\d{6}$/.test(String(r[2] ?? ''))) continue;
     const flag = String(r[3] ?? '');
     if (flag !== '' && flag !== 'p') throw new Error(`对照表 Table 5: 未知标记「${flag}」`);
-    out.set(current, [...(out.get(current) ?? []), { osca: String(r[2]), title: String(r[4]), partial: flag === 'p' }]);
+    out.set(current, [...(out.get(current) ?? []), { osca: String(r[2]), title: String(r[4]), partial: flag === 'p', anzscoTitle: currentTitle }]);
   }
   expectRows([...out], '对照表 Table 5', limits.min, limits.max);
   return out;

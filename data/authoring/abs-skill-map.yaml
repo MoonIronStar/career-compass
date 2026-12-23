@@ -1,5 +1,6 @@
 # 人工审阅的「ABS 原文 → 技能」映射。每条 quote 必须是 data/source/abs-anzsco.json 中该单元组任务或该职业描述的原文子串，
 # 由 pipeline/roles.ts 校验；
+# # 键是 ANZSCO 码；生成时按 data/mapping/anzsco-osca.yaml 落到对应的 OSCA 职业。
 # roles.<码>.osca：OSCA 2024 同职业 main task 的片段（须唯一命中一条任务，生成时展开为整句），默认 core。技能名与归并是人工判断（中文名），出处是 ABS 原文。
 # groups.<单元组>：组内所有岗位共享的基线技能（importance=plus）；roles.<码>.skills：该岗位描述中的岗位级技能（默认 core）。
 # roles.<码>.baseline：all（默认）| none | [技能 id…]，用于排除与该岗位不相关的组级任务。
@@ -68,7 +69,6 @@ skills:
   team-leadership: 团队带领
   network-engineering: 网络规划、部署与优化
   network-monitoring: 网络监控与容量管理
-  network-architecture: 网络架构设计与策略
   network-programming: 网络编程
   configuration-management: 配置管理与运行就绪
   network-admin-ops: 网络与终端日常运维
@@ -175,7 +175,7 @@ groups:
     - { skill: user-training-docs, quote: "developing, conducting and providing technical guidance and training in application software and operational procedures" }
 
 roles:
-  "135112": { id: ict-project-manager, name: "ICT Project Manager（ICT 项目经理）", industry: 业务与产品, skills: [
+  "135112": { skills: [
     { skill: project-management, quote: "meeting project milestones, objectives and deliverables within agreed timeframes and budgets" },
     { skill: resource-scheduling, quote: "resourcing, scheduling, prioritisation and task coordination" } ], osca: [
     { skill: project-management, quote: 'Manages the entire lifecycle' },
@@ -185,7 +185,7 @@ roles:
     { skill: risk-management, quote: 'Identifies, analyses and manages risks' },
     { skill: quality-assurance, quote: 'quality assurance processes to ensure that ICT projects' },
     { skill: team-management, quote: 'Manages multidisciplinary teams' } ] }
-  "224114": { id: data-analyst, name: "Data Analyst（数据分析师）", industry: 数据与分析, skills: [
+  "224114": { skills: [
     { skill: data-cleaning, quote: "Gathers, cleans and interprets data" },
     { skill: data-analysis-interpretation, quote: "interprets data by processing and applying information technology tools" },
     { skill: data-visualisation, quote: "interactive visualisations such as graphs and charts" },
@@ -197,7 +197,7 @@ roles:
     { skill: results-communication, quote: 'Prepares presentations' },
     { skill: data-governance, quote: 'data governance standards' },
     { skill: custom-analysis-scripting, quote: 'write custom scripts' } ] }
-  "224115": { id: data-scientist, name: "Data Scientist（数据科学家）", industry: 数据与分析, skills: [
+  "224115": { skills: [
     { skill: analytical-techniques, quote: "Applies analytical techniques and scientific procedures to large datasets" },
     { skill: data-modelling-algorithms, quote: "creating advanced algorithms and data models" },
     { skill: machine-learning, quote: "Builds and deploys machine learning frameworks" },
@@ -209,7 +209,7 @@ roles:
     { skill: experiment-modelling, quote: 'Applies models to data' },
     { skill: results-communication, quote: 'Presents data-driven findings' },
     { skill: decision-support, quote: 'strategic input and innovation' } ] }
-  "224116": { id: statistician, name: "Statistician（统计师）", industry: 数据与分析, skills: [
+  "224116": { skills: [
     { skill: statistical-methods, quote: "Designs and applies statistical principles and techniques" },
     { skill: data-collection-design, quote: "collecting, organising and interpreting quantifiable data" },
     { skill: statistical-reporting, quote: "uses statistical methodologies to produce statistical reports and analyses" } ], osca: [
@@ -221,7 +221,7 @@ roles:
     { skill: data-collection-design, quote: 'Plans and organises surveys' },
     { skill: statistical-reporting, quote: 'Reports significant differences' },
     { skill: data-modelling-algorithms, quote: 'numerical analysis methods' } ] }
-  "262111": { id: database-administrator, name: "Database Administrator（数据库管理员）", industry: 数据与分析, skills: [
+  "262111": { skills: [
     { skill: database-administration, quote: "Plans, develops, configures, maintains and supports an organisation's database management system" },
     { skill: db-security-integrity, quote: "optimal database integrity, security, backup, reliability and performance" } ], osca: [
     { skill: database-design, quote: 'Designs and implements database structures' },
@@ -230,7 +230,7 @@ roles:
     { skill: backup-recovery, quote: 'regular data backups' },
     { skill: db-migration, quote: 'database updates and migrations' },
     { skill: disaster-recovery-planning, quote: 'disaster recovery plans' } ] }
-  "261111": { id: ict-business-analyst, name: "ICT Business Analyst（ICT 业务分析师）", industry: 业务与产品, skills: [
+  "261111": { skills: [
     { skill: requirements-elicitation, quote: "formulate and produce a requirements specification to create system and software solutions" },
     { skill: stakeholder-communication, quote: "Identifies and communicates with users" } ], osca: [
     { skill: requirements-elicitation, quote: 'Gathers requirements from stakeholders' },
@@ -241,7 +241,7 @@ roles:
     { skill: risk-management, quote: 'Evaluates risks associated with ICT initiatives' },
     { skill: functional-specs, quote: 'use cases and workflow diagrams' },
     { skill: user-training-docs, quote: 'training programs for users' } ] }
-  "261112": { id: systems-analyst, name: "Systems Analyst（系统分析师）", industry: 业务与产品, skills: [
+  "261112": { skills: [
     { skill: process-analysis, quote: "Evaluates processes and methods used in existing ICT systems" },
     { skill: system-improvement-proposals, quote: "proposes modifications, additional system components or new systems to meet user needs" } ], osca: [
     { skill: process-analysis, quote: 'Analyses existing business processes' },
@@ -251,7 +251,7 @@ roles:
     { skill: system-test-planning, quote: 'functional solutions and system test plans' },
     { skill: functional-specs, quote: 'Develops functional specifications' },
     { skill: debugging-testing, quote: 'Tests and troubleshoots system changes' } ] }
-  "261113": { id: ux-designer, name: "User Experience Designer（用户体验设计师）", industry: 业务与产品, baseline: [requirements-elicitation, ux-improvement-design, user-training-docs], skills: [
+  "261113": { baseline: [requirements-elicitation, ux-improvement-design, user-training-docs], skills: [
     { skill: ux-research, quote: "user research and consultation" },
     { skill: ux-design, quote: "strategy, design, branding" },
     { skill: usability-testing, quote: "usability, function and testing" } ], osca: [
@@ -264,13 +264,13 @@ roles:
     { skill: ux-research, quote: 'discovery activities and workshops' },
     { skill: design-strategy, quote: 'Aligns business goals' },
     { skill: accessibility, quote: 'standards for accessibility' } ] }
-  "261211": { id: multimedia-specialist, name: "Multimedia Specialist（多媒体专家）", industry: 软件开发, baseline: [multimedia-production, web-development], skills: [
+  "261211": { baseline: [multimedia-production, web-development], skills: [
     { skill: multimedia-production, quote: "Creates and manipulates computer animation, audio, video and graphic image files into multimedia programs" } ], osca: [
     { skill: multimedia-production, quote: 'layout and structure of digital multimedia' },
     { skill: multimedia-production, quote: 'specialised software' },
     { skill: visual-design, quote: 'multimedia prototypes, mock-ups' },
     { skill: multimedia-tooling, quote: 'selects appropriate software' } ] }
-  "261212": { id: web-developer, name: "Web Developer（Web 开发者）", industry: 软件开发, skills: [
+  "261212": { skills: [
     { skill: web-development, quote: "Plans, produces and maintains websites using web programming languages" },
     { skill: web-tech-stack, quote: "software applications, technologies and databases together with specifications of user needs" },
     { skill: cross-team-collaboration, quote: "often in conjunction with other ICT Professionals such as Business Analysts, Web Designers and network and usability specialists" } ], osca: [
@@ -284,16 +284,7 @@ roles:
     { skill: web-tech-stack, quote: 'Creates and manages databases' },
     { skill: responsive-web, quote: 'web applications such as online forms' },
     { skill: cms, quote: 'Creates and updates website content' } ] }
-  "261311": { id: analyst-programmer, name: "Analyst Programmer（分析程序员）", industry: 软件开发, skills: [
-    { skill: requirements-elicitation, quote: "Analyses user needs, produces requirements documentation and system plans" },
-    { skill: programming, quote: "encodes, tests, debugs, maintains and documents programs and applications" },
-    { skill: debugging-testing, quote: "encodes, tests, debugs, maintains and documents programs and applications" } ] }
-  "261312": { id: developer-programmer, name: "Developer Programmer（开发程序员）", industry: 软件开发, skills: [
-    { skill: software-design, quote: "Interprets specifications, technical designs and flow charts" },
-    { skill: programming, quote: "builds, maintains and modifies the code for software applications" },
-    { skill: secure-development, quote: "constructs technical specifications, including cyber security, from a business functional model" },
-    { skill: technical-documentation, quote: "tests and writes technical documentation" } ] }
-  "261313": { id: software-engineer, name: "Software Engineer（软件工程师）", industry: 软件开发, skills: [
+  "261313": { skills: [
     { skill: software-design, quote: "Designs, develops, modifies, documents, tests, implements, installs and supports software applications and systems" },
     { skill: programming, quote: "Designs, develops, modifies, documents, tests, implements, installs and supports software applications and systems" },
     { skill: deployment-support, quote: "implements, installs and supports software applications and systems" } ], osca: [
@@ -306,7 +297,7 @@ roles:
     { skill: cross-team-collaboration, quote: 'cross-functional teams' },
     { skill: system-integration, quote: 'cross-functional teams' },
     { skill: technical-documentation, quote: 'Documents software designs' } ] }
-  "261314": { id: software-tester, name: "Software Tester（软件测试员）", industry: 软件开发, skills: [
+  "261314": { skills: [
     { skill: test-planning-scripts, quote: "Specifies, develops and writes test plans and test scripts, produces test cases" },
     { skill: regression-automation-testing, quote: "carries out regression testing, and uses automated test software applications" },
     { skill: defect-reporting, quote: "documents the results of tests in defect reports" } ], osca: [
@@ -320,7 +311,7 @@ roles:
     { skill: defect-reporting, quote: 'feedback and recommendations' },
     { skill: regression-automation-testing, quote: 'May automate software' },
     { skill: cross-platform-testing, quote: 'performance, load and stress testing' } ] }
-  "261315": { id: cyber-security-engineer, name: "Cyber Security Engineer（网络安全工程师）", industry: 网络安全, skills: [
+  "261315": { skills: [
     { skill: cybersecurity-software, quote: "Designs, develops, modifies, documents, tests, implements, installs and supports cybersecurity software applications and systems" },
     { skill: system-integration, quote: "ensures they are fully integrated" },
     { skill: secure-development, quote: "cybersecurity software applications and systems" } ], osca: [
@@ -333,7 +324,7 @@ roles:
     { skill: api-security, quote: 'third-party software components' },
     { skill: api-security, quote: 'secure application programming interfaces' },
     { skill: security-testing, quote: 'code analysis scan' } ] }
-  "261316": { id: devops-engineer, name: "DevOps Engineer（DevOps 工程师）", industry: 软件开发, skills: [
+  "261316": { skills: [
     { skill: devops-collaboration, quote: "communication, collaboration, integration and automation" },
     { skill: ci-cd-automation, quote: "automation to improve efficiency and workflow" },
     { skill: cross-team-collaboration, quote: "across different specialist IT teams" } ], osca: [
@@ -344,7 +335,7 @@ roles:
     { skill: containers, quote: 'containerisation' },
     { skill: perf-tuning, quote: 'performance testing and tuning' },
     { skill: security-testing, quote: 'Automates security testing' } ] }
-  "262113": { id: systems-administrator, name: "Systems Administrator（系统管理员）", industry: 基础设施, skills: [
+  "262113": { skills: [
     { skill: systems-administration, quote: "Plans, develops, installs, troubleshoots, maintains and supports an operating system and associated server hardware, software and databases" },
     { skill: system-reliability-security, quote: "ensuring optimum system integrity, security, backup and performance" } ], osca: [
     { skill: systems-administration, quote: 'Installs, configures and maintains server hardware' },
@@ -353,7 +344,7 @@ roles:
     { skill: change-management, quote: 'change management processes' },
     { skill: end-user-support, quote: 'technical support and guidance to end users' },
     { skill: access-security-admin, quote: 'Manages user accounts' } ] }
-  "262116": { id: cyber-security-analyst, name: "Cyber Security Analyst（网络安全分析师）", industry: 网络安全, baseline: [disaster-recovery-planning, vendor-management], skills: [
+  "262116": { baseline: [disaster-recovery-planning, vendor-management], skills: [
     { skill: vulnerability-assessment, quote: "Analyses and assesses vulnerabilities in the infrastructure (software, hardware, networks)" },
     { skill: security-countermeasures, quote: "investigates available tools and countermeasures to remedy the detected vulnerabilities, and recommends solutions and best practices" },
     { skill: incident-analysis-recovery, quote: "Analyses and assesses damage to the data/infrastructure as a result of security incidents" } ], osca: [
@@ -364,7 +355,7 @@ roles:
     { skill: vulnerability-assessment, quote: 'risk assessments to identify security loopholes' },
     { skill: malware-analysis, quote: 'malware analysis' },
     { skill: malware-analysis, quote: 'alerts and data from security products' } ] }
-  "262117": { id: cyber-security-architect, name: "Cyber Security Architect（网络安全架构师）", industry: 网络安全, baseline: [disaster-recovery-planning, vendor-management], skills: [
+  "262117": { baseline: [disaster-recovery-planning, vendor-management], skills: [
     { skill: security-architecture, quote: "Designs a security system or major components of a security system" },
     { skill: team-leadership, quote: "may head a security design team building a new security system", importance: plus } ], osca: [
     { skill: security-architecture, quote: 'cyber security strategy and architecture' },
@@ -377,7 +368,7 @@ roles:
     { skill: security-architecture, quote: 'reference architecture' },
     { skill: incident-response, quote: 'incident response and disaster recovery' },
     { skill: disaster-recovery-planning, quote: 'incident response and disaster recovery' } ] }
-  "263111": { id: network-systems-engineer, name: "Computer Network and Systems Engineer（计算机网络与系统工程师）", industry: 基础设施, skills: [
+  "263111": { skills: [
     { skill: network-engineering, quote: "Plans, develops, deploys, tests and optimises network and system services" },
     { skill: configuration-management, quote: "taking responsibility for configuration management and overall operational readiness of network systems" },
     { skill: troubleshooting-support, quote: "provides troubleshooting and fault-finding services for network problems" } ], osca: [
@@ -390,7 +381,7 @@ roles:
     { skill: network-security, quote: 'network security measures' },
     { skill: system-test-planning, quote: 'testing procedures and audits' },
     { skill: troubleshooting-support, quote: 'technical support to resolve' } ] }
-  "263112": { id: network-administrator, name: "Network Administrator（网络管理员）", industry: 基础设施, skills: [
+  "263112": { skills: [
     { skill: network-admin-ops, quote: "Installs and maintains hardware and software, documents diagnosis and resolution of faults" },
     { skill: access-security-admin, quote: "manages user passwords, security and inventory documentation" },
     { skill: end-user-support, quote: "May also perform tasks such as help desk support and user training", importance: plus } ], osca: [
@@ -400,10 +391,7 @@ roles:
     { skill: troubleshooting-support, quote: 'network-related incidents' },
     { skill: network-documentation, quote: 'policies, procedures and documentation' },
     { skill: backup-recovery, quote: 'backup management' } ] }
-  "263113": { id: network-analyst, name: "Network Analyst（网络分析师）", industry: 基础设施, skills: [
-    { skill: network-architecture, quote: "Researches and analyses network architecture, and recommends policies and strategies for designing, planning and coordinating an organisation's network" },
-    { skill: network-monitoring, quote: "May also perform operational tasks such as monitoring system performance, software and hardware upgrades, backups, support and network maintenance", importance: plus } ] }
-  "263211": { id: ict-qa-engineer, name: "ICT Quality Assurance Engineer（ICT 质量保证工程师）", industry: 基础设施, skills: [
+  "263211": { skills: [
     { skill: qa-processes-audit, quote: "Creates, maintains and manages technical quality assurance processes and procedures" },
     { skill: standards-compliance, quote: "audits systems to ensure compliance with, and adherence to, accredited internal and external industry quality standards and regulations" } ], osca: [
     { skill: qa-processes-audit, quote: 'quality assurance plans, policies' },
@@ -412,7 +400,7 @@ roles:
     { skill: standards-compliance, quote: 'corrective actions' },
     { skill: cross-team-collaboration, quote: 'cross-functional teams' },
     { skill: team-leadership, quote: 'supervise the work' } ] }
-  "263212": { id: ict-support-engineer, name: "ICT Support Engineer（ICT 支持工程师）", industry: 基础设施, skills: [
+  "263212": { skills: [
     { skill: support-procedures, quote: "Develops support procedures and strategies for systems, networks, operating systems and applications development" },
     { skill: troubleshooting-support, quote: "diagnoses and resolves complex system problems" },
     { skill: infrastructure-expertise, quote: "provides technical expertise and direction in support of system infrastructure and process improvements" } ], osca: [

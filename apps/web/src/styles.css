@@ -118,3 +118,8 @@ summary { cursor: pointer; color: var(--accent); min-height: var(--tap); padding
 .pending { border: 1px dashed var(--control); border-radius: var(--r3); padding: 0 var(--s4); margin-top: var(--s5); font-size: var(--f-s); }
 .pending h2 { margin-top: var(--s3); font-size: var(--f-m); }
 .fb .button { margin-left: var(--s2); }
+
+/* 详情里的多个薪资来源、入行要求、目标搜索 */
+.link h3{font-size:var(--f-m);margin:var(--s4) 0 var(--s2)}
+.entry{margin:var(--s3) 0}
+.finder{margin-bottom:var(--s4)}

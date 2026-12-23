@@ -1,11 +1,10 @@
-import type { Dataset, Role, SalaryStat } from '@cc/shared';
-import { roleSalary } from '@cc/shared/gap';
+import type { Index, Occupation, Quality } from '@cc/shared';
 
 export const fmt = (n: number) => `$${n.toLocaleString('en-AU')}`;
 export const fmtDelta = (n: number) => `${n > 0 ? '+' : n < 0 ? '−' : '±'}${fmt(Math.abs(n))}`;
 
 export type Route =
-  | { view: 'home' } | { view: 'about' } | { view: 'salaries' }
+  | { view: 'home' } | { view: 'about' } | { view: 'salaries' } | { view: 'browse'; group: string }
   | { view: 'role'; id: string } | { view: 'from'; from: string } | { view: 'gap'; from: string; to: string }
   | { view: 'notfound' };
 
@@ -17,24 +16,72 @@ export function parseRoute(hash: string): Route {
   // start、skills 是旧链接，继续可用
   if (a === 'start' && !b) return { view: 'home' };
   if (a === 'salaries' && !b) return { view: 'salaries' };
+  if (a === 'browse' && !c) return { view: 'browse', group: b ?? '' };
   if (a === 'role' && b && !c) return { view: 'role', id: b };
   if ((a === 'from' || a === 'skills') && b && !c) return { view: 'from', from: b };
   if (a === 'gap' && b && c) return { view: 'gap', from: b, to: c };
   return { view: 'notfound' };
 }
 
-export type Sort = 'name' | 'high' | 'low';
-export type Filter = { q: string; industry: string; sort: Sort };
-
-export function filterRoles(ds: Dataset, f: Filter): { role: Role; stat: SalaryStat | null }[] {
-  const q = f.q.trim().toLowerCase();
-  const list = ds.roles
-    .filter((r) => (!f.industry || r.industry === f.industry) && (!q || r.name.toLowerCase().includes(q) || r.anzsco[0]!.startsWith(q)))
-    .map((role) => ({ role, stat: roleSalary(ds, role.id) }));
-  const median = (x: (typeof list)[number]) => x.stat?.salary.median ?? 0;
-  return list.sort((a, b) =>
-    f.sort === 'high' ? median(b) - median(a) : f.sort === 'low' ? median(a) - median(b) : a.role.name.localeCompare(b.role.name, 'en'));
+/** 合并掉的旧职业页 → 现在的地址；不需要跳转时返回 null */
+export function redirect(route: Route, aliases: Record<string, string>): string | null {
+  const to = (id: string) => (Object.hasOwn(aliases, id) ? aliases[id]! : id);
+  if (route.view === 'role' && to(route.id) !== route.id) return `#/role/${to(route.id)}`;
+  if (route.view === 'from' && to(route.from) !== route.from) return `#/from/${to(route.from)}`;
+  if (route.view === 'gap' && (to(route.from) !== route.from || to(route.to) !== route.to))
+    return to(route.from) === to(route.to) ? `#/from/${to(route.from)}` : `#/gap/${to(route.from)}/${to(route.to)}`;
+  return null;
 }
+
+/**
+ * 在中文名、英文名、官方别名、OSCA 码里找；按匹配位置排序（名称开头 > 名称中 > 别名），空查询返回空。
+ * 空格分开的多个词要全部命中。
+ */
+export function search(list: Occupation[], query: string): Occupation[] {
+  const terms = query.trim().toLowerCase().split(/\s+/).filter(Boolean);
+  if (!terms.length) return [];
+  const score = (o: Occupation) => {
+    const names = [o.zh.toLowerCase(), o.en.toLowerCase()];
+    const alts = (o.alt ?? []).map((a) => a.toLowerCase());
+    let total = 0;
+    for (const t of terms) {
+      if (names.some((n) => n.startsWith(t))) total += 0;
+      else if (names.some((n) => n.includes(t))) total += 1;
+      else if (alts.some((n) => n.includes(t))) total += 2;
+      else if (/^\d+$/.test(t) && o.code.startsWith(t)) total += 3;
+      else return null;
+    }
+    return total;
+  };
+  return list.flatMap((o) => { const s = score(o); return s === null ? [] : [{ o, s }]; })
+    .sort((a, b) => a.s - b.s || a.o.en.length - b.o.en.length || a.o.en.localeCompare(b.o.en, 'en')).map((x) => x.o);
+}
+
+export type Sort = 'name' | 'high' | 'low';
+export type Filter = { q: string; group: string; sort: Sort };
+
+export function filterList(index: Pick<Index, 'occupations'>, f: Filter): Occupation[] {
+  const base = f.q.trim() ? search(index.occupations, f.q) : [...index.occupations].sort((a, b) => a.en.localeCompare(b.en, 'en'));
+  const list = base.filter((o) => !f.group || o.code.startsWith(f.group));
+  // 没有薪资的排在最后
+  if (f.sort === 'high') list.sort((a, b) => (b.pay?.median ?? -1) - (a.pay?.median ?? -1));
+  if (f.sort === 'low') list.sort((a, b) => (a.pay?.median ?? Infinity) - (b.pay?.median ?? Infinity));
+  return list;
+}
+
+/** 次大类（两位码），按码排序，带职业数 */
+export function subMajors(index: Pick<Index, 'occupations' | 'groups'>): { code: string; name: string; count: number }[] {
+  return Object.keys(index.groups).filter((g) => g.length === 2).sort().map((code) => ({
+    code, name: index.groups[code]!.zh ?? index.groups[code]!.en, count: index.occupations.filter((o) => o.code.startsWith(code)).length,
+  }));
+}
+
+export const QUALITY_NOTE: Record<Quality, string> = {
+  exact: '',
+  shared: '合并口径：这个数字同时覆盖几个职业',
+  partial: '口径只部分对应，或来自不止一个旧职业码',
+  none: '没有可显示的薪资',
+};
 
 export type Config = { analyticsEndpoint: string; surveyUrl: string };
 const httpsUrl = (v: unknown) => (typeof v === 'string' && v.startsWith('https://') ? v : '');
@@ -52,13 +99,7 @@ export function track(cfg: Config, sessionId: string, type: EventType, send: (ur
   return true;
 }
 
-/** 岗位名形如 "Data Analyst（数据分析师）"：中文为主、英文为副 */
-export function roleNames(name: string): { zh: string; en: string } {
-  const m = /^(.*?)（(.+)）$/.exec(name);
-  return m ? { en: m[1]!, zh: m[2]! } : { zh: name, en: '' };
-}
-
-/** 本机保存的勾选与上次查看的岗位；只存在浏览器里，不上传 */
+/** 本机保存的勾选与上次查看的职业；只存在浏览器里，不上传 */
 export type Saved = { have: Record<string, string[]>; last?: { from: string; to: string } };
 export const STORE_KEY = 'cc.saved';
 export function parseSaved(raw: string | null): Saved {
@@ -69,4 +110,16 @@ export function parseSaved(raw: string | null): Saved {
     const { from, to } = o.last ?? {};
     return typeof from === 'string' && typeof to === 'string' ? { have, last: { from, to } } : { have };
   } catch { return { have: {} }; }
+}
+
+/** 旧职业页合并后，本机记录跟着搬：新页面已有记录则保留它，否则取旧记录的并集 */
+export function migrateSaved(saved: Saved, aliases: Record<string, string>): Saved {
+  const to = (id: string) => (Object.hasOwn(aliases, id) ? aliases[id]! : id);
+  if (![...Object.keys(saved.have), saved.last?.from ?? '', saved.last?.to ?? ''].some((id) => to(id) !== id)) return saved;
+  const have: Record<string, string[]> = {};
+  for (const [id, list] of Object.entries(saved.have)) if (to(id) === id) have[id] = list;
+  const own = new Set(Object.keys(have));
+  for (const [id, list] of Object.entries(saved.have)) if (to(id) !== id && !own.has(to(id))) have[to(id)] = [...new Set([...(have[to(id)] ?? []), ...list])];
+  const last = saved.last && { from: to(saved.last.from), to: to(saved.last.to) };
+  return last && last.from !== last.to ? { have, last } : { have };
 }

@@ -12,7 +12,8 @@
 | 漂移被拦 | 「漂移超阈值，未写入」+ 放行键 | 核对 ATO 原表；确认是真实变化就在 `data/curated/drift-waivers.yaml` 写 `key/year/reason`，推到 `main` 后手动跑 `data-watch` |
 | 网站拒绝访问 | curl 403 或返回错误页 | 不换身份、不绕过。浏览器下载后 `npm run data:fetch -- --from <id>=路径`，再 `npm run data:update`，看 diff 后提交 |
 | 原文件被官方撤下 | 404 | 从 Releases 取回：`gh release download raw-xxxxxxxx`（标签说明里有对应清单），再用 `--from` |
-| 新版 OSCA | issue「ABS 发布了新版本的 OSCA」 | 人工迁移：用官方对照表换码，保持页面 id 不变或在旧链接表加跳转；改 `data/sources.yaml` 的网址 |
+| 新版 OSCA | issue「ABS 发布了新版本的 OSCA」 | 人工迁移：用官方对照表换码，`data/curated/occupation-ids.json` 里沿用原 id；并掉的职业在 `aliases.json` 加跳转；补中文名；改 `data/sources.yaml` 的网址 |
+| 出现新职业码或新分类 | 闸门报「缺少中文名」 | 在 `data/authoring/zh-names.txt` 补一行 |
 | 闸门阻断 | `npm run data:build` 逐条列出问题 | 按提示修数据或映射；不要为了过而放宽闸门 |
 | 线上核验失败 | issue「main 检查、部署或线上核验失败」 | 先重跑失败的 job（CDN 缓存）；仍失败就回滚 |
 

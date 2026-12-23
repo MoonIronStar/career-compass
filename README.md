@@ -1,6 +1,6 @@
 # Career Compass
 
-澳洲 IT 与数据类 24 个职业：选现岗位，看能往哪走、差几项技能与薪资变化；差距清单可打勾，进度存本机；另可单独浏览薪资（ATO 2023–24）。每条技能带官方原文出处。纯静态站，无后端、无账号。
+澳洲 OSCA 全部 1,156 个职业：选现职业，比薪资（ATO 2023–24）、入行要求与官方任务；ICT 与数据类 21 个职业另给技能差距清单（可打勾，进度存本机，每条技能带官方原文）。纯静态站，无后端、无账号。
 
 线上：https://moonironstar.github.io/career-compass/
 
@@ -32,10 +32,10 @@ npm run data:update   # 下载 → OSCA → 薪资 → 岗位 → 闸门与打�
 | 命令 | 来源 → 产物 |
 |---|---|
 | `npm run data:fetch` | 登记的官方文件 → `var/cache`、`data/manifest.json` |
-| `npm run data:osca` | OSCA 描述表与对照表 → `data/source/osca.json`（并校验映射表） |
-| `npm run data:salaries` | ATO Table 14、15 → `data/salaries.json`（超漂移阈值则不写入） |
-| `npm run data:roles` | 人工映射 `data/authoring/abs-skill-map.yaml` + 原文 → `data/roles`、`data/skills` |
-| `npm run data:build` | 组装、过闸门 → `apps/web/public/data.json` |
+| `npm run data:osca` | OSCA 描述表与对照表 → `data/source/osca.json`（全部职业；给新职业分配页面 id） |
+| `npm run data:salaries` | ATO Table 14、15 → `data/salaries.json`（全部职业码，不取用的带原因；超漂移阈值则不写入） |
+| `npm run data:roles` | 人工整理的技能 `data/authoring/abs-skill-map.yaml` + 原文 → `data/roles`、`data/skills` |
+| `npm run data:build` | 组装、过闸门（含体积预算）→ `apps/web/public/data/` |
 
 - 平时不用手动跑：`data-watch` 每周检查来源，有新内容时开数据 PR 由所有者合并。出问题看 `docs/runbook.md`。
 - 输出是确定的：来源没变就没有 diff。
@@ -57,7 +57,7 @@ npm run data:update   # 下载 → OSCA → 薪资 → 岗位 → 闸门与打�
 站内「出处与说明」页和页脚已带署名、加工说明与免责声明，改版时不要去掉。
 
 ## 目录
-- `apps/web` React 静态前台；`packages/shared` 数据 schema、差距计算、区间拟合
+- `apps/web` React 静态前台；`packages/shared` 数据 schema、差距计算、分档规则、区间拟合
 - `pipeline` 数据流水线（下载、解析、派生、闸门）；`data` 来源登记与指纹、原文、映射、岗位与薪资
 - `tests` 数据校验与前台单元测试；`e2e` 端到端
 - `docs` 简报、决定记录、架构、交接

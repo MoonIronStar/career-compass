@@ -25,7 +25,7 @@ const units = (i: number, ...codes: string[]) => (r: Cell[]) => codes.some((c) =
 
 await write('ato-table15', 'ato-table15', [['Table 15A', 2, units(0, '2613 ', '1341 ')], ['Table 15B', 2, units(1, '2613 ', '1341 ')]]);
 await write('ato-table14', 'ato-table14', [['Table 14A', 2, units(0, '2613 ', '1341 ')]]);
-await write('osca-descriptions', 'osca-descriptions', [['Table 1', 5, (r) => ['111131', '111231', '273333'].includes(first(r))]]);
+await write('osca-descriptions', 'osca-descriptions', [['Table 1', 5, (r) => ['111131', '111231', '273333'].includes(first(r))], ['Table 2', 5, (r) => ['1', '11', '111', '1111', '27'].includes(first(r))]]);
 let keep = false;
 await write('osca-correspondence', 'osca-correspondence', [['Table 5', 5, (r) => {
   if (r[0] != null) keep = ['111111', '111212', '261313', '261111'].includes(first(r));
