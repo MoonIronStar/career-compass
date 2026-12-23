@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import { useState } from 'react';
 import type { Occupation } from '@cc/shared';
 import { computeGap, isTagged } from '@cc/shared/gap';
@@ -23,7 +24,14 @@ function Category({ name, list }: { name: string; list: Occupation[] }) {
   );
 }
 
-function Picker({ ctx }: { ctx: Ctx }) {
+function Featured({ compact, count, children }: { compact?: boolean; count: number; children: ReactNode }) {
+  return compact
+    ? <details className="category"><summary>有技能差距清单的职业<span className="meta">{count} 个</span></summary>{children}</details>
+    : <>{children}</>;
+}
+
+/** compact：回访首页只留搜索框，常用清单收起，不抢自己的进展 */
+function Picker({ ctx, compact }: { ctx: Ctx; compact?: boolean }) {
   const { index, filter, setFilter } = ctx;
   const q = filter.q.trim();
   const hits = search(index.occupations, q);
@@ -31,7 +39,7 @@ function Picker({ ctx }: { ctx: Ctx }) {
   const groups = [...new Set(featured.map((o) => o.code.slice(0, 3)))].sort();
   return (
     <>
-      <input type="search" className="search" placeholder="输入职业名，例如 测试、护士、analyst" aria-label="搜索职业" value={filter.q} onChange={(e) => setFilter({ ...filter, q: e.target.value })} />
+      <input type="search" className="search" placeholder="职业名，如 护士、analyst" aria-label="搜索职业" value={filter.q} onChange={(e) => setFilter({ ...filter, q: e.target.value })} />
       <p className="sr" role="status">{q ? (hits.length ? `找到 ${hits.length} 个职业` : '没有符合条件的职业') : ''}</p>
       {q ? (
         <>
@@ -41,16 +49,18 @@ function Picker({ ctx }: { ctx: Ctx }) {
         </>
       ) : (
         <>
-          <h3 className="featured">能看到技能差距清单的职业（{featured.length}）</h3>
-          <p className="meta">目前整理了 ICT 与数据类；其他职业可以比薪资、门槛和官方任务。</p>
-          <div className="categories">
-            {groups.map((g) => {
-              const list = featured.filter((o) => o.code.startsWith(g));
-              return featured.length > BROWSE_ALL
-                ? <Category key={g} name={groupName(index, g)} list={list} />
-                : <section key={g}><h4>{groupName(index, g)}</h4><Picks list={list} /></section>;
-            })}
-          </div>
+          <Featured compact={compact} count={featured.length}>
+            <h3 className="featured">能看到技能差距清单的职业（{featured.length}）</h3>
+            <p className="meta">目前整理了 ICT 与数据类；其他职业可以比薪资、门槛和官方任务。</p>
+            <div className="categories">
+              {groups.map((g) => {
+                const list = featured.filter((o) => o.code.startsWith(g));
+                return featured.length > BROWSE_ALL
+                  ? <Category key={g} name={groupName(index, g)} list={list} />
+                  : <section key={g}><h4>{groupName(index, g)}</h4><Picks list={list} /></section>;
+              })}
+            </div>
+          </Featured>
           <p><a className="button" href="#/browse">按职业类别浏览全部 →</a></p>
         </>
       )}
@@ -141,7 +151,7 @@ export function Home(ctx: Ctx) {
       </section>
       <section aria-labelledby="change-h">
         <h2 id="change-h">换一个现在的职业</h2>
-        <Picker ctx={ctx} />
+        <Picker ctx={ctx} compact />
       </section>
       <ClearSaved ctx={ctx} />
       <p><a href="#/salaries">只想看薪资 →</a></p>

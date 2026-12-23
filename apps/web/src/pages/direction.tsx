@@ -140,7 +140,7 @@ export function Gap({ from, to, ...ctx }: Props) {
       </div>
       <ul className="answers" aria-label="先看结论">
         <li><button type="button" onClick={() => jump('work')}><span className="meta">每天的事</span><b>{work}</b></button></li>
-        <li><button type="button" onClick={() => jump(comparable ? 'skills' : 'gate')}><span className="meta">{comparable ? '核心技能' : '技能等级'}</span><b>{comparable ? (core.length ? `${core.length} 项里有 ${coreHave} 项` : '暂无') : `第 ${to.level} 级${to.licensed ? '·执照' : ''}`}</b></button></li>
+        <li><button type="button" onClick={() => jump(comparable ? 'skills' : 'gate')}><span className="meta">{comparable ? '核心技能' : '技能等级'}</span><b>{comparable ? (core.length ? `${core.length} 项里有 ${coreHave} 项` : '暂无') : <>第 {to.level} 级{to.licensed && <> <span className="nowrap">需执照</span></>}</>}</b></button></li>
         <li><button type="button" onClick={() => jump('pay')}><span className="meta">中位数差</span><b className={delta == null ? '' : delta >= 0 ? 'pos' : 'neg'}>{delta == null ? '暂无' : fmtDelta(delta)}</b></button></li>
       </ul>
       {comparable && to.licensed && <p className="notice">目标职业<b>可能需要注册或执照</b>，补齐技能不等于能入行。<button type="button" className="quiet" onClick={() => jump('gate')}>看门槛</button></p>}

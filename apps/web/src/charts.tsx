@@ -15,7 +15,7 @@ export function PayChart({ rows }: { rows: PayRow[] }) {
   return (
     <figure className="paychart">
       <ul className="legend" aria-label="图例">
-        <li><i className="dot" aria-hidden="true" />本职业中位数</li>
+        <li><i className="dot" aria-hidden="true" />圆点：本职业中位数</li>
         {anyRange && <li><i className="bar" aria-hidden="true" />25–75 分位（职业组拟合）</li>}
       </ul>
       {rows.map(({ key, label, stat, tone, empty, note }) => (

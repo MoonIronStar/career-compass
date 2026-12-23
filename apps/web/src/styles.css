@@ -296,3 +296,4 @@ tbody tr:last-child > * { border-bottom: 0; }
   tbody th, thead td { width: 5.5rem; }
   th, td { padding: var(--s2); }
 }
+@media (min-width: 48rem) { .swipe { display: none; } }

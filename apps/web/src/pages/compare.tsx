@@ -48,6 +48,7 @@ export function Compare(ctx: Ctx) {
       <Title focus={focus}>方向比较</Title>
       {all.length < 2 && <p className="empty">收藏两个以上方向，就能并排比较。{all.length === 1 ? '现在只有 1 个。' : '现在还没有收藏。'}</p>}
       {all.length > MAX && <p className="meta">共收藏 {all.length} 个，这里比最近的 {MAX} 个。取消收藏可以换别的进来。</p>}
+      {shown.length > 2 && <p className="meta swipe">表格可以左右滑动。</p>}
       {shown.length > 0 && (
         <div className="table-wrap" role="region" aria-label="比较表，可左右滑动" tabIndex={0}>
           <table style={{ minWidth: `${7 + shown.length * 9}rem` }}>
