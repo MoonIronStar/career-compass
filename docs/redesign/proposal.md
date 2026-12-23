@@ -1,4 +1,4 @@
-# 改版方案（待所有者选定，未上线）
+# 改版方案（已选定「A 流程 + B 打勾保存」并上线，见 `docs/decisions.md`）
 
 可点击原型：`docs/redesign/prototype.html`（浏览器直接打开，顶部切换 A / B）。截图：同目录 `a*.png`、`b*.png`。数据全部来自现有 `data.json`。
 
