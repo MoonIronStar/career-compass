@@ -1,0 +1,52 @@
+# 来源登记：管线里唯一写网址、年份、许可的地方。
+# 换 ATO 年度：改 atoYear 与两个 ATO 网址，再 npm run data:update。
+atoYear: "2023-24"
+sources:
+  ato-table14:
+    file: ato-table14.xlsx
+    url: https://data.gov.au/data/dataset/faea4485-f407-457d-97f8-3f0822ccd654/resource/3d033f17-e536-4d6f-b6ec-ce40709928d1/download/ts24individual14occupationsextaxableincomerange.xlsx
+    maxBytes: 80000000
+    staleAfterDays: 500
+    attribution: ato
+  ato-table15:
+    file: ato-table15.xlsx
+    url: https://data.gov.au/data/dataset/faea4485-f407-457d-97f8-3f0822ccd654/resource/3286e287-ee87-4be4-87b2-56c5c6602009/download/ts24individual15occupationsex.xlsx
+    maxBytes: 20000000
+    staleAfterDays: 500
+    attribution: ato
+  osca-descriptions:
+    file: osca-descriptions.xlsx
+    url: https://www.abs.gov.au/statistics/classifications/osca-occupation-standard-classification-australia/2024-version-1-0/data-downloads/OSCA%20Category%20Descriptions.xlsx
+    maxBytes: 20000000
+    staleAfterDays: 1100
+    attribution: osca
+  osca-correspondence:
+    file: osca-correspondence.xlsx
+    url: https://www.abs.gov.au/statistics/classifications/osca-occupation-standard-classification-australia/2024-version-1-0/data-downloads/OSCA%20correspondence%20tables%20v2.xlsx
+    maxBytes: 20000000
+    staleAfterDays: 1100
+    attribution: osca
+# 冻结来源：ANZSCO 已停止维护，不再抓网页；快照入库，指纹不符即失败。
+frozen:
+  abs-anzsco:
+    path: data/source/abs-anzsco.json
+    attribution: anzsco
+attributions:
+  ato:
+    name: ATO Taxation statistics {atoYear}
+    licence: CC BY 2.5 AU
+    licenceUrl: https://creativecommons.org/licenses/by/2.5/au/
+    url: https://data.gov.au/data/dataset/taxation-statistics-2023-24
+    text: © Commonwealth of Australia（Australian Taxation Office）。本站取用并加工了 Table 14、Table 15；区间为本站拟合，不是 ATO 发布的数字。
+  osca:
+    name: ABS OSCA 2024 Version 1.0
+    licence: CC BY 4.0
+    licenceUrl: https://creativecommons.org/licenses/by/4.0/
+    url: https://www.abs.gov.au/statistics/classifications/osca-occupation-standard-classification-australia/2024-version-1-0
+    text: 来源：Australian Bureau of Statistics。引用职业 main tasks 原文与官方对照表；技能名称与归并为本站整理。
+  anzsco:
+    name: ABS ANZSCO 2022
+    licence: CC BY 4.0
+    licenceUrl: https://creativecommons.org/licenses/by/4.0/
+    url: https://www.abs.gov.au/statistics/classifications/anzsco-australian-and-new-zealand-standard-classification-occupations/2022
+    text: 来源：Australian Bureau of Statistics。引用职业描述与单元组任务原文；技能名称与归并为本站整理。

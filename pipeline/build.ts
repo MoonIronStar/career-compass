@@ -1,0 +1,13 @@
+// 组装 → 闸门 → apps/web/public/data.json。用法：npm run data:build
+import { DatasetSchema } from '@cc/shared';
+import { writeIfChanged } from './lib/io.js';
+import { assemble } from './assemble.js';
+import { runGates, staleWarnings } from './validate/gates.js';
+
+const input = assemble();
+const issues = runGates(input);
+if (issues.length) { console.error(issues.join('\n')); process.exit(1); }
+for (const w of staleWarnings(input.registry, input.manifest, new Date())) console.warn(`提示：${w}`);
+const ds = DatasetSchema.parse(input.dataset);
+writeIfChanged('apps/web/public/data.json', JSON.stringify(ds));
+console.log(`数据校验通过：${ds.skills.length} 技能，${ds.roles.length} 岗位，${ds.salaries.length} 条薪资 → apps/web/public/data.json`);

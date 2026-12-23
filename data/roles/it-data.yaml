@@ -1,4 +1,4 @@
-# 由 scripts/gen-abs-roles.ts 从 data/authoring/abs-skill-map.yaml 生成，勿手改。
+# 由 pipeline/roles.ts 从 data/authoring/abs-skill-map.yaml 生成，勿手改。
 - id: ict-project-manager
   name: ICT Project Manager（ICT 项目经理）
   industry: 业务与产品
@@ -24,14 +24,14 @@
           quote: Manages the entire lifecycle of ICT projects, including initiation,
             planning, execution, monitoring and closure
           partial: false
-          retrievedAt: 2026-12-22
+          retrievedAt: 2026-12-23
         - kind: osca-task
           ref: "113232"
           url: https://www.abs.gov.au/statistics/classifications/osca-occupation-standard-classification-australia/2024-version-1-0/browse-classification/1/11/113/1132/113232
           quote: Creates detailed project plans to outline deliverables, timelines,
             resource allocation and budgeting specific to ICT projects
           partial: false
-          retrievedAt: 2026-12-22
+          retrievedAt: 2026-12-23
         - kind: anzsco-description
           ref: "135112"
           url: https://www.abs.gov.au/statistics/classifications/anzsco-australian-and-new-zealand-standard-classification-occupations/2022/browse-classification/1/13/135/1351
@@ -47,7 +47,7 @@
           quote: Manages the selection, implementation and integration of new technology
             solutions into ICT projects
           partial: false
-          retrievedAt: 2026-12-22
+          retrievedAt: 2026-12-23
     - skillId: resource-scheduling
       importance: core
       sources:
@@ -57,7 +57,7 @@
           quote: Creates detailed project plans to outline deliverables, timelines,
             resource allocation and budgeting specific to ICT projects
           partial: false
-          retrievedAt: 2026-12-22
+          retrievedAt: 2026-12-23
         - kind: anzsco-description
           ref: "135112"
           url: https://www.abs.gov.au/statistics/classifications/anzsco-australian-and-new-zealand-standard-classification-occupations/2022/browse-classification/1/13/135/1351
@@ -72,7 +72,7 @@
           quote: Identifies, analyses and manages risks associated with ICT projects to
             ensure smooth execution and delivery
           partial: false
-          retrievedAt: 2026-12-22
+          retrievedAt: 2026-12-23
     - skillId: quality-assurance
       importance: core
       sources:
@@ -82,7 +82,7 @@
           quote: Implements and maintains quality assurance processes to ensure that ICT
             projects meet specified standards and requirements
           partial: false
-          retrievedAt: 2026-12-22
+          retrievedAt: 2026-12-23
     - skillId: team-management
       importance: core
       sources:
@@ -92,7 +92,7 @@
           quote: Manages multidisciplinary teams of various ICT professionals to ensure
             efficient project execution
           partial: false
-          retrievedAt: 2026-12-22
+          retrievedAt: 2026-12-23
     - skillId: requirements-elicitation
       importance: plus
       sources:
@@ -142,7 +142,7 @@
           url: https://www.abs.gov.au/statistics/classifications/osca-occupation-standard-classification-australia/2024-version-1-0/browse-classification/2/22/223/2232/223231
           quote: Sets up processes to securely collect, store, process and validate data
           partial: false
-          retrievedAt: 2026-12-22
+          retrievedAt: 2026-12-23
     - skillId: source-reliability
       importance: core
       sources:
@@ -151,7 +151,7 @@
           url: https://www.abs.gov.au/statistics/classifications/osca-occupation-standard-classification-australia/2024-version-1-0/browse-classification/2/22/223/2232/223231
           quote: Evaluates the accuracy and reliability of data
           partial: false
-          retrievedAt: 2026-12-22
+          retrievedAt: 2026-12-23
         - kind: anzsco-unit-task
           ref: "2241"
           url: https://www.abs.gov.au/statistics/classifications/anzsco-australian-and-new-zealand-standard-classification-occupations/2022/browse-classification/2/22/224/2241
@@ -168,7 +168,7 @@
             and infer trends and patterns, solve problems and answer
             data-related queries
           partial: false
-          retrievedAt: 2026-12-22
+          retrievedAt: 2026-12-23
         - kind: anzsco-description
           ref: "224114"
           url: https://www.abs.gov.au/statistics/classifications/anzsco-australian-and-new-zealand-standard-classification-occupations/2022/browse-classification/2/22/224/2241
@@ -188,7 +188,7 @@
           quote: Applies data analytics and visualisation techniques to gain business
             insights
           partial: false
-          retrievedAt: 2026-12-22
+          retrievedAt: 2026-12-23
         - kind: anzsco-description
           ref: "224114"
           url: https://www.abs.gov.au/statistics/classifications/anzsco-australian-and-new-zealand-standard-classification-occupations/2022/browse-classification/2/22/224/2241
@@ -203,7 +203,7 @@
           quote: Prepares presentations and/or writes reports to communicate findings and
             support strategic decision-making
           partial: false
-          retrievedAt: 2026-12-22
+          retrievedAt: 2026-12-23
         - kind: anzsco-description
           ref: "224114"
           url: https://www.abs.gov.au/statistics/classifications/anzsco-australian-and-new-zealand-standard-classification-occupations/2022/browse-classification/2/22/224/2241
@@ -219,7 +219,7 @@
             used ethically and in compliance with data governance standards and
             strategies
           partial: false
-          retrievedAt: 2026-12-22
+          retrievedAt: 2026-12-23
     - skillId: data-cleaning
       importance: core
       sources:
@@ -237,7 +237,7 @@
           quote: May write custom scripts and code in programming language to conduct
             analytical tasks
           partial: false
-          retrievedAt: 2026-12-22
+          retrievedAt: 2026-12-23
     - skillId: data-collection-design
       importance: plus
       sources:
@@ -289,7 +289,7 @@
           quote: Prepares data for analysis, cleans data, and recognises and overcomes
             data anomalies
           partial: false
-          retrievedAt: 2026-12-22
+          retrievedAt: 2026-12-23
     - skillId: analytical-techniques
       importance: core
       sources:
@@ -299,7 +299,7 @@
           quote: Applies analytics techniques that incorporate mathematical, statistical,
             programming and database skills
           partial: false
-          retrievedAt: 2026-12-22
+          retrievedAt: 2026-12-23
         - kind: anzsco-description
           ref: "224115"
           url: https://www.abs.gov.au/statistics/classifications/anzsco-australian-and-new-zealand-standard-classification-occupations/2022/browse-classification/2/22/224/2241
@@ -314,7 +314,7 @@
           quote: Applies analytics techniques that incorporate mathematical, statistical,
             programming and database skills
           partial: false
-          retrievedAt: 2026-12-22
+          retrievedAt: 2026-12-23
     - skillId: machine-learning
       importance: core
       sources:
@@ -324,7 +324,7 @@
           quote: Builds and deploys machine learning and artificial intelligence
             frameworks
           partial: false
-          retrievedAt: 2026-12-22
+          retrievedAt: 2026-12-23
         - kind: anzsco-description
           ref: "224115"
           url: https://www.abs.gov.au/statistics/classifications/anzsco-australian-and-new-zealand-standard-classification-occupations/2022/browse-classification/2/22/224/2241
@@ -344,7 +344,7 @@
           quote: Applies models to data, and evaluates and adjusts models to discover
             trends and extract insights
           partial: false
-          retrievedAt: 2026-12-22
+          retrievedAt: 2026-12-23
     - skillId: results-communication
       importance: core
       sources:
@@ -354,7 +354,7 @@
           quote: Presents data-driven findings and outcomes to key decision-makers and
             stakeholders
           partial: false
-          retrievedAt: 2026-12-22
+          retrievedAt: 2026-12-23
     - skillId: decision-support
       importance: core
       sources:
@@ -364,7 +364,7 @@
           quote: Provides strategic input and innovation to organisational data science
             initiatives
           partial: false
-          retrievedAt: 2026-12-22
+          retrievedAt: 2026-12-23
         - kind: anzsco-description
           ref: "224115"
           url: https://www.abs.gov.au/statistics/classifications/anzsco-australian-and-new-zealand-standard-classification-occupations/2022/browse-classification/2/22/224/2241
@@ -438,7 +438,7 @@
           url: https://www.abs.gov.au/statistics/classifications/osca-occupation-standard-classification-australia/2024-version-1-0/browse-classification/2/22/223/2231/223133
           quote: Evaluates, processes, analyses and interprets data
           partial: false
-          retrievedAt: 2026-12-22
+          retrievedAt: 2026-12-23
         - kind: anzsco-unit-task
           ref: "2241"
           url: https://www.abs.gov.au/statistics/classifications/anzsco-australian-and-new-zealand-standard-classification-occupations/2022/browse-classification/2/22/224/2241
@@ -452,7 +452,7 @@
           url: https://www.abs.gov.au/statistics/classifications/osca-occupation-standard-classification-australia/2024-version-1-0/browse-classification/2/22/223/2231/223133
           quote: Produces relevant statistics to describe and infer trends and patterns
           partial: false
-          retrievedAt: 2026-12-22
+          retrievedAt: 2026-12-23
         - kind: anzsco-description
           ref: "224116"
           url: https://www.abs.gov.au/statistics/classifications/anzsco-australian-and-new-zealand-standard-classification-occupations/2022/browse-classification/2/22/224/2241
@@ -467,7 +467,7 @@
           quote: Applies models to experimental observations, and adjusts and recasts the
             models
           partial: false
-          retrievedAt: 2026-12-22
+          retrievedAt: 2026-12-23
     - skillId: source-reliability
       importance: core
       sources:
@@ -476,7 +476,7 @@
           url: https://www.abs.gov.au/statistics/classifications/osca-occupation-standard-classification-australia/2024-version-1-0/browse-classification/2/22/223/2231/223133
           quote: Evaluates and describes the reliability and utility of source information
           partial: false
-          retrievedAt: 2026-12-22
+          retrievedAt: 2026-12-23
         - kind: anzsco-unit-task
           ref: "2241"
           url: https://www.abs.gov.au/statistics/classifications/anzsco-australian-and-new-zealand-standard-classification-occupations/2022/browse-classification/2/22/224/2241
@@ -492,7 +492,7 @@
           quote: Liaises with management and clients to determine the area to be surveyed
             or examined
           partial: false
-          retrievedAt: 2026-12-22
+          retrievedAt: 2026-12-23
     - skillId: data-collection-design
       importance: core
       sources:
@@ -502,7 +502,7 @@
           quote: Plans and organises surveys and other statistical collections, and
             designs questionnaires
           partial: false
-          retrievedAt: 2026-12-22
+          retrievedAt: 2026-12-23
         - kind: anzsco-description
           ref: "224116"
           url: https://www.abs.gov.au/statistics/classifications/anzsco-australian-and-new-zealand-standard-classification-occupations/2022/browse-classification/2/22/224/2241
@@ -522,7 +522,7 @@
           url: https://www.abs.gov.au/statistics/classifications/osca-occupation-standard-classification-australia/2024-version-1-0/browse-classification/2/22/223/2231/223133
           quote: Reports significant differences in relationships among sources of data
           partial: false
-          retrievedAt: 2026-12-22
+          retrievedAt: 2026-12-23
         - kind: anzsco-description
           ref: "224116"
           url: https://www.abs.gov.au/statistics/classifications/anzsco-australian-and-new-zealand-standard-classification-occupations/2022/browse-classification/2/22/224/2241
@@ -538,7 +538,7 @@
           quote: Uses numerical analysis methods to develop algorithms and perform
             computations
           partial: false
-          retrievedAt: 2026-12-22
+          retrievedAt: 2026-12-23
     - skillId: data-mining
       importance: plus
       sources:
@@ -579,7 +579,7 @@
           quote: Gathers requirements from stakeholders to define business, technical and
             functional needs and specifications of a project
           partial: false
-          retrievedAt: 2026-12-22
+          retrievedAt: 2026-12-23
         - kind: anzsco-description
           ref: "261111"
           url: https://www.abs.gov.au/statistics/classifications/anzsco-australian-and-new-zealand-standard-classification-occupations/2022/browse-classification/2/26/261/2611
@@ -600,7 +600,7 @@
           quote: Gathers requirements from stakeholders to define business, technical and
             functional needs and specifications of a project
           partial: false
-          retrievedAt: 2026-12-22
+          retrievedAt: 2026-12-23
         - kind: anzsco-description
           ref: "261111"
           url: https://www.abs.gov.au/statistics/classifications/anzsco-australian-and-new-zealand-standard-classification-occupations/2022/browse-classification/2/26/261/2611
@@ -615,7 +615,7 @@
           quote: Analyses and interprets data to understand trends to inform ICT systems
             decisions
           partial: false
-          retrievedAt: 2026-12-22
+          retrievedAt: 2026-12-23
     - skillId: system-modelling
       importance: core
       sources:
@@ -625,7 +625,7 @@
           quote: Maps business processes and systems using techniques such as business
             process modelling
           partial: false
-          retrievedAt: 2026-12-22
+          retrievedAt: 2026-12-23
         - kind: anzsco-unit-task
           ref: "2611"
           url: https://www.abs.gov.au/statistics/classifications/anzsco-australian-and-new-zealand-standard-classification-occupations/2022/browse-classification/2/26/261/2611
@@ -641,7 +641,7 @@
           quote: Maps business processes and systems using techniques such as business
             process modelling
           partial: false
-          retrievedAt: 2026-12-22
+          retrievedAt: 2026-12-23
         - kind: anzsco-unit-task
           ref: "2611"
           url: https://www.abs.gov.au/statistics/classifications/anzsco-australian-and-new-zealand-standard-classification-occupations/2022/browse-classification/2/26/261/2611
@@ -657,7 +657,7 @@
           quote: Evaluates risks associated with ICT initiatives and recommends
             mitigations
           partial: false
-          retrievedAt: 2026-12-22
+          retrievedAt: 2026-12-23
     - skillId: functional-specs
       importance: core
       sources:
@@ -667,7 +667,7 @@
           quote: Creates functional and technical specifications, use cases and workflow
             diagrams to communicate requirements
           partial: false
-          retrievedAt: 2026-12-22
+          retrievedAt: 2026-12-23
         - kind: anzsco-unit-task
           ref: "2611"
           url: https://www.abs.gov.au/statistics/classifications/anzsco-australian-and-new-zealand-standard-classification-occupations/2022/browse-classification/2/26/261/2611
@@ -682,7 +682,7 @@
           quote: Develops and implements training programs for users, and provides support
             to ensure effective use of ICT systems
           partial: false
-          retrievedAt: 2026-12-22
+          retrievedAt: 2026-12-23
         - kind: anzsco-unit-task
           ref: "2611"
           url: https://www.abs.gov.au/statistics/classifications/anzsco-australian-and-new-zealand-standard-classification-occupations/2022/browse-classification/2/26/261/2611
@@ -740,7 +740,7 @@
           quote: Analyses existing business processes and systems to identify issues,
             errors and areas for improvement
           partial: false
-          retrievedAt: 2026-12-22
+          retrievedAt: 2026-12-23
         - kind: anzsco-description
           ref: "261112"
           url: https://www.abs.gov.au/statistics/classifications/anzsco-australian-and-new-zealand-standard-classification-occupations/2022/browse-classification/2/26/261/2611
@@ -760,7 +760,7 @@
           url: https://www.abs.gov.au/statistics/classifications/osca-occupation-standard-classification-australia/2024-version-1-0/browse-classification/2/27/273/2732/273234
           quote: Collaborates with stakeholders to determine system requirements
           partial: false
-          retrievedAt: 2026-12-22
+          retrievedAt: 2026-12-23
         - kind: anzsco-unit-task
           ref: "2611"
           url: https://www.abs.gov.au/statistics/classifications/anzsco-australian-and-new-zealand-standard-classification-occupations/2022/browse-classification/2/26/261/2611
@@ -774,7 +774,7 @@
           url: https://www.abs.gov.au/statistics/classifications/osca-occupation-standard-classification-australia/2024-version-1-0/browse-classification/2/27/273/2732/273234
           quote: Collaborates with stakeholders to determine system requirements
           partial: false
-          retrievedAt: 2026-12-22
+          retrievedAt: 2026-12-23
     - skillId: system-improvement-proposals
       importance: core
       sources:
@@ -784,7 +784,7 @@
           quote: Creates functional solutions and system test plans to meet quality
             expectations
           partial: false
-          retrievedAt: 2026-12-22
+          retrievedAt: 2026-12-23
         - kind: anzsco-description
           ref: "261112"
           url: https://www.abs.gov.au/statistics/classifications/anzsco-australian-and-new-zealand-standard-classification-occupations/2022/browse-classification/2/26/261/2611
@@ -800,7 +800,7 @@
           quote: Creates functional solutions and system test plans to meet quality
             expectations
           partial: false
-          retrievedAt: 2026-12-22
+          retrievedAt: 2026-12-23
         - kind: anzsco-unit-task
           ref: "2611"
           url: https://www.abs.gov.au/statistics/classifications/anzsco-australian-and-new-zealand-standard-classification-occupations/2022/browse-classification/2/26/261/2611
@@ -814,7 +814,7 @@
           url: https://www.abs.gov.au/statistics/classifications/osca-occupation-standard-classification-australia/2024-version-1-0/browse-classification/2/27/273/2732/273234
           quote: Develops functional specifications for use by system developers
           partial: false
-          retrievedAt: 2026-12-22
+          retrievedAt: 2026-12-23
         - kind: anzsco-unit-task
           ref: "2611"
           url: https://www.abs.gov.au/statistics/classifications/anzsco-australian-and-new-zealand-standard-classification-occupations/2022/browse-classification/2/26/261/2611
@@ -828,7 +828,7 @@
           url: https://www.abs.gov.au/statistics/classifications/osca-occupation-standard-classification-australia/2024-version-1-0/browse-classification/2/27/273/2732/273234
           quote: Tests and troubleshoots system changes
           partial: false
-          retrievedAt: 2026-12-22
+          retrievedAt: 2026-12-23
     - skillId: system-modelling
       importance: plus
       sources:
@@ -891,14 +891,14 @@
           quote: Conducts user requirement analysis and creates user flows, journey maps,
             personas, scenarios and task analysis to inform design decisions
           partial: false
-          retrievedAt: 2026-12-22
+          retrievedAt: 2026-12-23
         - kind: osca-task
           ref: "242132"
           url: https://www.abs.gov.au/statistics/classifications/osca-occupation-standard-classification-australia/2024-version-1-0/browse-classification/2/24/242/2421/242132
           quote: Conducts discovery activities and workshops to gain quantitative and
             qualitative insights to improve apps and websites
           partial: false
-          retrievedAt: 2026-12-22
+          retrievedAt: 2026-12-23
         - kind: anzsco-description
           ref: "261113"
           url: https://www.abs.gov.au/statistics/classifications/anzsco-australian-and-new-zealand-standard-classification-occupations/2022/browse-classification/2/26/261/2611
@@ -913,7 +913,7 @@
           quote: Conducts user requirement analysis and creates user flows, journey maps,
             personas, scenarios and task analysis to inform design decisions
           partial: false
-          retrievedAt: 2026-12-22
+          retrievedAt: 2026-12-23
         - kind: anzsco-unit-task
           ref: "2611"
           url: https://www.abs.gov.au/statistics/classifications/anzsco-australian-and-new-zealand-standard-classification-occupations/2022/browse-classification/2/26/261/2611
@@ -928,7 +928,7 @@
           quote: Creates new designs, including wireframes, prototypes and visual designs,
             for app and web user interfaces
           partial: false
-          retrievedAt: 2026-12-22
+          retrievedAt: 2026-12-23
     - skillId: ux-design
       importance: core
       sources:
@@ -938,7 +938,7 @@
           quote: Plans, estimates and executes discovery and design processes using
             customer-centred design principles and usability testing methods
           partial: false
-          retrievedAt: 2026-12-22
+          retrievedAt: 2026-12-23
         - kind: anzsco-description
           ref: "261113"
           url: https://www.abs.gov.au/statistics/classifications/anzsco-australian-and-new-zealand-standard-classification-occupations/2022/browse-classification/2/26/261/2611
@@ -953,13 +953,13 @@
           quote: Plans, estimates and executes discovery and design processes using
             customer-centred design principles and usability testing methods
           partial: false
-          retrievedAt: 2026-12-22
+          retrievedAt: 2026-12-23
         - kind: osca-task
           ref: "242132"
           url: https://www.abs.gov.au/statistics/classifications/osca-occupation-standard-classification-australia/2024-version-1-0/browse-classification/2/24/242/2421/242132
           quote: Tests and rapidly translates research findings into design solutions
           partial: false
-          retrievedAt: 2026-12-22
+          retrievedAt: 2026-12-23
         - kind: anzsco-description
           ref: "261113"
           url: https://www.abs.gov.au/statistics/classifications/anzsco-australian-and-new-zealand-standard-classification-occupations/2022/browse-classification/2/26/261/2611
@@ -974,7 +974,7 @@
           quote: Aligns business goals and customer needs into digital strategies and
             designs
           partial: false
-          retrievedAt: 2026-12-22
+          retrievedAt: 2026-12-23
     - skillId: accessibility
       importance: core
       sources:
@@ -984,7 +984,7 @@
           quote: Ensures that designs adhere to relevant guidelines or standards for
             accessibility
           partial: false
-          retrievedAt: 2026-12-22
+          retrievedAt: 2026-12-23
     - skillId: user-training-docs
       importance: plus
       sources:
@@ -1031,7 +1031,7 @@
             for use in various media contexts such as advertising campaigns,
             educational presentations and social media material
           partial: true
-          retrievedAt: 2026-12-22
+          retrievedAt: 2026-12-23
         - kind: osca-task
           ref: "242131"
           url: https://www.abs.gov.au/statistics/classifications/osca-occupation-standard-classification-australia/2024-version-1-0/browse-classification/2/24/242/2421/242131
@@ -1039,7 +1039,7 @@
             pictures, video and sound to produce content for an intended
             audience and purpose
           partial: true
-          retrievedAt: 2026-12-22
+          retrievedAt: 2026-12-23
         - kind: anzsco-description
           ref: "261211"
           url: https://www.abs.gov.au/statistics/classifications/anzsco-australian-and-new-zealand-standard-classification-occupations/2022/browse-classification/2/26/261/2612
@@ -1061,7 +1061,7 @@
           quote: Develops multimedia prototypes, mock-ups and storyboards that incorporate
             voice, images and text
           partial: true
-          retrievedAt: 2026-12-22
+          retrievedAt: 2026-12-23
     - skillId: multimedia-tooling
       importance: core
       sources:
@@ -1071,7 +1071,7 @@
           quote: Researches and selects appropriate software, tools and technologies for
             multimedia production
           partial: true
-          retrievedAt: 2026-12-22
+          retrievedAt: 2026-12-23
     - skillId: web-development
       importance: plus
       sources:
@@ -1109,7 +1109,7 @@
           quote: Designs, develops and maintains websites using various programming
             languages
           partial: true
-          retrievedAt: 2026-12-22
+          retrievedAt: 2026-12-23
         - kind: anzsco-description
           ref: "261212"
           url: https://www.abs.gov.au/statistics/classifications/anzsco-australian-and-new-zealand-standard-classification-occupations/2022/browse-classification/2/26/261/2612
@@ -1131,7 +1131,7 @@
           quote: Collaborates with other ICT Professionals to plan and produce websites
             that meet user needs and requirements
           partial: true
-          retrievedAt: 2026-12-22
+          retrievedAt: 2026-12-23
         - kind: anzsco-description
           ref: "261212"
           url: https://www.abs.gov.au/statistics/classifications/anzsco-australian-and-new-zealand-standard-classification-occupations/2022/browse-classification/2/26/261/2612
@@ -1147,14 +1147,14 @@
           quote: Builds responsive and accessible websites that comply with web
             accessibility guidelines
           partial: true
-          retrievedAt: 2026-12-22
+          retrievedAt: 2026-12-23
         - kind: osca-task
           ref: "273132"
           url: https://www.abs.gov.au/statistics/classifications/osca-occupation-standard-classification-australia/2024-version-1-0/browse-classification/2/27/273/2731/273132
           quote: Designs and develops web applications such as online forms and e-commerce
             platforms, that provide value to users
           partial: true
-          retrievedAt: 2026-12-22
+          retrievedAt: 2026-12-23
     - skillId: accessibility
       importance: core
       sources:
@@ -1164,7 +1164,7 @@
           quote: Builds responsive and accessible websites that comply with web
             accessibility guidelines
           partial: true
-          retrievedAt: 2026-12-22
+          retrievedAt: 2026-12-23
     - skillId: cms
       importance: core
       sources:
@@ -1173,13 +1173,13 @@
           url: https://www.abs.gov.au/statistics/classifications/osca-occupation-standard-classification-australia/2024-version-1-0/browse-classification/2/27/273/2731/273132
           quote: Uses content management systems to manage website content and data
           partial: true
-          retrievedAt: 2026-12-22
+          retrievedAt: 2026-12-23
         - kind: osca-task
           ref: "273132"
           url: https://www.abs.gov.au/statistics/classifications/osca-occupation-standard-classification-australia/2024-version-1-0/browse-classification/2/27/273/2731/273132
           quote: Creates and updates website content such as text, images and multimedia
           partial: true
-          retrievedAt: 2026-12-22
+          retrievedAt: 2026-12-23
     - skillId: web-performance
       importance: core
       sources:
@@ -1189,7 +1189,7 @@
           quote: Ensures websites are optimised for performance, security and
             compatibility with different devices and browsers
           partial: true
-          retrievedAt: 2026-12-22
+          retrievedAt: 2026-12-23
     - skillId: debugging-testing
       importance: core
       sources:
@@ -1200,7 +1200,7 @@
             properly structured, and is compatible with different platforms and
             operating systems
           partial: true
-          retrievedAt: 2026-12-22
+          retrievedAt: 2026-12-23
     - skillId: web-tech-stack
       importance: core
       sources:
@@ -1210,7 +1210,7 @@
           quote: Creates and manages databases to support the functionality of web
             applications and websites
           partial: true
-          retrievedAt: 2026-12-22
+          retrievedAt: 2026-12-23
         - kind: anzsco-description
           ref: "261212"
           url: https://www.abs.gov.au/statistics/classifications/anzsco-australian-and-new-zealand-standard-classification-occupations/2022/browse-classification/2/26/261/2612
@@ -1454,7 +1454,7 @@
           quote: Designs and implements software architectures to solve complex technical
             issues in alignment with specified requirements
           partial: true
-          retrievedAt: 2026-12-22
+          retrievedAt: 2026-12-23
     - skillId: programming
       importance: core
       sources:
@@ -1464,7 +1464,7 @@
           quote: Writes, tests and debugs code to ensure functionality, efficiency and
             adherence to quality accredited standards
           partial: true
-          retrievedAt: 2026-12-22
+          retrievedAt: 2026-12-23
         - kind: anzsco-description
           ref: "261313"
           url: https://www.abs.gov.au/statistics/classifications/anzsco-australian-and-new-zealand-standard-classification-occupations/2022/browse-classification/2/26/261/2613
@@ -1486,7 +1486,7 @@
           quote: Writes, tests and debugs code to ensure functionality, efficiency and
             adherence to quality accredited standards
           partial: true
-          retrievedAt: 2026-12-22
+          retrievedAt: 2026-12-23
         - kind: anzsco-unit-task
           ref: "2613"
           url: https://www.abs.gov.au/statistics/classifications/anzsco-australian-and-new-zealand-standard-classification-occupations/2022/browse-classification/2/26/261/2613
@@ -1502,7 +1502,7 @@
           quote: Performs code reviews and optimises algorithms to ensure software
             quality, maintainability and adherence to best practices
           partial: true
-          retrievedAt: 2026-12-22
+          retrievedAt: 2026-12-23
     - skillId: software-process
       importance: core
       sources:
@@ -1511,7 +1511,7 @@
           url: https://www.abs.gov.au/statistics/classifications/osca-occupation-standard-classification-australia/2024-version-1-0/browse-classification/2/27/273/2733/273333
           quote: Implements and manages software development processes and tools
           partial: true
-          retrievedAt: 2026-12-22
+          retrievedAt: 2026-12-23
     - skillId: risk-management
       importance: core
       sources:
@@ -1521,7 +1521,7 @@
           quote: Identifies, assesses and mitigates potential risks throughout software
             development
           partial: true
-          retrievedAt: 2026-12-22
+          retrievedAt: 2026-12-23
     - skillId: cross-team-collaboration
       importance: core
       sources:
@@ -1531,7 +1531,7 @@
           quote: Collaborates with cross-functional teams to integrate software solutions
             within broader system infrastructures
           partial: true
-          retrievedAt: 2026-12-22
+          retrievedAt: 2026-12-23
     - skillId: system-integration
       importance: core
       sources:
@@ -1541,7 +1541,7 @@
           quote: Collaborates with cross-functional teams to integrate software solutions
             within broader system infrastructures
           partial: true
-          retrievedAt: 2026-12-22
+          retrievedAt: 2026-12-23
     - skillId: technical-documentation
       importance: core
       sources:
@@ -1551,7 +1551,7 @@
           quote: Documents software designs, workflows and user manuals to guide
             stakeholders and end-users
           partial: true
-          retrievedAt: 2026-12-22
+          retrievedAt: 2026-12-23
         - kind: anzsco-unit-task
           ref: "2613"
           url: https://www.abs.gov.au/statistics/classifications/anzsco-australian-and-new-zealand-standard-classification-occupations/2022/browse-classification/2/26/261/2613
@@ -1635,7 +1635,7 @@
           quote: Tests, identifies and diagnoses functionality errors and faults in
             software and/or systems
           partial: true
-          retrievedAt: 2026-12-22
+          retrievedAt: 2026-12-23
         - kind: anzsco-unit-task
           ref: "2613"
           url: https://www.abs.gov.au/statistics/classifications/anzsco-australian-and-new-zealand-standard-classification-occupations/2022/browse-classification/2/26/261/2613
@@ -1650,7 +1650,7 @@
           url: https://www.abs.gov.au/statistics/classifications/osca-occupation-standard-classification-australia/2024-version-1-0/browse-classification/2/27/272/2722/272233
           quote: Defines user acceptance scenarios based on business requirements
           partial: true
-          retrievedAt: 2026-12-22
+          retrievedAt: 2026-12-23
     - skillId: test-planning-scripts
       importance: core
       sources:
@@ -1660,14 +1660,14 @@
           quote: Develops test plans outlining strategy, scope, resources and timelines
             for testing software and/or systems
           partial: true
-          retrievedAt: 2026-12-22
+          retrievedAt: 2026-12-23
         - kind: osca-task
           ref: "272233"
           url: https://www.abs.gov.au/statistics/classifications/osca-occupation-standard-classification-australia/2024-version-1-0/browse-classification/2/27/272/2722/272233
           quote: Develops test cases describing the input, execution conditions and
             expected output of systems to examine functionality
           partial: true
-          retrievedAt: 2026-12-22
+          retrievedAt: 2026-12-23
         - kind: anzsco-description
           ref: "261314"
           url: https://www.abs.gov.au/statistics/classifications/anzsco-australian-and-new-zealand-standard-classification-occupations/2022/browse-classification/2/26/261/2613
@@ -1683,7 +1683,7 @@
           quote: Creates and maintains test documentation such as procedural and
             operational manuals, as well as test cases and test reports
           partial: true
-          retrievedAt: 2026-12-22
+          retrievedAt: 2026-12-23
         - kind: anzsco-unit-task
           ref: "2613"
           url: https://www.abs.gov.au/statistics/classifications/anzsco-australian-and-new-zealand-standard-classification-occupations/2022/browse-classification/2/26/261/2613
@@ -1699,14 +1699,14 @@
           quote: Conducts unit, integration and functional testing to ensure software
             meets requirements
           partial: true
-          retrievedAt: 2026-12-22
+          retrievedAt: 2026-12-23
         - kind: osca-task
           ref: "272233"
           url: https://www.abs.gov.au/statistics/classifications/osca-occupation-standard-classification-australia/2024-version-1-0/browse-classification/2/27/272/2722/272233
           quote: May automate software and/or system test cases using testing tools and
             frameworks
           partial: true
-          retrievedAt: 2026-12-22
+          retrievedAt: 2026-12-23
         - kind: anzsco-description
           ref: "261314"
           url: https://www.abs.gov.au/statistics/classifications/anzsco-australian-and-new-zealand-standard-classification-occupations/2022/browse-classification/2/26/261/2613
@@ -1722,13 +1722,13 @@
           quote: Tests software across different platforms, browsers, operating systems
             and devices
           partial: true
-          retrievedAt: 2026-12-22
+          retrievedAt: 2026-12-23
         - kind: osca-task
           ref: "272233"
           url: https://www.abs.gov.au/statistics/classifications/osca-occupation-standard-classification-australia/2024-version-1-0/browse-classification/2/27/272/2722/272233
           quote: May undertake system performance, load and stress testing
           partial: true
-          retrievedAt: 2026-12-22
+          retrievedAt: 2026-12-23
     - skillId: defect-reporting
       importance: core
       sources:
@@ -1738,7 +1738,7 @@
           quote: Provides feedback and recommendations based on analysis of test results,
             and ensures it aligns with business requirements and specifications
           partial: true
-          retrievedAt: 2026-12-22
+          retrievedAt: 2026-12-23
         - kind: anzsco-description
           ref: "261314"
           url: https://www.abs.gov.au/statistics/classifications/anzsco-australian-and-new-zealand-standard-classification-occupations/2022/browse-classification/2/26/261/2613
@@ -1812,14 +1812,14 @@
             security testing and vulnerability assessments for software and
             systems
           partial: false
-          retrievedAt: 2026-12-22
+          retrievedAt: 2026-12-23
         - kind: osca-task
           ref: "271135"
           url: https://www.abs.gov.au/statistics/classifications/osca-occupation-standard-classification-australia/2024-version-1-0/browse-classification/2/27/271/2711/271135
           quote: Develops and implements secure software development lifecycle processes
             and methodologies
           partial: false
-          retrievedAt: 2026-12-22
+          retrievedAt: 2026-12-23
         - kind: anzsco-description
           ref: "261315"
           url: https://www.abs.gov.au/statistics/classifications/anzsco-australian-and-new-zealand-standard-classification-occupations/2022/browse-classification/2/26/261/2613
@@ -1841,13 +1841,13 @@
             security testing and vulnerability assessments for software and
             systems
           partial: false
-          retrievedAt: 2026-12-22
+          retrievedAt: 2026-12-23
         - kind: osca-task
           ref: "271135"
           url: https://www.abs.gov.au/statistics/classifications/osca-occupation-standard-classification-australia/2024-version-1-0/browse-classification/2/27/271/2711/271135
           quote: Performs code analysis scan on software binaries
           partial: false
-          retrievedAt: 2026-12-22
+          retrievedAt: 2026-12-23
     - skillId: cross-team-collaboration
       importance: core
       sources:
@@ -1856,7 +1856,7 @@
           url: https://www.abs.gov.au/statistics/classifications/osca-occupation-standard-classification-australia/2024-version-1-0/browse-classification/2/27/271/2711/271135
           quote: Collaborates with developers to identify and remediate security issues
           partial: false
-          retrievedAt: 2026-12-22
+          retrievedAt: 2026-12-23
     - skillId: security-controls
       importance: core
       sources:
@@ -1865,7 +1865,7 @@
           url: https://www.abs.gov.au/statistics/classifications/osca-occupation-standard-classification-australia/2024-version-1-0/browse-classification/2/27/271/2711/271135
           quote: Integrates security controls into development processes
           partial: false
-          retrievedAt: 2026-12-22
+          retrievedAt: 2026-12-23
     - skillId: code-review
       importance: core
       sources:
@@ -1874,7 +1874,7 @@
           url: https://www.abs.gov.au/statistics/classifications/osca-occupation-standard-classification-australia/2024-version-1-0/browse-classification/2/27/271/2711/271135
           quote: Participates in code reviews and provides security guidance
           partial: false
-          retrievedAt: 2026-12-22
+          retrievedAt: 2026-12-23
     - skillId: api-security
       importance: core
       sources:
@@ -1884,14 +1884,14 @@
           quote: Assesses security of third-party software components and libraries used
             in software and applications
           partial: false
-          retrievedAt: 2026-12-22
+          retrievedAt: 2026-12-23
         - kind: osca-task
           ref: "271135"
           url: https://www.abs.gov.au/statistics/classifications/osca-occupation-standard-classification-australia/2024-version-1-0/browse-classification/2/27/271/2711/271135
           quote: Develops and implements secure application programming interfaces and
             libraries for use in software and applications
           partial: false
-          retrievedAt: 2026-12-22
+          retrievedAt: 2026-12-23
     - skillId: cybersecurity-software
       importance: core
       sources:
@@ -1986,14 +1986,14 @@
             continuous integration, continuous delivery, code deployment and
             system automation
           partial: false
-          retrievedAt: 2026-12-22
+          retrievedAt: 2026-12-23
         - kind: osca-task
           ref: "273332"
           url: https://www.abs.gov.au/statistics/classifications/osca-occupation-standard-classification-australia/2024-version-1-0/browse-classification/2/27/273/2733/273332
           quote: Automates software and infrastructure deployment using automation tools
             to improve the software development life cycle
           partial: false
-          retrievedAt: 2026-12-22
+          retrievedAt: 2026-12-23
         - kind: anzsco-description
           ref: "261316"
           url: https://www.abs.gov.au/statistics/classifications/anzsco-australian-and-new-zealand-standard-classification-occupations/2022/browse-classification/2/26/261/2613
@@ -2012,7 +2012,7 @@
           url: https://www.abs.gov.au/statistics/classifications/osca-occupation-standard-classification-australia/2024-version-1-0/browse-classification/2/27/273/2733/273332
           quote: Promotes collaboration between development teams and operations teams
           partial: false
-          retrievedAt: 2026-12-22
+          retrievedAt: 2026-12-23
         - kind: anzsco-description
           ref: "261316"
           url: https://www.abs.gov.au/statistics/classifications/anzsco-australian-and-new-zealand-standard-classification-occupations/2022/browse-classification/2/26/261/2613
@@ -2027,7 +2027,7 @@
           quote: Deploys applications or updates systems to ensure uniformity between
             networks, servers and automation elements within a given environment
           partial: false
-          retrievedAt: 2026-12-22
+          retrievedAt: 2026-12-23
     - skillId: containers
       importance: core
       sources:
@@ -2036,7 +2036,7 @@
           url: https://www.abs.gov.au/statistics/classifications/osca-occupation-standard-classification-australia/2024-version-1-0/browse-classification/2/27/273/2733/273332
           quote: Implements and manages containerisation technologies
           partial: false
-          retrievedAt: 2026-12-22
+          retrievedAt: 2026-12-23
     - skillId: perf-tuning
       importance: core
       sources:
@@ -2046,7 +2046,7 @@
           quote: Conducts performance testing and tuning to optimise the performance and
             stability of operational infrastructure
           partial: false
-          retrievedAt: 2026-12-22
+          retrievedAt: 2026-12-23
     - skillId: security-testing
       importance: core
       sources:
@@ -2056,7 +2056,7 @@
           quote: Automates security testing and vulnerability scanning across the entire
             software development lifecycle
           partial: false
-          retrievedAt: 2026-12-22
+          retrievedAt: 2026-12-23
     - skillId: cross-team-collaboration
       importance: core
       sources:
@@ -2142,7 +2142,7 @@
           quote: Designs and implements database structures to optimise system performance
             and data storage efficiency
           partial: false
-          retrievedAt: 2026-12-22
+          retrievedAt: 2026-12-23
     - skillId: db-security-integrity
       importance: core
       sources:
@@ -2152,14 +2152,14 @@
           quote: Monitors and optimises database performance using various techniques such
             as indexing and fine-tuning queries
           partial: false
-          retrievedAt: 2026-12-22
+          retrievedAt: 2026-12-23
         - kind: osca-task
           ref: "271231"
           url: https://www.abs.gov.au/statistics/classifications/osca-occupation-standard-classification-australia/2024-version-1-0/browse-classification/2/27/271/2712/271231
           quote: Implements and maintains security protocols to protect databases from
             unauthorised access or breaches
           partial: false
-          retrievedAt: 2026-12-22
+          retrievedAt: 2026-12-23
         - kind: anzsco-description
           ref: "262111"
           url: https://www.abs.gov.au/statistics/classifications/anzsco-australian-and-new-zealand-standard-classification-occupations/2022/browse-classification/2/26/262/2621
@@ -2174,7 +2174,7 @@
           quote: Performs regular data backups and recovery tasks to ensure data integrity
             and availability
           partial: false
-          retrievedAt: 2026-12-22
+          retrievedAt: 2026-12-23
         - kind: anzsco-unit-task
           ref: "2621"
           url: https://www.abs.gov.au/statistics/classifications/anzsco-australian-and-new-zealand-standard-classification-occupations/2022/browse-classification/2/26/262/2621
@@ -2190,7 +2190,7 @@
           quote: Coordinates database updates and migrations, including database software
             installation, configuration and patch management
           partial: false
-          retrievedAt: 2026-12-22
+          retrievedAt: 2026-12-23
     - skillId: disaster-recovery-planning
       importance: core
       sources:
@@ -2200,7 +2200,7 @@
           quote: Develops disaster recovery plans to protect data from any potential loss
             or corruption
           partial: false
-          retrievedAt: 2026-12-22
+          retrievedAt: 2026-12-23
         - kind: anzsco-unit-task
           ref: "2621"
           url: https://www.abs.gov.au/statistics/classifications/anzsco-australian-and-new-zealand-standard-classification-occupations/2022/browse-classification/2/26/262/2621
@@ -2280,7 +2280,7 @@
           quote: Installs, configures and maintains server hardware, software, operating
             systems and databases infrastructure
           partial: false
-          retrievedAt: 2026-12-22
+          retrievedAt: 2026-12-23
         - kind: anzsco-description
           ref: "262113"
           url: https://www.abs.gov.au/statistics/classifications/anzsco-australian-and-new-zealand-standard-classification-occupations/2022/browse-classification/2/26/262/2621
@@ -2297,7 +2297,7 @@
           quote: Diagnoses and resolves hardware, software and network connectivity issues
             to ensure uninterrupted system operation
           partial: false
-          retrievedAt: 2026-12-22
+          retrievedAt: 2026-12-23
         - kind: anzsco-unit-task
           ref: "2621"
           url: https://www.abs.gov.au/statistics/classifications/anzsco-australian-and-new-zealand-standard-classification-occupations/2022/browse-classification/2/26/262/2621
@@ -2313,7 +2313,7 @@
           quote: Conducts regular system backups and recovery procedures, ensuring data
             safety and integrity
           partial: false
-          retrievedAt: 2026-12-22
+          retrievedAt: 2026-12-23
         - kind: anzsco-unit-task
           ref: "2621"
           url: https://www.abs.gov.au/statistics/classifications/anzsco-australian-and-new-zealand-standard-classification-occupations/2022/browse-classification/2/26/262/2621
@@ -2329,7 +2329,7 @@
           quote: Facilitates IT infrastructure changes through change management
             processes, in accordance with organisational protocols
           partial: false
-          retrievedAt: 2026-12-22
+          retrievedAt: 2026-12-23
     - skillId: end-user-support
       importance: core
       sources:
@@ -2338,7 +2338,7 @@
           url: https://www.abs.gov.au/statistics/classifications/osca-occupation-standard-classification-australia/2024-version-1-0/browse-classification/2/27/271/2712/271232
           quote: Provides system related technical support and guidance to end users
           partial: false
-          retrievedAt: 2026-12-22
+          retrievedAt: 2026-12-23
     - skillId: access-security-admin
       importance: core
       sources:
@@ -2348,7 +2348,7 @@
           quote: Manages user accounts, permissions and security policies to ensure data
             security and compliance with regulations
           partial: false
-          retrievedAt: 2026-12-22
+          retrievedAt: 2026-12-23
     - skillId: system-reliability-security
       importance: core
       sources:
@@ -2427,14 +2427,14 @@
           quote: Performs assessments on systems, networks and applications to identify
             and prioritise potential security risks
           partial: false
-          retrievedAt: 2026-12-22
+          retrievedAt: 2026-12-23
         - kind: osca-task
           ref: "271133"
           url: https://www.abs.gov.au/statistics/classifications/osca-occupation-standard-classification-australia/2024-version-1-0/browse-classification/2/27/271/2711/271133
           quote: Conducts risk assessments to identify security loopholes and weaknesses
             in IT systems
           partial: false
-          retrievedAt: 2026-12-22
+          retrievedAt: 2026-12-23
         - kind: anzsco-description
           ref: "262116"
           url: https://www.abs.gov.au/statistics/classifications/anzsco-australian-and-new-zealand-standard-classification-occupations/2022/browse-classification/2/26/262/2621
@@ -2451,7 +2451,7 @@
             breaches to determine the root cause, and develops mitigation
             controls and strategies
           partial: false
-          retrievedAt: 2026-12-22
+          retrievedAt: 2026-12-23
         - kind: anzsco-description
           ref: "262116"
           url: https://www.abs.gov.au/statistics/classifications/anzsco-australian-and-new-zealand-standard-classification-occupations/2022/browse-classification/2/26/262/2621
@@ -2467,14 +2467,14 @@
           quote: Conducts research on cyber threats and weaknesses to develop and maintain
             knowledge of the cyber threat landscape
           partial: false
-          retrievedAt: 2026-12-22
+          retrievedAt: 2026-12-23
         - kind: osca-task
           ref: "271133"
           url: https://www.abs.gov.au/statistics/classifications/osca-occupation-standard-classification-australia/2024-version-1-0/browse-classification/2/27/271/2711/271133
           quote: Develops and executes threat intelligence strategies for future threats
             and protects against potential attacks
           partial: false
-          retrievedAt: 2026-12-22
+          retrievedAt: 2026-12-23
     - skillId: malware-analysis
       importance: core
       sources:
@@ -2484,14 +2484,14 @@
           quote: Conducts malware analysis to identify and mitigate potential threats to
             systems and networks
           partial: false
-          retrievedAt: 2026-12-22
+          retrievedAt: 2026-12-23
         - kind: osca-task
           ref: "271133"
           url: https://www.abs.gov.au/statistics/classifications/osca-occupation-standard-classification-australia/2024-version-1-0/browse-classification/2/27/271/2711/271133
           quote: Analyses alerts and data from security products, web proxies, network
             security devices, and vulnerable scan and management systems
           partial: false
-          retrievedAt: 2026-12-22
+          retrievedAt: 2026-12-23
     - skillId: security-countermeasures
       importance: core
       sources:
@@ -2541,14 +2541,14 @@
           url: https://www.abs.gov.au/statistics/classifications/osca-occupation-standard-classification-australia/2024-version-1-0/browse-classification/2/27/271/2711/271134
           quote: Develops and implements cyber security strategy and architecture
           partial: false
-          retrievedAt: 2026-12-22
+          retrievedAt: 2026-12-23
         - kind: osca-task
           ref: "271134"
           url: https://www.abs.gov.au/statistics/classifications/osca-occupation-standard-classification-australia/2024-version-1-0/browse-classification/2/27/271/2711/271134
           quote: Develops and maintains cyber security reference architecture for
             consistent security controls
           partial: false
-          retrievedAt: 2026-12-22
+          retrievedAt: 2026-12-23
         - kind: anzsco-description
           ref: "262117"
           url: https://www.abs.gov.au/statistics/classifications/anzsco-australian-and-new-zealand-standard-classification-occupations/2022/browse-classification/2/26/262/2621
@@ -2563,7 +2563,7 @@
           quote: Designs and maintains security controls and processes to protect systems,
             networks and data
           partial: false
-          retrievedAt: 2026-12-22
+          retrievedAt: 2026-12-23
     - skillId: security-countermeasures
       importance: core
       sources:
@@ -2573,7 +2573,7 @@
           quote: Reviews system security measures, and recommends and implements
             enhancements
           partial: false
-          retrievedAt: 2026-12-22
+          retrievedAt: 2026-12-23
     - skillId: cross-team-collaboration
       importance: core
       sources:
@@ -2583,7 +2583,7 @@
           quote: Collaborates with other ICT and business departments to align security
             measures with security standards, policies and regulations
           partial: false
-          retrievedAt: 2026-12-22
+          retrievedAt: 2026-12-23
     - skillId: threat-intelligence
       importance: core
       sources:
@@ -2593,7 +2593,7 @@
           quote: Stays updated on cyber security threats, and recommends new security
             technology and strategy improvements
           partial: false
-          retrievedAt: 2026-12-22
+          retrievedAt: 2026-12-23
     - skillId: tech-evaluation
       importance: core
       sources:
@@ -2602,7 +2602,7 @@
           url: https://www.abs.gov.au/statistics/classifications/osca-occupation-standard-classification-australia/2024-version-1-0/browse-classification/2/27/271/2711/271134
           quote: Implements new cyber security solutions and technologies
           partial: false
-          retrievedAt: 2026-12-22
+          retrievedAt: 2026-12-23
     - skillId: security-guidance
       importance: core
       sources:
@@ -2611,7 +2611,7 @@
           url: https://www.abs.gov.au/statistics/classifications/osca-occupation-standard-classification-australia/2024-version-1-0/browse-classification/2/27/271/2711/271134
           quote: Provides guidance to ICT staff on security best practices
           partial: false
-          retrievedAt: 2026-12-22
+          retrievedAt: 2026-12-23
     - skillId: incident-response
       importance: core
       sources:
@@ -2620,7 +2620,7 @@
           url: https://www.abs.gov.au/statistics/classifications/osca-occupation-standard-classification-australia/2024-version-1-0/browse-classification/2/27/271/2711/271134
           quote: Implements incident response and disaster recovery plans
           partial: false
-          retrievedAt: 2026-12-22
+          retrievedAt: 2026-12-23
     - skillId: disaster-recovery-planning
       importance: core
       sources:
@@ -2629,7 +2629,7 @@
           url: https://www.abs.gov.au/statistics/classifications/osca-occupation-standard-classification-australia/2024-version-1-0/browse-classification/2/27/271/2711/271134
           quote: Implements incident response and disaster recovery plans
           partial: false
-          retrievedAt: 2026-12-22
+          retrievedAt: 2026-12-23
         - kind: anzsco-unit-task
           ref: "2621"
           url: https://www.abs.gov.au/statistics/classifications/anzsco-australian-and-new-zealand-standard-classification-occupations/2022/browse-classification/2/26/262/2621
@@ -2678,7 +2678,7 @@
           url: https://www.abs.gov.au/statistics/classifications/osca-occupation-standard-classification-australia/2024-version-1-0/browse-classification/2/27/272/2721/272131
           quote: Builds, implements, monitors and maintains computer networks and systems
           partial: true
-          retrievedAt: 2026-12-22
+          retrievedAt: 2026-12-23
         - kind: anzsco-description
           ref: "263111"
           url: https://www.abs.gov.au/statistics/classifications/anzsco-australian-and-new-zealand-standard-classification-occupations/2022/browse-classification/2/26/263/2631
@@ -2698,13 +2698,13 @@
           url: https://www.abs.gov.au/statistics/classifications/osca-occupation-standard-classification-australia/2024-version-1-0/browse-classification/2/27/272/2721/272131
           quote: Researches, analyses, manages and monitors network infrastructure
           partial: true
-          retrievedAt: 2026-12-22
+          retrievedAt: 2026-12-23
         - kind: osca-task
           ref: "272131"
           url: https://www.abs.gov.au/statistics/classifications/osca-occupation-standard-classification-australia/2024-version-1-0/browse-classification/2/27/272/2721/272131
           quote: Ensures the ongoing performance of networks and systems
           partial: true
-          retrievedAt: 2026-12-22
+          retrievedAt: 2026-12-23
         - kind: anzsco-unit-task
           ref: "2631"
           url: https://www.abs.gov.au/statistics/classifications/anzsco-australian-and-new-zealand-standard-classification-occupations/2022/browse-classification/2/26/263/2631
@@ -2719,7 +2719,7 @@
           quote: Develops and modifies software and network programs through use of
             programming code
           partial: true
-          retrievedAt: 2026-12-22
+          retrievedAt: 2026-12-23
         - kind: anzsco-unit-task
           ref: "2631"
           url: https://www.abs.gov.au/statistics/classifications/anzsco-australian-and-new-zealand-standard-classification-occupations/2022/browse-classification/2/26/263/2631
@@ -2734,7 +2734,7 @@
           url: https://www.abs.gov.au/statistics/classifications/osca-occupation-standard-classification-australia/2024-version-1-0/browse-classification/2/27/272/2721/272131
           quote: Configures, installs and maintains computer hardware and software
           partial: true
-          retrievedAt: 2026-12-22
+          retrievedAt: 2026-12-23
     - skillId: technical-documentation
       importance: core
       sources:
@@ -2745,7 +2745,7 @@
             configuration, incident resolutions, and system and network
             maintenance
           partial: true
-          retrievedAt: 2026-12-22
+          retrievedAt: 2026-12-23
         - kind: anzsco-unit-task
           ref: "2631"
           url: https://www.abs.gov.au/statistics/classifications/anzsco-australian-and-new-zealand-standard-classification-occupations/2022/browse-classification/2/26/263/2631
@@ -2761,7 +2761,7 @@
           quote: Plans, develops and implements network security measures, policies and
             procedures
           partial: true
-          retrievedAt: 2026-12-22
+          retrievedAt: 2026-12-23
     - skillId: system-test-planning
       importance: core
       sources:
@@ -2771,7 +2771,7 @@
           quote: Develops testing procedures and audits computer hardware, software,
             networks and systems
           partial: true
-          retrievedAt: 2026-12-22
+          retrievedAt: 2026-12-23
     - skillId: troubleshooting-support
       importance: core
       sources:
@@ -2780,7 +2780,7 @@
           url: https://www.abs.gov.au/statistics/classifications/osca-occupation-standard-classification-australia/2024-version-1-0/browse-classification/2/27/272/2721/272131
           quote: Provides technical support to resolve computer network and system issues
           partial: true
-          retrievedAt: 2026-12-22
+          retrievedAt: 2026-12-23
         - kind: anzsco-description
           ref: "263111"
           url: https://www.abs.gov.au/statistics/classifications/anzsco-australian-and-new-zealand-standard-classification-occupations/2022/browse-classification/2/26/263/2631
@@ -2836,7 +2836,7 @@
           url: https://www.abs.gov.au/statistics/classifications/osca-occupation-standard-classification-australia/2024-version-1-0/browse-classification/2/27/272/2721/272132
           quote: Monitors, maintains and optimises network environments and infrastructure
           partial: false
-          retrievedAt: 2026-12-22
+          retrievedAt: 2026-12-23
         - kind: anzsco-description
           ref: "263112"
           url: https://www.abs.gov.au/statistics/classifications/anzsco-australian-and-new-zealand-standard-classification-occupations/2022/browse-classification/2/26/263/2631
@@ -2851,7 +2851,7 @@
           url: https://www.abs.gov.au/statistics/classifications/osca-occupation-standard-classification-australia/2024-version-1-0/browse-classification/2/27/272/2721/272132
           quote: Coordinates, installs and maintains computer software and hardware
           partial: false
-          retrievedAt: 2026-12-22
+          retrievedAt: 2026-12-23
     - skillId: network-security
       importance: core
       sources:
@@ -2861,7 +2861,7 @@
           quote: Implements, maintains, improves and audits security measures to ensure
             network security
           partial: false
-          retrievedAt: 2026-12-22
+          retrievedAt: 2026-12-23
     - skillId: troubleshooting-support
       importance: core
       sources:
@@ -2871,7 +2871,7 @@
           quote: Troubleshoots and provides technical support for network-related
             incidents
           partial: false
-          retrievedAt: 2026-12-22
+          retrievedAt: 2026-12-23
         - kind: anzsco-unit-task
           ref: "2631"
           url: https://www.abs.gov.au/statistics/classifications/anzsco-australian-and-new-zealand-standard-classification-occupations/2022/browse-classification/2/26/263/2631
@@ -2887,7 +2887,7 @@
           quote: Reviews and updates policies, procedures and documentation relating to
             network design, infrastructure and security
           partial: false
-          retrievedAt: 2026-12-22
+          retrievedAt: 2026-12-23
     - skillId: backup-recovery
       importance: core
       sources:
@@ -2897,7 +2897,7 @@
           quote: Coordinates backup management of all local resources to prevent loss of
             information
           partial: false
-          retrievedAt: 2026-12-22
+          retrievedAt: 2026-12-23
     - skillId: access-security-admin
       importance: core
       sources:
@@ -3071,7 +3071,7 @@
           quote: Develops and implements quality assurance plans, policies, standards and
             procedures for ICT systems, software and environments
           partial: false
-          retrievedAt: 2026-12-22
+          retrievedAt: 2026-12-23
         - kind: anzsco-description
           ref: "263211"
           url: https://www.abs.gov.au/statistics/classifications/anzsco-australian-and-new-zealand-standard-classification-occupations/2022/browse-classification/2/26/263/2632
@@ -3093,14 +3093,14 @@
             with quality assurance standards, regulatory requirements and
             accreditation standards
           partial: false
-          retrievedAt: 2026-12-22
+          retrievedAt: 2026-12-23
         - kind: osca-task
           ref: "272231"
           url: https://www.abs.gov.au/statistics/classifications/osca-occupation-standard-classification-australia/2024-version-1-0/browse-classification/2/27/272/2722/272231
           quote: Develops corrective actions and improvement plans to address quality
             issues or non-compliance
           partial: false
-          retrievedAt: 2026-12-22
+          retrievedAt: 2026-12-23
         - kind: anzsco-description
           ref: "263211"
           url: https://www.abs.gov.au/statistics/classifications/anzsco-australian-and-new-zealand-standard-classification-occupations/2022/browse-classification/2/26/263/2632
@@ -3121,7 +3121,7 @@
           url: https://www.abs.gov.au/statistics/classifications/osca-occupation-standard-classification-australia/2024-version-1-0/browse-classification/2/27/272/2722/272231
           quote: Creates and oversees manual and automated tests of software and systems
           partial: false
-          retrievedAt: 2026-12-22
+          retrievedAt: 2026-12-23
     - skillId: cross-team-collaboration
       importance: core
       sources:
@@ -3131,7 +3131,7 @@
           quote: Coordinates and collaborates with cross-functional teams to ensure
             consistent application of quality assurance processes and procedures
           partial: false
-          retrievedAt: 2026-12-22
+          retrievedAt: 2026-12-23
     - skillId: team-leadership
       importance: plus
       sources:
@@ -3140,7 +3140,7 @@
           url: https://www.abs.gov.au/statistics/classifications/osca-occupation-standard-classification-australia/2024-version-1-0/browse-classification/2/27/272/2722/272231
           quote: May supervise the work of ICT quality assurance teams
           partial: false
-          retrievedAt: 2026-12-22
+          retrievedAt: 2026-12-23
     - skillId: troubleshooting-support
       importance: plus
       sources:
@@ -3210,7 +3210,7 @@
           quote: Diagnoses and resolves technical problems related to hardware, software,
             networks and systems
           partial: false
-          retrievedAt: 2026-12-22
+          retrievedAt: 2026-12-23
         - kind: anzsco-description
           ref: "263212"
           url: https://www.abs.gov.au/statistics/classifications/anzsco-australian-and-new-zealand-standard-classification-occupations/2022/browse-classification/2/26/263/2632
@@ -3231,7 +3231,7 @@
           quote: Prioritises and triages incoming incidents and service requests to ensure
             timely response and escalation
           partial: false
-          retrievedAt: 2026-12-22
+          retrievedAt: 2026-12-23
     - skillId: debugging-testing
       importance: core
       sources:
@@ -3241,7 +3241,7 @@
           quote: Diagnoses functionality errors and faults in systems and programming code
             to ensure systems perform to specification
           partial: false
-          retrievedAt: 2026-12-22
+          retrievedAt: 2026-12-23
         - kind: anzsco-unit-task
           ref: "2632"
           url: https://www.abs.gov.au/statistics/classifications/anzsco-australian-and-new-zealand-standard-classification-occupations/2022/browse-classification/2/26/263/2632
@@ -3257,7 +3257,7 @@
           quote: Develops, conducts and provides technical guidance and training in
             application software and operational procedures
           partial: false
-          retrievedAt: 2026-12-22
+          retrievedAt: 2026-12-23
         - kind: anzsco-unit-task
           ref: "2632"
           url: https://www.abs.gov.au/statistics/classifications/anzsco-australian-and-new-zealand-standard-classification-occupations/2022/browse-classification/2/26/263/2632
@@ -3273,7 +3273,7 @@
           quote: Performs system reviews and assessments, and recommends hardware and
             software strategies and directions
           partial: false
-          retrievedAt: 2026-12-22
+          retrievedAt: 2026-12-23
         - kind: anzsco-description
           ref: "263212"
           url: https://www.abs.gov.au/statistics/classifications/anzsco-australian-and-new-zealand-standard-classification-occupations/2022/browse-classification/2/26/263/2632

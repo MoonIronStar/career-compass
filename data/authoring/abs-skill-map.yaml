@@ -1,5 +1,5 @@
 # 人工审阅的「ABS 原文 → 技能」映射。每条 quote 必须是 data/source/abs-anzsco.json 中该单元组任务或该职业描述的原文子串，
-# 由 scripts/gen-abs-roles.ts 校验；
+# 由 pipeline/roles.ts 校验；
 # roles.<码>.osca：OSCA 2024 同职业 main task 的片段（须唯一命中一条任务，生成时展开为整句），默认 core。技能名与归并是人工判断（中文名），出处是 ABS 原文。
 # groups.<单元组>：组内所有岗位共享的基线技能（importance=plus）；roles.<码>.skills：该岗位描述中的岗位级技能（默认 core）。
 # roles.<码>.baseline：all（默认）| none | [技能 id…]，用于排除与该岗位不相关的组级任务。

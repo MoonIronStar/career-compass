@@ -18,6 +18,6 @@ export async function readSheet(file: string, sheet: string): Promise<(string | 
   const ws = wb.getWorksheet(sheet);
   if (!ws) throw new Error(`${file} 没有工作表 ${sheet}`);
   const rows: (string | number | null)[][] = [];
-  ws.eachRow((r) => rows.push((r.values as ExcelJS.CellValue[]).slice(1).map((v) => plain(v ?? null))));
+  ws.eachRow((r) => rows.push(Array.from((r.values as ExcelJS.CellValue[]).slice(1), (v) => plain(v ?? null))));
   return rows;
 }

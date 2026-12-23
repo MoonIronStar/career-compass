@@ -1,8 +1,8 @@
 // 由人工映射 data/authoring/abs-skill-map.yaml + ABS 原文（ANZSCO、OSCA）生成 data/skills、data/roles。
 // 每条 quote 必须能在对应职业/单元组的原文中找到，否则失败（出处不可编造）。用法：npm run data:roles
-import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { parse, stringify } from 'yaml';
 import type { RoleSkill, Source } from '@cc/shared';
+import { readText, writeIfChanged } from './lib/io.js';
 
 type Q = { skill: string; quote: string; importance?: 'core' | 'plus' };
 type Spec = { skills: Record<string, string>; groups: Record<string, Q[]>; roles: Record<string, { id: string; name: string; industry: string; baseline?: 'all' | 'none' | string[]; skills: Q[]; osca?: Q[] }> };
@@ -10,8 +10,7 @@ type Abs = { retrievedAt: string; groups: Record<string, { url: string; tasks: s
 type Osca = { retrievedAt: string; occupations: Record<string, { title: string; url: string; tasks: string[] }> };
 type Mapping = Record<string, { osca: string | null; match?: 'exact' | 'partial' | 'split'; reason?: string }>;
 
-const root = new URL('../', import.meta.url);
-const read = (p: string) => readFileSync(new URL(p, root), 'utf8');
+const read = readText;
 const spec = parse(read('data/authoring/abs-skill-map.yaml')) as Spec;
 const abs = JSON.parse(read('data/source/abs-anzsco.json')) as Abs;
 const osca = JSON.parse(read('data/source/osca.json')) as Osca;
@@ -74,8 +73,7 @@ for (const id of Object.keys(spec.skills)) if (!used.has(id)) errors.push(`技�
 for (const code of Object.keys(mapping)) if (!spec.roles[code]) errors.push(`映射 ${code} 没有对应岗位`);
 if (errors.length) { console.error(errors.join('\n')); process.exit(1); }
 
-mkdirSync(new URL('data/skills/', root), { recursive: true });
-const hdr = '# 由 scripts/gen-abs-roles.ts 从 data/authoring/abs-skill-map.yaml 生成，勿手改。\n';
-writeFileSync(new URL('data/skills/it-data.yaml', root), hdr + stringify(Object.entries(spec.skills).map(([id, name]) => ({ id, name })).filter((s) => used.has(s.id))));
-writeFileSync(new URL('data/roles/it-data.yaml', root), hdr + stringify(roles, { aliasDuplicateObjects: false }));
+const hdr = '# 由 pipeline/roles.ts 从 data/authoring/abs-skill-map.yaml 生成，勿手改。\n';
+writeIfChanged('data/skills/it-data.yaml', hdr + stringify(Object.entries(spec.skills).map(([id, name]) => ({ id, name })).filter((s) => used.has(s.id))));
+writeIfChanged('data/roles/it-data.yaml', hdr + stringify(roles, { aliasDuplicateObjects: false }));
 console.log(`生成 ${roles.length} 岗位，${used.size} 技能`);

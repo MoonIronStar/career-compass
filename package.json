@@ -7,18 +7,19 @@
     "apps/*"
   ],
   "scripts": {
-    "data:osca": "tsx scripts/fetch-osca.ts",
-    "data:abs": "tsx scripts/fetch-abs-anzsco.ts",
-    "data:salaries": "tsx scripts/build-ato-salaries.ts",
-    "data:roles": "tsx scripts/gen-abs-roles.ts",
-    "data:build": "tsx scripts/build-data.ts",
+    "data:osca": "tsx pipeline/osca.ts",
+    "data:salaries": "tsx pipeline/salaries.ts",
+    "data:roles": "tsx pipeline/roles.ts",
+    "data:build": "tsx pipeline/build.ts",
     "dev": "npm run data:build && npm -w @cc/web run dev",
     "build": "npm run data:build && npm -w @cc/web run build",
     "preview": "npm -w @cc/web run preview",
-    "typecheck": "tsc -b && tsc -p apps/web && tsc -p e2e && npm run data:build && tsc -p tests && tsc -p scripts",
+    "typecheck": "tsc -b && tsc -p apps/web && tsc -p e2e && npm run data:build && tsc -p tests && tsc -p pipeline",
     "test": "vitest run",
     "test:e2e": "playwright test",
-    "check": "npm run typecheck && npm test"
+    "check": "npm run typecheck && npm test",
+    "data:fetch": "tsx pipeline/fetch.ts",
+    "data:update": "npm run data:fetch && npm run data:osca && npm run data:salaries && npm run data:roles && npm run data:build"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",

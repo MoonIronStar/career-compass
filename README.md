@@ -23,17 +23,25 @@ npm run test:e2e   # Playwright：桌面 / 手机 / 320px，含无障碍扫描�
 首次在新机器跑端到端需 `npx playwright install --with-deps chromium`（云端会话容器已预装，跳过）。
 
 ## 更新数据
-下载缓存在 `var/cache`（不入库）；要强制重下，删掉该目录。按顺序执行，之后 `npm run check` 并看 `git diff`。
+来源、网址、年度、许可只写在 `data/sources.yaml`。下载缓存在 `var/cache`（不入库），指纹记在 `data/manifest.json`（入库）。
+
+```bash
+npm run data:update   # 下载 → OSCA → 薪资 → 岗位 → 闸门与打包；之后 npm run check 并看 git diff
+```
 
 | 命令 | 来源 → 产物 |
 |---|---|
-| `npm run data:abs` | ABS ANZSCO 2022 网页 → `data/source/abs-anzsco.json` |
-| `npm run data:osca` | ABS OSCA 2024 数据立方与官方对照表 → `data/source/osca.json`（并校验映射表） |
-| `npm run data:salaries` | ATO Table 14、15（data.gov.au）→ `data/salaries.json` |
+| `npm run data:fetch` | 登记的官方文件 → `var/cache`、`data/manifest.json` |
+| `npm run data:osca` | OSCA 描述表与对照表 → `data/source/osca.json`（并校验映射表） |
+| `npm run data:salaries` | ATO Table 14、15 → `data/salaries.json`（超漂移阈值则不写入） |
 | `npm run data:roles` | 人工映射 `data/authoring/abs-skill-map.yaml` + 原文 → `data/roles`、`data/skills` |
-| `npm run data:build` | 校验并打包 → `apps/web/public/data.json` |
+| `npm run data:build` | 组装、过闸门 → `apps/web/public/data.json` |
 
-换年度数据时，脚本里的下载地址与年份要改（`scripts/build-ato-salaries.ts`、`scripts/build-data.ts`）。OSCA 下一版 ABS 预告 2027 年 3 月发布。
+- 输出是确定的：来源没变就没有 diff。
+- 官方站点拒绝自动下载时，人工下载后走同一检查：`npm run data:fetch -- --from ato-table15=路径`。
+- 换 ATO 年度：改 `data/sources.yaml` 的 `atoYear` 与两个网址。漂移被拦时核对原表，确认无误后在 `data/curated/drift-waivers.yaml` 写理由。
+- 表结构变了会指出缺哪一列；需要更新测试夹具时运行 `npx tsx pipeline/make-fixtures.ts`。
+- `data/source/abs-anzsco.json` 是冻结快照（ANZSCO 已停止维护），改动会被指纹闸门拦住。
 
 ## 统计与问卷（默认关闭）
 `apps/web/public/config.json`：`analyticsEndpoint`（接收匿名事件 `{sessionId,type,at}` 的 https 地址）、`surveyUrl`（问卷 https 链接）。留空则不发任何请求、不显示问卷链接。构建后也可直接改产物里的 `config.json`。
@@ -49,7 +57,7 @@ npm run test:e2e   # Playwright：桌面 / 手机 / 320px，含无障碍扫描�
 
 ## 目录
 - `apps/web` React 静态前台；`packages/shared` 数据 schema、差距计算、区间拟合
-- `scripts` 数据流水线；`data` 来源原文、映射、岗位与薪资
+- `pipeline` 数据流水线（下载、解析、派生、闸门）；`data` 来源登记与指纹、原文、映射、岗位与薪资
 - `tests` 数据校验与前台单元测试；`e2e` 端到端
 - `docs` 简报、决定记录、架构、交接
 - `CLAUDE.md` 给 Claude 的项目约定

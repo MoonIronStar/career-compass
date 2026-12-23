@@ -3,9 +3,10 @@
 纯静态站 + 仓库内 JSON（技术栈 A）。TypeScript、React 18、Vite。无后端、无账号、无数据库。
 
 ```
-官方来源 ──scripts/fetch-*、build-ato-salaries──▶ data/source、data/salaries.json
-data/authoring（人工映射） ──gen-abs-roles──▶ data/roles、data/skills
-data/* ──build-data（zod 校验、出处核对）──▶ apps/web/public/data.json ──vite──▶ 静态产物
+data/sources.yaml ─pipeline/fetch─▶ var/cache + data/manifest.json（指纹）
+缓存文件 ─pipeline/{osca,salaries}（按表头解析）─▶ data/source、data/salaries.json（漂移闸门）
+data/authoring（人工映射） ─pipeline/roles─▶ data/roles、data/skills
+data/* ─pipeline/build（assemble + validate/gates）─▶ apps/web/public/data.json ─vite─▶ 静态产物
 ```
 
 - 差距计算在浏览器里做（`packages/shared/src/gap.ts`）。

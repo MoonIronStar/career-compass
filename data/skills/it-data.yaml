@@ -1,4 +1,4 @@
-# 由 scripts/gen-abs-roles.ts 从 data/authoring/abs-skill-map.yaml 生成，勿手改。
+# 由 pipeline/roles.ts 从 data/authoring/abs-skill-map.yaml 生成，勿手改。
 - id: requirements-elicitation
   name: 需求收集与需求文档
 - id: stakeholder-communication

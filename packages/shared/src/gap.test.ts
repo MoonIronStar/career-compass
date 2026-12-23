@@ -6,7 +6,7 @@ import { DatasetSchema, RoleSchema } from './schema.js';
 const src = [{ kind: 'anzsco-description' as const, ref: '111111', quote: 'x', url: 'https://example.test/x', retrievedAt: '2026-01-01' }];
 const stat = (anzsco: string, median: number, extra: object = { estimated: false }) => ({ anzsco, year: '2023-24', salary: { median, ...extra } });
 const ds = DatasetSchema.parse({
-  meta: { dataVersion: 't', atoYear: '2023-24', builtAt: '2026-01-01T00:00:00Z', salaryRetrievedAt: '2026-01-01', skillsRetrievedAt: '2026-01-01', attributions: [] },
+  meta: { dataVersion: 't', atoYear: '2023-24', salaryRetrievedAt: '2026-01-01', skillsRetrievedAt: '2026-01-01', attributions: [] },
   skills: [{ id: 'a', name: 'A' }, { id: 'b', name: 'B' }, { id: 'c', name: 'C' }],
   roles: [
     { id: 'r1', name: 'R1', industry: 'x', anzsco: ['111111'], skills: [{ skillId: 'a', importance: 'core', sources: src }, { skillId: 'b', importance: 'plus', sources: src }] },

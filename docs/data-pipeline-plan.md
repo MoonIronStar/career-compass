@@ -1,6 +1,6 @@
 # 数据与流程方案：全职业覆盖 + 自动更新（提案）
 
-状态：**待所有者拍板第 12 节**，未改任何代码。调研与实测日期：2026-12-23。
+状态：**第 12 节已按建议定（2026-12-23）；P0 已完成**，进度见 `docs/handoff.md`。调研与实测日期：2026-12-23。
 
 ## 0. 摘要
 
@@ -95,15 +95,16 @@ OSCA 分的是职业类别，不是行业。第一步用 OSCA 次大类做浏览
 | 发布 | 合并后现有 CI 部署 | |
 | 线上核验 | 读线上 `manifest`，版本与本次一致、抽样页面可打开 | 告警；回滚 = `git revert` 后自动重部署 |
 
-代码结构：
+代码结构（P0 实现；沿用原数据目录，避免无谓搬迁）：
 ```
-data/sources.yaml          来源登记：网址发现方式、许可、预期频率、契约名、过期阈值
+data/sources.yaml          来源登记：网址、年度、许可、大小上限、过期阈值
 data/manifest.json         本版用到的原始文件指纹
-data/normalized/           规范化结果（可读 diff）
-data/curated/              人工内容：技能词表、中文名、例外覆盖（每条写理由）
-pipeline/{discover,fetch,parse,derive,validate,report}/
+data/source, salaries.json 规范化结果（可读 diff）
+data/authoring, mapping, curated/  人工内容：技能归并、映射、旧链接、漂移放行
+pipeline/{fetch,osca,salaries,roles,build}.ts
+pipeline/{parse,validate,lib}/
 ```
-每个阶段是可单独运行的命令，重复运行结果相同；本地与 CI 用同一套命令。人工覆盖只放 `curated/`，不手改生成文件。
+每个阶段是可单独运行的命令，重复运行结果相同；本地与 CI 用同一套命令。不手改生成文件。CKAN 自动发现与原始文件存档放到 P1。
 
 前端数据分片：现在是单个 `data.json`，按现有每岗位约 7 KB 源数据推算，全量会到数 MB。改为 `index.json`（搜索与列表）+ 每职业一个文件按需加载，文件名带内容哈希。预算：首屏数据 gzip ≤150 KB、单职业 ≤20 KB，超了 CI 失败。
 

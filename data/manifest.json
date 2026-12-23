@@ -1,0 +1,32 @@
+{
+ "abs-anzsco": {
+  "url": "data/source/abs-anzsco.json",
+  "sha256": "eab46f8c0a99ae3e90a3ba68e6c680e5a30061b7aed4d3bfcf8e804b4dab7550",
+  "bytes": 36494,
+  "retrievedAt": "2026-12-22"
+ },
+ "ato-table14": {
+  "url": "https://data.gov.au/data/dataset/faea4485-f407-457d-97f8-3f0822ccd654/resource/3d033f17-e536-4d6f-b6ec-ce40709928d1/download/ts24individual14occupationsextaxableincomerange.xlsx",
+  "sha256": "b47eec2234dd29fb04acccac184284776faddc99d3636e8a6b13edfa0947c0d3",
+  "bytes": 21005197,
+  "retrievedAt": "2026-12-23"
+ },
+ "ato-table15": {
+  "url": "https://data.gov.au/data/dataset/faea4485-f407-457d-97f8-3f0822ccd654/resource/3286e287-ee87-4be4-87b2-56c5c6602009/download/ts24individual15occupationsex.xlsx",
+  "sha256": "9c08be78b52734b6b74df67fbf4468d69c6ed8b7d5bf0848dfb12a1107110849",
+  "bytes": 712214,
+  "retrievedAt": "2026-12-23"
+ },
+ "osca-correspondence": {
+  "url": "https://www.abs.gov.au/statistics/classifications/osca-occupation-standard-classification-australia/2024-version-1-0/data-downloads/OSCA%20correspondence%20tables%20v2.xlsx",
+  "sha256": "a88be381b95a7d3c1340588c374e260bd27b9c9198b4d8a48b8c71016bb64ae9",
+  "bytes": 641062,
+  "retrievedAt": "2026-12-23"
+ },
+ "osca-descriptions": {
+  "url": "https://www.abs.gov.au/statistics/classifications/osca-occupation-standard-classification-australia/2024-version-1-0/data-downloads/OSCA%20Category%20Descriptions.xlsx",
+  "sha256": "4412b0a20a54ab7bab01063b83bec4ee0a29768204f84a36851d82b661238fe8",
+  "bytes": 493401,
+  "retrievedAt": "2026-12-23"
+ }
+}

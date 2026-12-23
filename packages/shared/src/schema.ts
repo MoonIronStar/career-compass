@@ -83,7 +83,7 @@ export type SalaryStat = z.infer<typeof SalaryStatSchema>;
 
 export const DatasetSchema = z.object({
   meta: z.object({
-    dataVersion: z.string(), atoYear: z.string(), builtAt: z.string(),
+    dataVersion: z.string(), atoYear: z.string(),
     salaryRetrievedAt: z.string(), skillsRetrievedAt: z.string(),
     attributions: z.array(z.object({ name: z.string(), licence: z.string(), text: z.string(), url: z.string().url(), licenceUrl: z.string().url() })),
   }),
