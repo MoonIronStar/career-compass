@@ -64,3 +64,6 @@ P0、P1、P2 完成并上线；P3 只有程序部分。提交 `2b60e52` 的 CI�
 6. 可选：JSA 数据授权（P4）；统计与问卷地址（`config.json`）。
 
 另：另一会话在 `v3/decision` 分支做界面升级，合并时 decisions.md、handoff.md 可能需各自保留段落。
+
+## 技能层免费试点（2026-12-23）
+会话内 AI 归并次大类 26、27、36（874 条任务，未经评测、未上线）：`data/labeling/session/`，结果与抽查表 `docs/pilot/skills-pilot.md`。等所有者看完决定：合并过细技能后上线试点，或放弃。
