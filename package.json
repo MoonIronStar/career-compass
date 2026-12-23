@@ -19,9 +19,11 @@
     "test:e2e": "playwright test",
     "check": "npm run typecheck && npm test",
     "data:fetch": "tsx pipeline/fetch.ts",
-    "data:update": "npm run data:fetch && npm run data:osca && npm run data:salaries && npm run data:roles && npm run data:build"
+    "data:update": "npm run data:fetch && npm run data:osca && npm run data:salaries && npm run data:roles && npm run data:build",
+    "label": "tsx pipeline/label.ts"
   },
   "devDependencies": {
+    "@anthropic-ai/sdk": "^1.25.0",
     "@axe-core/playwright": "^4.14.1",
     "@playwright/test": "1.63.0",
     "@types/node": "^22.0.0",
