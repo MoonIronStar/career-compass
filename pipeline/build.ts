@@ -2,13 +2,15 @@
 import { DatasetSchema } from '@cc/shared';
 import { jsonText, sha256, writeIfChanged } from './lib/io.js';
 import { assemble } from './assemble.js';
+import { withDetails } from './details.js';
 import { runGates, staleWarnings } from './validate/gates.js';
 
 const input = assemble();
 const issues = runGates(input);
 if (issues.length) { console.error(issues.join('\n')); process.exit(1); }
 for (const w of staleWarnings(input.registry, input.manifest, new Date())) console.warn(`提示：${w}`);
-const ds = DatasetSchema.parse(input.dataset);
+const base = DatasetSchema.parse(input.dataset);
+const ds = DatasetSchema.parse({ ...base, roles: withDetails(base.roles) });
 const data = JSON.stringify(ds);
 writeIfChanged('apps/web/public/data.json', data);
 // 部署后核验用：线上的提交与数据指纹必须等于本次构建

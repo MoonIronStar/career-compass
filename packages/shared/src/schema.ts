@@ -39,6 +39,28 @@ export const RoleSkillSchema = z.object({
   sources: z.array(SourceSchema).min(1),
 });
 
+const TextSchema = z.object({
+  /** 官方英文原文 */
+  en: z.string().min(1),
+  /** 中文整理翻译（非官方）；没有时页面只显示原文 */
+  zh: z.string().min(1).optional(),
+});
+
+/** 详情页素材：工作内容与门槛。全部来自官方原文；缺什么就不给什么 */
+export const RoleDetailSchema = z.object({
+  url: z.string().url(),
+  /** occupation：本职业的 main tasks；unit-group：只有 ANZSCO 职业组任务；none：官方没有任务清单 */
+  taskScope: z.enum(['occupation', 'unit-group', 'none']),
+  lead: TextSchema.optional(),
+  tasks: z.array(TextSchema),
+  /** 官方技能等级 1（要求最高）到 5 */
+  skillLevel: z.string().regex(/^[1-5]$/).optional(),
+  /** OSCA 的注册或执照说明原文；缺省且 licensingChecked 为真表示官方没有列出 */
+  licensing: z.string().min(1).optional(),
+  licensingChecked: z.boolean(),
+  aliases: z.array(z.string().min(1)),
+});
+
 export const RoleSchema = z.object({
   id: z.string().regex(/^[a-z0-9-]+$/),
   name: z.string().min(1),
@@ -49,6 +71,7 @@ export const RoleSchema = z.object({
   skills: z.array(RoleSkillSchema),
   /** 尚未核实、没有官方出处因而未列出的内容 */
   pending: z.array(z.string()).default([]),
+  detail: RoleDetailSchema.optional(),
 });
 
 export const SalaryStatSchema = z.object({
@@ -79,6 +102,7 @@ export type Salary = z.infer<typeof SalarySchema>;
 export type Skill = z.infer<typeof SkillSchema>;
 export type RoleSkill = z.infer<typeof RoleSkillSchema>;
 export type Role = z.infer<typeof RoleSchema>;
+export type RoleDetail = z.infer<typeof RoleDetailSchema>;
 export type SalaryStat = z.infer<typeof SalaryStatSchema>;
 
 export const DatasetSchema = z.object({

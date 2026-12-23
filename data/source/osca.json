@@ -249,7 +249,10 @@
     "Implements and maintains quality assurance processes to ensure that ICT projects meet specified standards and requirements",
     "Manages multidisciplinary teams of various ICT professionals to ensure efficient project execution"
    ],
-   "url": "https://www.abs.gov.au/statistics/classifications/osca-occupation-standard-classification-australia/2024-version-1-0/browse-classification/1/11/113/1132/113232"
+   "url": "https://www.abs.gov.au/statistics/classifications/osca-occupation-standard-classification-australia/2024-version-1-0/browse-classification/1/11/113/1132/113232",
+   "alternativeTitles": [
+    "ICT Program Manager"
+   ]
   },
   "223133": {
    "title": "Statistician",
@@ -321,7 +324,13 @@
     "Aligns business goals and customer needs into digital strategies and designs",
     "Ensures that designs adhere to relevant guidelines or standards for accessibility"
    ],
-   "url": "https://www.abs.gov.au/statistics/classifications/osca-occupation-standard-classification-australia/2024-version-1-0/browse-classification/2/24/242/2421/242132"
+   "url": "https://www.abs.gov.au/statistics/classifications/osca-occupation-standard-classification-australia/2024-version-1-0/browse-classification/2/24/242/2421/242132",
+   "alternativeTitles": [
+    "UI Designer",
+    "User Experience Designer",
+    "User Interface Designer",
+    "UX Designer"
+   ]
   },
   "271133": {
    "title": "Cyber Security Analyst",
@@ -336,7 +345,11 @@
     "Conducts malware analysis to identify and mitigate potential threats to systems and networks",
     "Analyses alerts and data from security products, web proxies, network security devices, and vulnerable scan and management systems"
    ],
-   "url": "https://www.abs.gov.au/statistics/classifications/osca-occupation-standard-classification-australia/2024-version-1-0/browse-classification/2/27/271/2711/271133"
+   "url": "https://www.abs.gov.au/statistics/classifications/osca-occupation-standard-classification-australia/2024-version-1-0/browse-classification/2/27/271/2711/271133",
+   "alternativeTitles": [
+    "ICT Security Analyst",
+    "Information Security Analyst"
+   ]
   },
   "271134": {
    "title": "Cyber Security Architect",
@@ -353,7 +366,11 @@
     "Develops and maintains cyber security reference architecture for consistent security controls",
     "Implements incident response and disaster recovery plans"
    ],
-   "url": "https://www.abs.gov.au/statistics/classifications/osca-occupation-standard-classification-australia/2024-version-1-0/browse-classification/2/27/271/2711/271134"
+   "url": "https://www.abs.gov.au/statistics/classifications/osca-occupation-standard-classification-australia/2024-version-1-0/browse-classification/2/27/271/2711/271134",
+   "alternativeTitles": [
+    "Enterprise Security Architect",
+    "ICT Security Architect"
+   ]
   },
   "271135": {
    "title": "Cyber Security Engineer",
@@ -369,7 +386,11 @@
     "Develops and implements secure application programming interfaces and libraries for use in software and applications",
     "Performs code analysis scan on software binaries"
    ],
-   "url": "https://www.abs.gov.au/statistics/classifications/osca-occupation-standard-classification-australia/2024-version-1-0/browse-classification/2/27/271/2711/271135"
+   "url": "https://www.abs.gov.au/statistics/classifications/osca-occupation-standard-classification-australia/2024-version-1-0/browse-classification/2/27/271/2711/271135",
+   "alternativeTitles": [
+    "ICT Security Engineer",
+    "Information Security Engineer"
+   ]
   },
   "271231": {
    "title": "Database Administrator",
@@ -383,7 +404,11 @@
     "Coordinates database updates and migrations, including database software installation, configuration and patch management",
     "Develops disaster recovery plans to protect data from any potential loss or corruption"
    ],
-   "url": "https://www.abs.gov.au/statistics/classifications/osca-occupation-standard-classification-australia/2024-version-1-0/browse-classification/2/27/271/2712/271231"
+   "url": "https://www.abs.gov.au/statistics/classifications/osca-occupation-standard-classification-australia/2024-version-1-0/browse-classification/2/27/271/2712/271231",
+   "alternativeTitles": [
+    "DBA",
+    "ICT Database Manager"
+   ]
   },
   "271232": {
    "title": "Systems Administrator",
@@ -397,7 +422,10 @@
     "Provides system related technical support and guidance to end users",
     "Manages user accounts, permissions and security policies to ensure data security and compliance with regulations"
    ],
-   "url": "https://www.abs.gov.au/statistics/classifications/osca-occupation-standard-classification-australia/2024-version-1-0/browse-classification/2/27/271/2712/271232"
+   "url": "https://www.abs.gov.au/statistics/classifications/osca-occupation-standard-classification-australia/2024-version-1-0/browse-classification/2/27/271/2712/271232",
+   "alternativeTitles": [
+    "ICT Systems Manager"
+   ]
   },
   "272131": {
    "title": "ICT Network and Systems Engineer",
@@ -428,7 +456,11 @@
     "Reviews and updates policies, procedures and documentation relating to network design, infrastructure and security",
     "Coordinates backup management of all local resources to prevent loss of information"
    ],
-   "url": "https://www.abs.gov.au/statistics/classifications/osca-occupation-standard-classification-australia/2024-version-1-0/browse-classification/2/27/272/2721/272132"
+   "url": "https://www.abs.gov.au/statistics/classifications/osca-occupation-standard-classification-australia/2024-version-1-0/browse-classification/2/27/272/2721/272132",
+   "alternativeTitles": [
+    "Network Specialist",
+    "Network Support"
+   ]
   },
   "272231": {
    "title": "ICT Quality Assurance Engineer",
@@ -442,7 +474,12 @@
     "Coordinates and collaborates with cross-functional teams to ensure consistent application of quality assurance processes and procedures",
     "May supervise the work of ICT quality assurance teams"
    ],
-   "url": "https://www.abs.gov.au/statistics/classifications/osca-occupation-standard-classification-australia/2024-version-1-0/browse-classification/2/27/272/2722/272231"
+   "url": "https://www.abs.gov.au/statistics/classifications/osca-occupation-standard-classification-australia/2024-version-1-0/browse-classification/2/27/272/2722/272231",
+   "alternativeTitles": [
+    "Quality Analyst (ICT)",
+    "Quality Manager (ICT)",
+    "Quality Specialist (ICT)"
+   ]
   },
   "272232": {
    "title": "ICT Support Engineer",
@@ -455,7 +492,10 @@
     "Develops, conducts and provides technical guidance and training in application software and operational procedures",
     "Performs system reviews and assessments, and recommends hardware and software strategies and directions"
    ],
-   "url": "https://www.abs.gov.au/statistics/classifications/osca-occupation-standard-classification-australia/2024-version-1-0/browse-classification/2/27/272/2722/272232"
+   "url": "https://www.abs.gov.au/statistics/classifications/osca-occupation-standard-classification-australia/2024-version-1-0/browse-classification/2/27/272/2722/272232",
+   "alternativeTitles": [
+    "Support Analyst"
+   ]
   },
   "272233": {
    "title": "ICT Test Analyst",
@@ -490,7 +530,10 @@
     "Designs and develops web applications such as online forms and e-commerce platforms, that provide value to users",
     "Creates and updates website content such as text, images and multimedia"
    ],
-   "url": "https://www.abs.gov.au/statistics/classifications/osca-occupation-standard-classification-australia/2024-version-1-0/browse-classification/2/27/273/2731/273132"
+   "url": "https://www.abs.gov.au/statistics/classifications/osca-occupation-standard-classification-australia/2024-version-1-0/browse-classification/2/27/273/2731/273132",
+   "alternativeTitles": [
+    "Web Programmer"
+   ]
   },
   "273232": {
    "title": "ICT Business Analyst",
@@ -504,7 +547,11 @@
     "Creates functional and technical specifications, use cases and workflow diagrams to communicate requirements",
     "Develops and implements training programs for users, and provides support to ensure effective use of ICT systems"
    ],
-   "url": "https://www.abs.gov.au/statistics/classifications/osca-occupation-standard-classification-australia/2024-version-1-0/browse-classification/2/27/273/2732/273232"
+   "url": "https://www.abs.gov.au/statistics/classifications/osca-occupation-standard-classification-australia/2024-version-1-0/browse-classification/2/27/273/2732/273232",
+   "alternativeTitles": [
+    "ICT BA",
+    "ICT Business Consultant"
+   ]
   },
   "273234": {
    "title": "Systems Analyst",
@@ -547,7 +594,12 @@
     "Collaborates with cross-functional teams to integrate software solutions within broader system infrastructures",
     "Documents software designs, workflows and user manuals to guide stakeholders and end-users"
    ],
-   "url": "https://www.abs.gov.au/statistics/classifications/osca-occupation-standard-classification-australia/2024-version-1-0/browse-classification/2/27/273/2733/273333"
+   "url": "https://www.abs.gov.au/statistics/classifications/osca-occupation-standard-classification-australia/2024-version-1-0/browse-classification/2/27/273/2733/273333",
+   "alternativeTitles": [
+    "Analyst Programmer",
+    "Developer Programmer",
+    "Software Developer"
+   ]
   }
  }
 }

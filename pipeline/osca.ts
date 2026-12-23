@@ -20,7 +20,12 @@ const occupations: Record<string, unknown> = {};
 for (const id of [...new Set(Object.values(mapping).map((m) => m.osca).filter((x): x is string => !!x))].sort()) {
   const o = all.get(id);
   if (!o) { errors.push(`OSCA ${id}: 描述表中没有`); continue; }
-  occupations[id] = { title: o.title, lead: o.lead, skillLevel: o.skillLevel, tasks: o.tasks, url: pageUrl(id) };
+  occupations[id] = {
+    title: o.title, lead: o.lead, skillLevel: o.skillLevel, tasks: o.tasks, url: pageUrl(id),
+    // 只在有值时写入：缺省即「描述表里没有列」
+    ...(o.alternativeTitles.length ? { alternativeTitles: o.alternativeTitles } : {}),
+    ...(o.licensing ? { licensing: o.licensing } : {}),
+  };
 }
 if (errors.length) { console.error(errors.join('\n')); process.exit(1); }
 
