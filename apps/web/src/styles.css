@@ -297,3 +297,4 @@ tbody tr:last-child > * { border-bottom: 0; }
   th, td { padding: var(--s2); }
 }
 @media (min-width: 48rem) { .swipe { display: none; } }
+.answers b { text-wrap: balance; }
