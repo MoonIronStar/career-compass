@@ -1,0 +1,21 @@
+# 合并过细的技能（只用于会话内试点的对比；不改 data/skills/ 和线上页面）。from 里的 id 一律换成 id。
+- {id: security-protection, name: 安全防护与漏洞评估, from: [network-security, vulnerability-assessment, security-countermeasures, security-controls, security-oversight]}
+- {id: security-incident, name: 安全事件响应与分析, from: [incident-response, incident-analysis-recovery]}
+- {id: threat-analysis, name: 威胁与恶意软件分析, from: [threat-intelligence, malware-analysis]}
+- {id: software-testing, name: 软件测试与调试, from: [debugging-testing, usability-testing, test-planning-scripts, regression-automation-testing, system-test-planning, cross-platform-testing, uat-scenarios, defect-reporting]}
+- {id: stakeholder-engagement, name: 干系人沟通, from: [stakeholder-communication, stakeholder-liaison]}
+- {id: process-improvement, name: 流程分析与改进, from: [process-analysis, system-improvement-proposals]}
+- {id: network-operations, name: 网络建设与运维, from: [network-engineering, network-monitoring, network-admin-ops]}
+- {id: tech-support, name: 技术支持与故障处理, from: [troubleshooting-support, end-user-support, incident-triage, support-procedures]}
+- {id: deploy-automation, name: 部署与自动化, from: [ci-cd-automation, deployment-support, devops-collaboration, containers]}
+- {id: database-work, name: 数据库设计与管理, from: [database-administration, database-design, db-migration]}
+- {id: backup-disaster, name: 备份与灾难恢复, from: [backup-recovery, disaster-recovery-planning]}
+- {id: quality-compliance, name: 质量与合规, from: [quality-assurance, qa-processes-audit, standards-compliance]}
+- {id: mental-assessment, name: 心理与精神评估, from: [psych-assessment, mental-health-diagnosis]}
+- {id: counselling-therapy, name: 心理咨询与治疗, from: [counselling, psychotherapy]}
+- {id: patient-observation, name: 病情监测与疗效跟踪, from: [patient-monitoring, progress-monitoring]}
+- {id: clinical-assessment, name: 问诊与体格检查, from: [history-taking, physical-examination]}
+- {id: health-outreach, name: 健康促进与宣传, from: [health-promotion, public-communication]}
+- {id: case-referral, name: 个案管理与转介, from: [case-management, referral]}
+- {id: safety-infection, name: 患者安全与感染控制, from: [patient-safety, infection-safety]}
+- {id: pipe-drainage, name: 管道与排水, from: [pipework, drainage]}
