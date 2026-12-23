@@ -41,3 +41,18 @@ v1（M1）开发完成，在 `main`；CI 跑类型检查、单元与数据校验
 
 ## 环境提示
 云端会话网络放行 abs.gov.au、data.gov.au。下载走 curl（读代理），缓存在 `var/cache`。
+
+## 本轮结束状态（2026-12-23）
+P0、P1、P2 完成并上线；P3 只有程序部分。提交 `2b60e52` 的 CI（含 Firefox、WebKit、iPhone 视口）、部署、线上核验全绿。GitHub 上实跑过：`data-watch`（P1 时）、`data-update`（build 通过，publish 结果 no-change）、`label-skills` 的 `estimate`。
+
+没验证到：有新数据时机器人开 PR（仓库是否允许 Actions 开 PR 查不到）；`label-skills` 的调用模型与开 PR；任何真实模型调用；真机。
+
+需要所有者：
+1. 加仓库密钥 `ANTHROPIC_API_KEY`，按 runbook「技能打标」走；人工标 300 条金标准。
+2. Settings → Actions → General 勾选 “Allow GitHub Actions to create and approve pull requests”；建议给 `main` 开“必须通过 CI”。
+3. 抽审中文职业名（`data/authoring/zh-names.txt`，AI 翻译）和 decisions.md 里标“代拟”的决定（含三个旧页面并入别页）。
+4. 手机真机走一遍线上站点；找几位种子用户内测。
+5. GitHub 定时任务 60 天无活动会停用，留意 `data-watch` 是否还在跑。
+6. 可选：JSA 数据授权（P4）；统计与问卷地址（`config.json`）。
+
+另：另一会话在 `v3/decision` 分支做界面升级，合并时 decisions.md、handoff.md 可能需各自保留段落。
